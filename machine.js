@@ -7,7 +7,7 @@
   function create({ THREE, scene }) {
     const {
       BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DoubleSide,
-      ExtrudeGeometry, Group, InstancedMesh, Mesh, MeshPhysicalMaterial, MeshStandardMaterial,
+      ExtrudeGeometry, Group, InstancedMesh, Line, LineBasicMaterial, Mesh, MeshPhysicalMaterial, MeshStandardMaterial,
       Object3D, PlaneGeometry, Shape, SphereGeometry, SRGBColorSpace, TorusGeometry, Vector3, BoxGeometry,
     } = THREE;
 
@@ -15,9 +15,13 @@
     rig.name = "Birch marble machine";
     scene.add(rig);
     const tracks = new Group();
+    const assemblyTracks = new Group();
+    const assemblyStands = new Group();
     const rolling = new Group();
-    rig.add(tracks, rolling);
+    rig.add(tracks, assemblyStands, assemblyTracks, rolling);
     const routeSections = [];
+    const assemblyParts = new Map();
+    const stock = new Map();
     const marbles = new Map();
     const hardware = [];
     const unitY = new Vector3(...UP);
@@ -48,7 +52,9 @@
     const cut = oak(0x84502e, true);
     const toasted = oak(0xa26439, true);
     const augerFace = oak(0xcd8d49);
-    const trackWood = { rail: birch, sweep: golden, wave: pale, helix: golden, loop: pale };
+    const trackWood = {
+      rail: birch, straight: pale, left: golden, right: golden, sweep: golden, wave: pale, helix: golden, loop: pale,
+    };
     const dark = new MeshStandardMaterial({ color: 0x392821, roughness: 0.64 });
     const bronze = new MeshStandardMaterial({ color: 0xaf7540, metalness: 0.59, roughness: 0.42 });
     const brass = new MeshStandardMaterial({ color: 0xdca65a, metalness: 0.55, roughness: 0.34 });
@@ -63,6 +69,10 @@
       color: 0xed735b, roughness: 0.5, emissive: 0xe04b2e, emissiveIntensity: 0.12,
     });
     const noticeMaterial = new MeshStandardMaterial({ color: 0xc77a45, roughness: 0.54 });
+    const highlight = new MeshStandardMaterial({
+      color: 0xb9df85, emissive: 0x416b17, emissiveIntensity: 0.19, roughness: 0.57, side: DoubleSide,
+    });
+    const pickMaterial = new LineBasicMaterial({ visible: false });
     const geometry = {
       block: new BoxGeometry(),
       fastener: new CylinderGeometry(1, 1, 1, 16),
@@ -494,6 +504,76 @@
       return { group, marker };
     }
 
+    function stockTrack(type, key, points) {
+      const cached = stock.get(type);
+      if (cached) return cached;
+      const frames = railFrames(points);
+      const face = trackWood[key] ?? birch;
+      const material = face.clone();
+      material.side = DoubleSide;
+      material.onBeforeCompile = face.onBeforeCompile;
+      material.customProgramCacheKey = face.customProgramCacheKey;
+      const pick = new BufferGeometry().setFromPoints(frames.map(({ point }) => point));
+      pick.computeBoundingSphere();
+      const entry = {
+        frames,
+        material,
+        rails: [-1, 1].map((side) => railGeometry(frames, side)),
+        pick,
+      };
+      stock.set(type, entry);
+      return entry;
+    }
+
+    function buildAssemblyPart(piece, section) {
+      const shape = stockTrack(piece.type, section.key, section.localPoints);
+      const group = new Group();
+      const base = new Group();
+      assemblyTracks.add(group);
+      assemblyStands.add(base);
+      const rails = shape.rails.map((rail) => place(group, rail, shape.material));
+      buildSleepers(group, shape.frames);
+      const pick = new Line(shape.pick, pickMaterial);
+      pick.userData.pieceId = piece.id;
+      group.add(pick);
+
+      const standPositions = pick.geometry.boundingSphere.radius < 1.05 ? [0.5] : [0.31, 0.77];
+      const stands = standPositions.map((fraction) => {
+        const frame = shape.frames[Math.round(fraction * (shape.frames.length - 1))];
+        const stem = box(base, [cut, cut, cut, cut, pale, pale], 0, 0, 0, 0.105, 1, 0.105);
+        const foot = box(base, cedar, 0, 0, 0, 0.29, 0.064, 0.27);
+        return { stem, foot, mount: frame.point.clone().addScaledVector(frame.below, 0.28) };
+      });
+      return { group, base, rails, pick, stands, shape, type: piece.type };
+    }
+
+    const standTop = new Vector3();
+    function updateAssemblyPart(entry, piece) {
+      const { group } = entry;
+      if (group.position.x === piece.x && group.position.y === piece.y && group.position.z === piece.z &&
+          group.rotation.y === piece.yaw && entry.placed) return;
+      group.position.set(piece.x, piece.y, piece.z);
+      group.rotation.y = piece.yaw;
+      entry.placed = true;
+      for (const { stem, foot, mount } of entry.stands) {
+        standTop.copy(mount).applyAxisAngle(unitY, piece.yaw).add(group.position);
+        const onPlatform = Math.abs(standTop.x) < 5.5 && Math.abs(standTop.z) < 3.78;
+        const bottom = onPlatform ? 0.298 : -0.364;
+        const length = standTop.y - bottom;
+        stem.visible = foot.visible = length > 0.21;
+        if (!stem.visible) continue;
+        stem.position.set(standTop.x, bottom + length / 2, standTop.z);
+        stem.scale.y = length;
+        stem.rotation.y = foot.rotation.y = piece.yaw;
+        foot.position.set(standTop.x, bottom + 0.036, standTop.z);
+      }
+    }
+
+    function removeAssemblyPart(entry) {
+      disposeGroup(entry.group);
+      entry.base.removeFromParent();
+    }
+
     function disposeGroup(group) {
       group.traverse((object) => {
         if (object.userData.ownedGeometry) object.geometry.dispose();
@@ -510,10 +590,49 @@
     }
 
     function setRoute(route, { editing = false, selected = -1 } = {}) {
+      tracks.visible = true;
+      assemblyTracks.visible = assemblyStands.visible = false;
       routeSections.forEach(({ group }) => disposeGroup(group));
       routeSections.length = 0;
       route.sections.forEach((section) => routeSections.push(buildTrack(section)));
       select(editing ? selected : -1);
+    }
+
+    function setAssembly(pieces, sections, selected) {
+      tracks.visible = false;
+      assemblyTracks.visible = assemblyStands.visible = true;
+      const localSections = new Map(sections.map((section) => [section.id, section]));
+      const keep = new Set();
+      for (const piece of pieces) {
+        const section = localSections.get(piece.id);
+        if (!section?.localPoints || section.localPoints.length < 2) continue;
+        keep.add(piece.id);
+        let entry = assemblyParts.get(piece.id);
+        if (entry?.type !== piece.type) {
+          if (entry) removeAssemblyPart(entry);
+          entry = buildAssemblyPart(piece, section);
+          assemblyParts.set(piece.id, entry);
+        }
+        updateAssemblyPart(entry, piece);
+      }
+      for (const [id, entry] of assemblyParts) {
+        if (keep.has(id)) continue;
+        removeAssemblyPart(entry);
+        assemblyParts.delete(id);
+      }
+      setAssemblySelection(selected);
+    }
+
+    function setAssemblySelection(selected) {
+      for (const [id, entry] of assemblyParts) {
+        for (const rail of entry.rails) rail.material = id === selected ? highlight : entry.shape.material;
+      }
+    }
+
+    function getAssemblyPickables() {
+      if (!assemblyTracks.visible) return [];
+      rig.updateMatrixWorld(true);
+      return Array.from(assemblyParts.values(), ({ pick }) => pick);
     }
 
     function makeMarble(palette) {
@@ -568,8 +687,15 @@
 
     function dispose() {
       routeSections.forEach(({ group }) => disposeGroup(group));
+      for (const entry of assemblyParts.values()) removeAssemblyPart(entry);
+      assemblyParts.clear();
       const allGeometries = new Set(Object.values(geometry));
-      const materials = new Set([whiteGlass, ...ballColors]);
+      const materials = new Set([highlight, pickMaterial, whiteGlass, ...ballColors]);
+      for (const { rails, pick, material } of stock.values()) {
+        for (const rail of rails) allGeometries.add(rail);
+        allGeometries.add(pick);
+        materials.add(material);
+      }
       rig.traverse((object) => {
         if (!object.isMesh) return;
         allGeometries.add(object.geometry);
@@ -581,7 +707,7 @@
       rig.removeFromParent();
     }
 
-    return Object.freeze({ setRoute, setSelection: select, update, dispose });
+    return Object.freeze({ setRoute, setSelection: select, setAssembly, setAssemblySelection, getAssemblyPickables, update, dispose });
   }
 
   globalThis.MarbleMachine = Object.freeze({ create });

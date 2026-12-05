@@ -192,6 +192,10 @@
       else if (key) points = shapedRail(slot, key);
       return { index: slot.index, key, anchor: slot.anchor, ...makePath(points) };
     });
+    return routeWithLift(sections, !layout.includes(null));
+  }
+
+  function routeWithLift(sections, closed, dropDirection) {
     const lift = makePath([PORTS.at(-1).slice(), PORTS[0].slice()]);
     const sectionStarts = [];
     let trackLength = 0;
@@ -199,7 +203,12 @@
       sectionStarts.push(trackLength);
       trackLength += section.length;
     }
-    return { sections, lift, sectionStarts, trackLength, length: trackLength + lift.length };
+    return { sections, lift, sectionStarts, trackLength, length: trackLength + lift.length, closed, dropDirection };
+  }
+
+  function buildPathRoute(sections, { closed = false, dropDirection } = {}) {
+    const measured = sections.map((section) => ({ ...section, ...makePath(section.points) }));
+    return routeWithLift(measured, closed, dropDirection);
   }
 
   function positionAt(path, position) {
@@ -213,7 +222,8 @@
     }
     const a = points[low];
     const b = points[high];
-    const fraction = (position - offsets[low]) / (offsets[high] - offsets[low]);
+    const span = offsets[high] - offsets[low];
+    const fraction = span ? (position - offsets[low]) / span : 0;
     return [
       a[0] + (b[0] - a[0]) * fraction,
       a[1] + (b[1] - a[1]) * fraction,
@@ -244,6 +254,10 @@
       this.balls.length = 0;
     }
 
+    returnsToStart() {
+      return this.repeat && this.route.closed !== false;
+    }
+
     spawn(palette, startPhase = "track") {
       if (this.balls.length >= MAX_BALLS) return false;
       const phase = startPhase === "lift" ? "lift" : "track";
@@ -251,7 +265,7 @@
       const pocketOccupied = this.balls.some((ball) => {
         if (ball.phase === "fall") return false;
         const gap = Math.abs(this.progress(ball) - start);
-        return gap < BALL_SPACING || (this.repeat && this.route.length - gap < BALL_SPACING);
+        return gap < BALL_SPACING || (this.returnsToStart() && this.route.length - gap < BALL_SPACING);
       });
       if (pocketOccupied) return false;
       const id = this.nextId++;
@@ -268,7 +282,7 @@
 
     progress(ball) {
       const sectionStart = ball.phase === "lift" ? this.route.trackLength : this.route.sectionStarts[ball.section];
-      return sectionStart + ball.offset;
+      return (sectionStart ?? 0) + ball.offset;
     }
 
     openTravel(ball, maximum) {
@@ -277,7 +291,7 @@
       for (const other of this.balls) {
         if (other === ball || other.phase === "fall") continue;
         let separation = this.progress(other) - progress;
-        if (separation < 0 && this.repeat) separation += this.route.length;
+        if (separation < 0 && this.returnsToStart()) separation += this.route.length;
         if (separation >= 0) travel = Math.min(travel, Math.max(0, separation - BALL_SPACING));
       }
       return travel;
@@ -305,7 +319,7 @@
     }
 
     beginFall(ball) {
-      const [x, , z] = tangent(ball.section);
+      const [x, , z] = this.route.dropDirection ?? tangent(ball.section);
       ball.phase = "fall";
       ball.vx = x * Math.min(3.7, ball.speed);
       ball.vy = -0.6;
@@ -339,7 +353,7 @@
 
     roll(ball, dt) {
       const section = this.route.sections[ball.section];
-      if (!section.length) {
+      if (!section?.length) {
         this.beginFall(ball);
         return;
       }
@@ -359,6 +373,10 @@
         if (ball.offset < path.length) return;
         travel -= advance;
         if (ball.section === this.route.sections.length - 1) {
+          if (this.route.closed === false) {
+            this.beginFall(ball);
+            return;
+          }
           ball.phase = "lift";
           ball.section = 0;
           ball.offset = 0;
@@ -379,6 +397,6 @@
 
   globalThis.MarbleCircuit = Object.freeze({
     BALL_RADIUS, LIFT, PARTS, SLOTS: Object.freeze(SLOTS),
-    defaultLayout, idleLayout, sanitizeLayout, buildRoute, Simulation,
+    defaultLayout, idleLayout, sanitizeLayout, buildRoute, buildPathRoute, Simulation,
   });
 })();
