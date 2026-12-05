@@ -3,12 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marble Run</title>
+  <meta name="theme-color" content="#fff4e6">
+  <meta name="description" content="搭出自己的彈珠軌道，或者讓自動機台幫你搭軌、放球。">
+  <title>Marble Run｜彈珠軌道</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./physics.js" defer></script>
+  <script src="./renderer.js" defer></script>
+  <script src="./game.js" defer></script>
 </head>
-<body>
-  <main>
-    <h1>Marble Run</h1>
-    <p>網站準備中。</p>
-  </main>
+<body data-mode="build">
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span>MARBLE <strong>RUN</strong></span>
+      </div>
+      <nav class="mode-switch" aria-label="選擇模式">
+        <button type="button" data-set-mode="build" aria-pressed="true">
+          <span class="mode-symbol mode-symbol-build" aria-hidden="true"></span>遊戲模式
+        </button>
+        <button type="button" data-set-mode="idle" aria-pressed="false">
+          <span class="mode-symbol mode-symbol-idle" aria-hidden="true"></span>放置模式
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="intro">
+        <div class="intro-text">
+          <h1 id="mode-heading">搭一條彈珠軌道</h1>
+          <p id="mode-description">擺上零件，放出彈珠，讓它一路滾進終點。</p>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <aside class="sidebar" aria-label="遊戲控制">
+          <section class="panel tool-panel" id="build-controls" aria-labelledby="part-heading">
+            <div class="panel-heading">
+              <h2 id="part-heading">軌道零件</h2>
+              <span class="part-count" id="part-count">0 件</span>
+            </div>
+            <div class="palette" aria-label="選擇零件">
+              <button type="button" class="part" data-piece="right" aria-pressed="true" aria-keyshortcuts="1">
+                <span class="part-icon part-right" aria-hidden="true"><i></i></span>
+                <span class="part-name">右斜坡</span><kbd aria-hidden="true">1</kbd>
+              </button>
+              <button type="button" class="part" data-piece="left" aria-pressed="false" aria-keyshortcuts="2">
+                <span class="part-icon part-left" aria-hidden="true"><i></i></span>
+                <span class="part-name">左斜坡</span><kbd aria-hidden="true">2</kbd>
+              </button>
+              <button type="button" class="part" data-piece="drop" aria-pressed="false" aria-keyshortcuts="3">
+                <span class="part-icon part-drop" aria-hidden="true"><i></i></span>
+                <span class="part-name">直落管</span><kbd aria-hidden="true">3</kbd>
+              </button>
+              <button type="button" class="part" data-piece="bumper" aria-pressed="false" aria-keyshortcuts="4">
+                <span class="part-icon part-bumper" aria-hidden="true"><i></i></span>
+                <span class="part-name">彈跳柱</span><kbd aria-hidden="true">4</kbd>
+              </button>
+              <button type="button" class="part" data-piece="eraser" aria-pressed="false" aria-keyshortcuts="5">
+                <span class="part-icon part-eraser" aria-hidden="true"><i></i></span>
+                <span class="part-name">橡皮擦</span><kbd aria-hidden="true">5</kbd>
+              </button>
+            </div>
+            <p class="tool-hint" id="tool-hint">選零件後點一下格子即可放置。</p>
+            <div class="track-actions" aria-label="軌道操作">
+              <button type="button" class="utility" id="demo">載入範例</button>
+              <button type="button" class="utility" id="undo" disabled>復原</button>
+              <button type="button" class="utility" id="clear">清空</button>
+            </div>
+          </section>
+
+          <section class="panel idle-panel" id="idle-controls" aria-labelledby="idle-heading" hidden>
+            <div class="panel-heading">
+              <h2 id="idle-heading">自動機台</h2>
+              <span class="level-chip" id="level">第 1 級</span>
+            </div>
+            <div class="upgrade">
+              <div class="upgrade-copy">
+                <label for="upgrade-progress">下次換軌</label>
+                <span id="upgrade-numbers">0 / 8</span>
+              </div>
+              <progress id="upgrade-progress" value="0" max="8">0 / 8</progress>
+              <p>每收集 8 顆彈珠，機台就會換一條軌道。</p>
+            </div>
+            <div class="speed-control">
+              <span id="speed-label">運轉速度</span>
+              <div class="speed-options" role="group" aria-labelledby="speed-label">
+                <button type="button" data-speed="1" aria-pressed="true">1×</button>
+                <button type="button" data-speed="2" aria-pressed="false">2×</button>
+                <button type="button" data-speed="4" aria-pressed="false">4×</button>
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <section class="machine panel" aria-labelledby="machine-heading">
+          <header class="machine-head">
+            <h2 id="machine-heading">彈珠工作台</h2>
+            <p class="machine-status"><span aria-hidden="true"></span><strong id="machine-status">可編輯</strong></p>
+          </header>
+          <div class="machine-rim">
+            <canvas id="playfield" width="720" height="480" tabindex="0"
+              aria-label="彈珠軌道編輯區" aria-describedby="board-help">你的瀏覽器需要支援 Canvas 才能遊玩。</canvas>
+          </div>
+          <div class="machine-foot">
+            <dl class="counters" aria-label="彈珠統計">
+              <div><dt>投放</dt><dd id="launched">0</dd></div>
+              <div class="counter-finish"><dt>抵達</dt><dd id="caught">0</dd></div>
+              <div><dt>掉出</dt><dd id="missed">0</dd></div>
+            </dl>
+            <div class="machine-action">
+              <span class="shortcut" id="launch-shortcut" aria-hidden="true">空白鍵</span>
+              <button type="button" class="primary" id="launch" aria-keyshortcuts="Space">
+                <span class="marble-icon" aria-hidden="true"></span><span id="launch-label">放下彈珠</span>
+              </button>
+            </div>
+          </div>
+          <p class="visually-hidden" id="board-help">在遊戲模式用方向鍵移動，Enter 放置零件，Delete 刪除零件，空白鍵放出彈珠。</p>
+          <p class="visually-hidden" id="announcement" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+  </div>
 </body>
 </html>
