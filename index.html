@@ -100,7 +100,12 @@
         <section class="machine panel" aria-labelledby="machine-heading">
           <header class="machine-head">
             <h2 id="machine-heading">彈珠工作台</h2>
-            <p class="machine-status"><span aria-hidden="true"></span><strong id="machine-status">可編輯</strong></p>
+            <div class="machine-action">
+              <span class="shortcut" id="launch-shortcut" aria-hidden="true">空白鍵</span>
+              <button type="button" class="primary" id="launch" aria-keyshortcuts="Space">
+                <span class="marble-icon" aria-hidden="true"></span><span id="launch-label">放下彈珠</span>
+              </button>
+            </div>
           </header>
           <div class="machine-rim">
             <canvas id="playfield" width="720" height="480" tabindex="0"
@@ -112,12 +117,7 @@
               <div class="counter-finish"><dt>抵達</dt><dd id="caught">0</dd></div>
               <div><dt>掉出</dt><dd id="missed">0</dd></div>
             </dl>
-            <div class="machine-action">
-              <span class="shortcut" id="launch-shortcut" aria-hidden="true">空白鍵</span>
-              <button type="button" class="primary" id="launch" aria-keyshortcuts="Space">
-                <span class="marble-icon" aria-hidden="true"></span><span id="launch-label">放下彈珠</span>
-              </button>
-            </div>
+            <p class="machine-status"><span aria-hidden="true"></span><strong id="machine-status">可編輯</strong></p>
           </div>
           <p class="visually-hidden" id="board-help">在遊戲模式用方向鍵移動，Enter 放置零件，Delete 刪除零件，空白鍵放出彈珠。</p>
           <p class="visually-hidden" id="announcement" role="status" aria-live="polite"></p>

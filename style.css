@@ -140,7 +140,7 @@ button:disabled { opacity: .43; cursor: default; }
 }
 .machine { grid-area: machine; padding: 12px; }
 .machine-head, .machine-foot, .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 9px; }
-.machine-head { padding: 1px 5px 11px; }
+.machine-head { padding: 1px 5px 9px; }
 .machine-head h2, .panel-heading h2 { margin: 0; font-size: 1.03rem; font-weight: 900; }
 .machine-status {
   display: flex;
@@ -338,7 +338,7 @@ progress::-moz-progress-bar { background: #8858d2; border-radius: 12px; }
 
 @media (min-width: 900px) and (max-height: 900px) {
   .page {
-    width: min(100% - 56px, 1184px, calc(max(480px, (100svh - 325px) * 1.5) + 332px));
+    width: min(100% - 56px, 1184px, calc(max(480px, (100svh - 343px) * 1.5) + 332px));
     padding-block: 17px 18px;
   }
   .intro { margin: 21px 0 16px; }
