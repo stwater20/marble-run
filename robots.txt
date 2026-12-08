@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marble-run.sectools.tw/sitemap.xml
