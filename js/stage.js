@@ -13,6 +13,11 @@
     onTransform = () => {},
     onTransformEnd = () => {},
     onContextLoss = () => {},
+  } = {}, {
+    interactive = true,
+    autoRotate = false,
+    autoRotateSpeed = 0.45,
+    framing = 1,
   } = {}) {
     const THREE = globalThis.THREE;
     const smallerScreen = matchMedia("(max-width: 760px)");
@@ -29,8 +34,13 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     const canvas = renderer.domElement;
-    canvas.setAttribute("aria-label", "3D 軌道工作區。拖曳空白處旋轉視角，或使用右鍵平移。");
-    canvas.style.touchAction = "none";
+    if (interactive) {
+      canvas.setAttribute("aria-label", "3D 軌道工作區。拖曳空白處旋轉視角，或使用右鍵平移。");
+      canvas.style.touchAction = "none";
+    } else {
+      canvas.setAttribute("aria-hidden", "true");
+      canvas.style.pointerEvents = "none";
+    }
     root.prepend(canvas);
     canvas.addEventListener("webglcontextlost", (event) => {
       event.preventDefault();
@@ -65,9 +75,14 @@
     controls.rotateSpeed = 0.68;
     controls.zoomSpeed = 0.76;
     controls.panSpeed = 0.78;
+    if (!interactive) {
+      controls.enabled = false;
+      controls.autoRotate = autoRotate && !reducedMotion.matches;
+      controls.autoRotateSpeed = autoRotateSpeed;
+    }
     controls.update();
 
-    scene.add(new THREE.HemisphereLight(0xfff9ed, 0x9c7353, 1.12));
+    scene.add(new THREE.HemisphereLight(0xf1efff, 0x9c7353, 1.1));
     const main = new THREE.DirectionalLight(0xffeddb, 1.95);
     main.position.set(-4.7, 11.0, 6.4);
     main.castShadow = true;
@@ -84,10 +99,10 @@
     main.shadow.radius = 3.8;
     scene.add(main, main.target);
 
-    const rim = new THREE.DirectionalLight(0xfff5e8, 1.08);
+    const rim = new THREE.DirectionalLight(0xc9c6ff, 1.25);
     rim.position.set(4, 7, -7);
     scene.add(rim);
-    const fill = new THREE.DirectionalLight(0xe6efff, 0.5);
+    const fill = new THREE.DirectionalLight(0xffd7b8, 0.55);
     fill.position.set(8, 4.0, 5.2);
     scene.add(fill);
 
@@ -121,7 +136,7 @@
 
     const machine = globalThis.MarbleMachine.create({ THREE, scene });
     if (markerLayer) markerLayer.hidden = true;
-    const grid = new THREE.GridHelper(42, 42, 0x668782, 0x3c514f);
+    const grid = new THREE.GridHelper(42, 42, 0x8f86d8, 0x3a3a7a);
     grid.position.y = -0.364;
     grid.material.transparent = true;
     grid.material.opacity = 0.48;
@@ -210,7 +225,7 @@
       renderer.setPixelRatio(Math.min(devicePixelRatio || 1, smallerScreen.matches ? 1.45 : 1.75));
       renderer.setSize(width, height, false);
       camera.aspect = aspect;
-      camera.zoom = Math.min(1, aspect / (smallerScreen.matches ? 1.22 : 1.16));
+      camera.zoom = Math.min(1, aspect / (smallerScreen.matches ? 1.22 : 1.16)) * framing;
       camera.updateProjectionMatrix();
       dirty = true;
     }
@@ -463,8 +478,17 @@
     observer.observe(root);
     resize();
 
+    function setCamera(eye, target) {
+      transition = null;
+      camera.position.fromArray(eye);
+      controls.target.fromArray(target);
+      controls.update();
+      dirty = true;
+    }
+
     return {
-      draw, setAssembly, setIdleRoute, setSelection, setTool, switchView,
+      draw, setAssembly, setIdleRoute, setSelection, setTool, switchView, setCamera,
+      scene, canvas,
       invalidate() { dirty = true; },
     };
   }

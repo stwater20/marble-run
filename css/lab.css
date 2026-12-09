@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Interactive physics labs (shared by the landing page and lessons)
+   ========================================================================== */
+.lab-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr);
+  gap: 20px;
+}
+.lab-view {
+  position: relative;
+  min-width: 0;
+  min-height: 300px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(70% 80% at 50% 100%, rgb(243 165 111 / .14), transparent 70%),
+    linear-gradient(180deg, #0b0f36, #161a52);
+  overflow: hidden;
+}
+.lab-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lab-hud {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lab-hud span {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--gold-1);
+  background: rgb(8 10 36 / .7);
+  font: 700 .8rem/1.2 var(--font-mono);
+}
+.lab-panel { display: grid; align-content: start; gap: 14px; }
+.lab-control { display: grid; gap: 6px; }
+.lab-control-head { display: flex; justify-content: space-between; color: var(--ink-2); font-size: .9rem; font-weight: 700; }
+.lab-control output { color: var(--gold-1); font-family: var(--font-mono); }
+.lab input[type="range"], .lesson input[type="range"] {
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.lab input[type="range"]::-webkit-slider-runnable-track, .lesson input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--gold-3), rgb(242 210 138 / .2));
+}
+.lab input[type="range"]::-moz-range-track, .lesson input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--gold-3), rgb(242 210 138 / .2));
+}
+.lab input[type="range"]::-webkit-slider-thumb, .lesson input[type="range"]::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border: 2px solid #fff6d8;
+  background: var(--gold-3);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgb(242 210 138 / .6);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.lab input[type="range"]::-moz-range-thumb, .lesson input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff6d8;
+  border-radius: 0;
+  background: var(--gold-3);
+  transform: rotate(45deg);
+}
+.lab-check { display: flex; align-items: center; gap: 10px; color: var(--ink-2); font-size: .9rem; cursor: pointer; }
+.lab-check input { width: 18px; height: 18px; accent-color: var(--gold-3); }
+.lab-meters { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); background: rgb(8 10 36 / .4); }
+.lab-meter-head { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-2); font-size: .84rem; }
+.lab-meter-value { color: var(--ink); font-family: var(--font-mono); }
+.lab-meter-track { height: 8px; margin-top: 5px; border-radius: 8px; background: rgb(255 255 255 / .07); overflow: hidden; }
+.lab-meter-track i { display: block; width: 0; height: 100%; border-radius: inherit; transition: width .12s linear; }
+.lab-meter.is-potential i { background: linear-gradient(90deg, #6f7cf0, #9fb5ff); box-shadow: 0 0 10px rgb(127 140 255 / .6); }
+.lab-meter.is-kinetic i { background: linear-gradient(90deg, #f0b04f, #ffe0a0); box-shadow: 0 0 10px rgb(242 190 90 / .6); }
+.lab-meter.is-heat i { background: linear-gradient(90deg, #e2575a, #ff9a6b); box-shadow: 0 0 10px rgb(255 120 100 / .5); }
+.lab-total { color: var(--ink-3); font-size: .84rem; }
+.lab-theory { padding: 10px 12px; border-left: 3px solid var(--sky); color: var(--ink-2); background: rgb(127 216 255 / .07); font-size: .86rem; line-height: 1.7; }
+.lab-theory b { color: var(--gold-1); font-family: var(--font-mono); }
+.lab-theory var { color: var(--gold-1); font-family: var(--font-serif); }
+.lab-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.lab-actions .btn { flex: 1; }
+
+@media (max-width: 760px) {
+  .lab-body { grid-template-columns: minmax(0, 1fr); }
+  .lab-view { min-width: 0; min-height: 0; aspect-ratio: 4 / 3; }
+}

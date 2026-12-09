@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="glass" cx="36%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".2" stop-color="#dcf4ff"/>
+      <stop offset=".55" stop-color="#7f8ef4"/>
+      <stop offset="1" stop-color="#2a1d6e"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6d8"/>
+      <stop offset=".5" stop-color="#f0c96f"/>
+      <stop offset="1" stop-color="#a97632"/>
+    </linearGradient>
+    <linearGradient id="swirl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd690"/>
+      <stop offset="1" stop-color="#ff8d5c"/>
+    </linearGradient>
+    <clipPath id="ball"><circle cx="32" cy="32" r="16.5"/></clipPath>
+  </defs>
+  <ellipse cx="32" cy="32" rx="28" ry="9.5" fill="none" stroke="url(#gold)" stroke-width="2.2" opacity=".5" transform="rotate(-18 32 32)"/>
+  <circle cx="32" cy="32" r="16.5" fill="url(#glass)"/>
+  <path d="M14 39c6-9 18-12 34-6" fill="none" stroke="url(#swirl)" stroke-width="3.4" stroke-linecap="round" opacity=".92" clip-path="url(#ball)"/>
+  <ellipse cx="26" cy="24.5" rx="5.5" ry="3" fill="#fff" opacity=".75" transform="rotate(-32 26 24.5)"/>
+  <circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-opacity=".28"/>
+  <path d="M4 32a28 9.5 0 0 0 56 0" fill="none" stroke="url(#gold)" stroke-width="2.8" stroke-linecap="round" transform="rotate(-18 32 32)"/>
+  <circle cx="58.6" cy="25.3" r="2.6" fill="#fff6d8"/>
+  <path d="M50 4.5l1.5 3.9 3.9 1.5-3.9 1.5L50 15.3l-1.5-3.9-3.9-1.5 3.9-1.5z" fill="#fff6d8"/>
+</svg>

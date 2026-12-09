@@ -1,7 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://marble-run.sectools.tw/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://marble-run.sectools.tw/img/hero-machine.webp</image:loc></image:image>
+    <image:image><image:loc>https://marble-run.sectools.tw/img/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://marble-run.sectools.tw/img/parts/loop.webp</image:loc></image:image>
+    <image:image><image:loc>https://marble-run.sectools.tw/img/parts/helix.webp</image:loc></image:image>
+    <image:image><image:loc>https://marble-run.sectools.tw/img/parts/lift.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://marble-run.sectools.tw/play/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://marble-run.sectools.tw/learn/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://marble-run.sectools.tw/learn/energy/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://marble-run.sectools.tw/learn/loop/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://marble-run.sectools.tw/learn/friction/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://marble-run.sectools.tw/learn/lift-and-gears/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://marble-run.sectools.tw/learn/teachers/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>

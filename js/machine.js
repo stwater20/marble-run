@@ -70,7 +70,7 @@
     });
     const noticeMaterial = new MeshStandardMaterial({ color: 0xc77a45, roughness: 0.54 });
     const highlight = new MeshStandardMaterial({
-      color: 0xb9df85, emissive: 0x416b17, emissiveIntensity: 0.19, roughness: 0.57, side: DoubleSide,
+      color: 0x9fe6ff, emissive: 0x2a86b8, emissiveIntensity: 0.32, roughness: 0.57, side: DoubleSide,
     });
     const pickMaterial = new LineBasicMaterial({ visible: false });
     const geometry = {

@@ -1,160 +1,687 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111a19">
-  <meta name="description" content="在 3D 工作台搭建彈珠軌道，試跑彈珠，接上升降機做成循環。">
-  <title>Marble Run｜彈珠工作台</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>星軌彈珠工坊 Marble Run｜免費 3D 彈珠軌道遊戲，邊玩邊學物理</title>
+  <meta name="description" content="在瀏覽器裡自由拼接 3D 木製彈珠軌道：下坡、彎道、垂直翻轉、螺旋軌一應俱全。挑戰 6 道星章關卡、收集工坊徽章，用互動實驗看懂位能、動能與能量守恆。免費、免下載，支援手機與平板。">
   <link rel="canonical" href="https://marble-run.sectools.tw/">
-  <link rel="stylesheet" href="./workshop.css">
-  <script src="./vendor/three.js" defer></script>
-  <script src="./circuit.js?v=workshop1" defer></script>
-  <script src="./assembly.js" defer></script>
-  <script src="./machine.js?v=workshop1" defer></script>
-  <script src="./stage.js?v=workshop1" defer></script>
-  <script src="./sound.js" defer></script>
-  <script src="./workshop.js" defer></script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0a0d2e">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="星軌彈珠工坊 Marble Run">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:url" content="https://marble-run.sectools.tw/">
+  <meta property="og:title" content="星軌彈珠工坊｜免費 3D 彈珠軌道遊戲，邊玩邊學物理">
+  <meta property="og:description" content="拼接下坡、翻轉與螺旋軌，讓彈珠搭上升降機無限循環。6 道星章挑戰、12 枚徽章，還有看得見的能量課。">
+  <meta property="og:image" content="https://marble-run.sectools.tw/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="星軌彈珠工坊：暮色星空下的木製 3D 彈珠機台">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="星軌彈珠工坊｜免費 3D 彈珠軌道遊戲">
+  <meta name="twitter:description" content="拼接軌道、挑戰關卡、邊玩邊學物理。免費、免下載。">
+  <meta name="twitter:image" content="https://marble-run.sectools.tw/img/og-image.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+TC:wght@700;900&display=swap">
+  <link rel="preload" as="image" href="img/hero-machine.webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/theme.css?v=2">
+  <link rel="stylesheet" href="css/home.css?v=2">
+  <link rel="stylesheet" href="css/lab.css?v=2">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/progress.js?v=2" defer></script>
+  <script src="js/site.js?v=2" defer></script>
+  <script src="js/labs/energy.js?v=2" defer></script>
+  <script src="js/home.js?v=2" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://marble-run.sectools.tw/#website",
+        "url": "https://marble-run.sectools.tw/",
+        "name": "星軌彈珠工坊 Marble Run",
+        "alternateName": "Marble Run 彈珠工坊",
+        "inLanguage": "zh-Hant-TW"
+      },
+      {
+        "@type": "VideoGame",
+        "@id": "https://marble-run.sectools.tw/#game",
+        "name": "星軌彈珠工坊 Marble Run",
+        "url": "https://marble-run.sectools.tw/play/",
+        "image": "https://marble-run.sectools.tw/img/og-image.jpg",
+        "description": "免費的瀏覽器 3D 彈珠軌道遊戲。自由拼接下坡、彎道、垂直翻轉與螺旋軌，接通螺旋升降機形成循環，並透過能量帳本觀察位能與動能的轉換。",
+        "genre": ["益智", "模擬", "教育"],
+        "gamePlatform": ["Web browser", "Mobile web browser"],
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Windows, macOS, Linux, Android, iOS",
+        "playMode": "SinglePlayer",
+        "inLanguage": "zh-Hant-TW",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+        "isPartOf": { "@id": "https://marble-run.sectools.tw/#website" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "星軌彈珠工坊需要下載或註冊嗎？", "acceptedAnswer": { "@type": "Answer", "text": "不需要。用瀏覽器打開網頁就能玩，進度只存在你自己的瀏覽器裡，不會上傳。" } },
+          { "@type": "Question", "name": "手機和平板可以玩嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。單指拖曳旋轉視角、雙指縮放，點選零件即可加入軌道。建議使用支援 WebGL 2 的新版瀏覽器。" } },
+          { "@type": "Question", "name": "怎麼讓彈珠軌道循環？", "acceptedAnswer": { "@type": "Answer", "text": "軌道必須從升降機出口一路接到升降機入口。升降機高 5.05，所有零件的落差加起來要剛好等於這個高度，最後一段的終點還要回到升降機底部。" } },
+          { "@type": "Question", "name": "適合用在自然課嗎？", "acceptedAnswer": { "@type": "Answer", "text": "適合國小高年級到國中的能量、力與運動單元。物理學堂提供四篇附互動實驗的課文，以及一份 45 分鐘的教師課程設計。" } },
+          { "@type": "Question", "name": "遊戲裡的物理是真實的嗎？", "acceptedAnswer": { "@type": "Answer", "text": "彈珠沿軌道的加速度依坡度計算，並加入固定的滾動阻力；為了手感，速度設有上下限。物理學堂的互動實驗則使用完整的能量守恆公式。" } },
+          { "@type": "Question", "name": "可以分享我設計的軌道嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。在工作台按「分享」會把整條軌道編碼成一段網址，朋友打開連結就能看到同一條軌道。" } }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-<body data-mode="build">
-  <header class="appbar">
-    <div class="header-inner">
-      <div class="wordmark" aria-label="Marble Run">
-        <span class="brand-mark" aria-hidden="true"><i></i></span>
-        <span>MARBLE<span class="brand-second"> RUN</span></span>
-      </div>
-      <nav class="mode-switch" aria-label="運轉模式">
-        <button type="button" data-mode="build" aria-pressed="true">搭建</button>
-        <button type="button" data-mode="idle" aria-pressed="false">自動運轉</button>
+<body class="site home">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="./" aria-label="星軌彈珠工坊 首頁">
+        <img src="img/logo.svg" alt="" width="42" height="42">
+        <span class="brand-text"><strong>星軌彈珠工坊</strong><small>MARBLE RUN</small></span>
+      </a>
+      <nav aria-label="主選單">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#story">工坊委託</a></li>
+          <li><a href="#guide">玩法</a></li>
+          <li><a href="#challenges">星章挑戰</a></li>
+          <li><a href="#codex">零件圖鑑</a></li>
+          <li><a href="#physics">物理學堂</a></li>
+          <li><a href="#badges">徽章</a></li>
+          <li><a href="#faq">問答</a></li>
+        </ul>
       </nav>
-      <div class="top-actions">
-        <button type="button" class="icon-button" id="sound" aria-label="音效" aria-pressed="false" title="音效">
-          <span class="sound-icon" aria-hidden="true"></span>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn music-btn" data-music aria-pressed="false" aria-label="背景音樂" title="背景音樂">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </button>
-        <button type="button" class="icon-button help-button" id="help-button" aria-label="操作說明" title="操作說明">?</button>
+        <a class="btn btn--sm" href="play/">開始搭建</a>
+        <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="開啟選單">
+          <svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-menu"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="app">
-    <header class="workbar">
-      <div class="work-title">
-        <h1>彈珠工作台</h1>
-        <p class="machine-status" id="status"><span class="status-dot" aria-hidden="true"></span><span id="status-text">準備中</span></p>
+  <main id="main">
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-sky" aria-hidden="true"></div>
+      <canvas class="hero-stars" aria-hidden="true"></canvas>
+      <div class="hero-astrolabe" aria-hidden="true">
+        <svg viewBox="0 0 800 800" fill="none">
+          <g class="ring ring-a">
+            <circle cx="400" cy="400" r="392" stroke="currentColor" stroke-opacity=".35"/>
+            <circle cx="400" cy="400" r="376" stroke="currentColor" stroke-width="10" stroke-opacity=".45" stroke-dasharray="1.4 11.7"/>
+            <circle cx="400" cy="400" r="360" stroke="currentColor" stroke-opacity=".25"/>
+            <path d="M400 0l9 18-9 18-9-18zM400 764l9 18-9 18-9-18zM0 400l18-9 18 9-18 9zM764 400l18-9 18 9-18 9z" fill="currentColor" fill-opacity=".7"/>
+          </g>
+          <g class="ring ring-b">
+            <circle cx="400" cy="400" r="300" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="70 10 6 10"/>
+            <circle cx="400" cy="400" r="286" stroke="currentColor" stroke-opacity=".18"/>
+            <circle cx="400" cy="114" r="7" fill="currentColor" fill-opacity=".65"/>
+            <circle cx="686" cy="400" r="5" fill="currentColor" fill-opacity=".5"/>
+            <circle cx="400" cy="686" r="7" fill="currentColor" fill-opacity=".65"/>
+            <circle cx="114" cy="400" r="5" fill="currentColor" fill-opacity=".5"/>
+          </g>
+          <g class="ring ring-c">
+            <circle cx="400" cy="400" r="210" stroke="currentColor" stroke-opacity=".3" stroke-width="6" stroke-dasharray="1 21"/>
+            <circle cx="400" cy="400" r="196" stroke="currentColor" stroke-opacity=".22"/>
+            <path d="M400 214l14 172 172 14-172 14-14 172-14-172-172-14 172-14z" stroke="currentColor" stroke-opacity=".28"/>
+          </g>
+        </svg>
       </div>
-      <div class="run-controls">
-        <div class="speed segmented" id="speed" role="group" aria-label="運轉速度" hidden>
-          <button type="button" data-speed="1" aria-pressed="true">1×</button>
-          <button type="button" data-speed="2" aria-pressed="false">2×</button>
-          <button type="button" data-speed="3" aria-pressed="false">3×</button>
-        </div>
-        <div class="history-controls" role="group" aria-label="搭建記錄">
-          <button type="button" class="quiet-button" id="undo" disabled>復原</button>
-          <button type="button" class="quiet-button" id="redo" disabled>重做</button>
-        </div>
-        <button type="button" class="primary-button" id="action" aria-keyshortcuts="Space">
-          <span class="run-icon" aria-hidden="true"></span><span id="action-label">放球測試</span>
-        </button>
+      <div class="hero-stage">
+        <div class="hero-pedestal" aria-hidden="true"></div>
+        <img class="hero-poster" src="img/hero-machine.webp" width="1296" height="1230" fetchpriority="high"
+          alt="木製 3D 彈珠機台：齒輪帶動螺旋升降機，把彈珠送上高台後沿翻轉與螺旋軌道滾下">
+        <div class="hero-canvas" id="hero-canvas" aria-hidden="true"></div>
       </div>
-    </header>
 
-    <div class="workbench">
-      <aside class="panel library" id="library" aria-labelledby="library-heading">
-        <details class="panel-details" open>
-          <summary class="panel-heading"><h2 id="library-heading">軌道零件</h2></summary>
-          <div class="panel-content">
-            <div class="preset-controls" role="group" aria-label="軌道配置">
-              <button type="button" class="quiet-button" id="sample">載入範例</button>
-              <button type="button" class="quiet-button" id="clear">清空</button>
-            </div>
-            <div class="parts" id="parts" role="group" aria-label="新增軌道零件"></div>
-          </div>
-        </details>
-      </aside>
-
-      <section class="viewport" aria-label="3D 工作區">
-        <div class="viewport-bar">
-          <div class="view-caption"><span class="view-icon" aria-hidden="true"></span><span>3D 工作區</span></div>
-          <div class="toolset segmented" role="group" aria-label="操作工具">
-            <button type="button" data-tool="move" aria-pressed="true"><span class="tool-icon move-icon" aria-hidden="true"></span>移動</button>
-            <button type="button" data-tool="rotate" aria-pressed="false"><span class="tool-icon rotate-icon" aria-hidden="true"></span>旋轉</button>
-            <button type="button" data-tool="height" aria-pressed="false"><span class="tool-icon height-icon" aria-hidden="true"></span>高度</button>
-          </div>
-          <button type="button" class="quiet-button view-button" id="camera" aria-label="切換視角"><span aria-hidden="true" class="camera-icon"></span>視角</button>
-        </div>
-        <div class="canvas-shell">
-          <div class="stage" id="stage" aria-label="3D 彈珠軌道">
-            <div class="markers" id="markers" aria-label="選取軌道零件" hidden></div>
-          </div>
-          <p class="view-hint" aria-hidden="true">
-            <span class="desktop-hint">拖曳空白處轉視角 · 滾輪縮放</span>
-            <span class="touch-hint">拖曳空白處轉視角 · 雙指縮放</span>
+      <div class="container--wide hero-inner">
+        <div class="hero-copy">
+          <p class="hero-tag" data-reveal><span>常駐活動</span>免費線上遊玩・免下載・支援手機</p>
+          <h1 class="hero-title" id="hero-title" data-reveal style="--delay:.08s">
+            <span class="hero-title-latin">MARBLE RUN</span>
+            <span class="hero-title-main">星軌彈珠工坊</span>
+            <span class="hero-title-sub">STARLIT MARBLE ATELIER</span>
+          </h1>
+          <p class="hero-lead" data-reveal style="--delay:.16s">
+            在暮色星空下的木工坊拼接 3D 彈珠軌道，讓彈珠俯衝、翻轉、盤旋，再搭上螺旋升降機回到起點。每一次放球，都是一堂看得見的能量課。
           </p>
-          <section class="fallback" id="fallback" aria-labelledby="fallback-heading" hidden>
-            <h2 id="fallback-heading">無法啟動 3D 場景</h2>
-            <p>請用支援 WebGL 2 的瀏覽器開啟，並確認已啟用硬體加速。</p>
-          </section>
-          <noscript><p class="fallback">啟用 JavaScript 後即可遊玩。</p></noscript>
+          <div class="hero-cta" data-reveal style="--delay:.24s">
+            <a class="btn btn--lg" href="play/">
+              <svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-play"/></svg>開始搭建
+            </a>
+            <a class="btn btn--lg btn--ghost" href="play/?mode=challenge">星章挑戰</a>
+          </div>
+          <ul class="hero-stats" role="list" data-reveal style="--delay:.32s">
+            <li><strong>7</strong><span>軌道零件</span></li>
+            <li><strong>6</strong><span>星章挑戰</span></li>
+            <li><strong>12</strong><span>工坊徽章</span></li>
+            <li><strong>4</strong><span>互動物理課</span></li>
+          </ul>
         </div>
-        <footer class="viewport-footer">
-          <div class="footer-label" aria-hidden="true">試跑紀錄</div>
-          <dl class="stats" aria-label="機台計數">
-            <div><dt>完成循環</dt><dd id="laps">0</dd></div>
-            <div><dt>場上彈珠</dt><dd id="active">0</dd></div>
-            <div><dt>掉落</dt><dd id="drops">0</dd></div>
-          </dl>
-        </footer>
-      </section>
+      </div>
 
-      <aside class="panel inspector" id="inspector" aria-labelledby="inspector-heading">
-        <details class="panel-details" open>
-          <summary class="panel-heading"><h2 id="inspector-heading">零件設定</h2></summary>
-          <div class="panel-content">
-            <div class="connection-card">
-              <span class="connection-icon" aria-hidden="true"></span>
-              <div><strong id="connection-title">接合狀態</strong><span id="connection-detail">等待載入軌道</span></div>
+      <a class="scroll-cue" href="#story">
+        <span>向下探索</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- ============================ STORY ============================ -->
+    <section class="section story" id="story" aria-labelledby="story-title">
+      <div class="container story-grid">
+        <article class="letter" data-reveal aria-labelledby="letter-title">
+          <div class="letter-paper">
+            <p class="letter-stamp">星軌工坊 · 第 001 號委託</p>
+            <h3 class="letter-title" id="letter-title">致新來的學徒</h3>
+            <p>星軌工坊的升降機，從不在夜裡停歇。它把一顆顆彈珠送上高台，剩下的路，要靠你用木軌鋪成——下坡、彎道、翻轉、螺旋，每一段都得接得剛剛好。</p>
+            <p>只要軌道沒有缺口，彈珠就會沿著你設計的路線一路滾回升降機，再出發，一圈又一圈。</p>
+            <p>這不是魔法，是物理：高度化為速度，速度在摩擦裡悄悄流失，而升降機負責把能量補回來。</p>
+            <p>搭出你的第一條循環軌道吧。星星們在等著回家。</p>
+            <p class="letter-sign">—— 星軌工坊 工坊長</p>
+            <span class="letter-seal" aria-hidden="true"></span>
+          </div>
+        </article>
+
+        <div class="story-side">
+          <header class="section-head section-head--left">
+            <p class="kicker">Commission</p>
+            <h2 class="section-title" id="story-title">工坊委託</h2>
+            <p class="section-lead">星軌彈珠工坊是一座可以在瀏覽器裡遊玩的 3D 彈珠軌道工作台。你的委託只有三件事：</p>
+          </header>
+          <ol class="goal-list" role="list">
+            <li data-reveal>
+              <span class="goal-medal" aria-hidden="true"><svg class="icon"><use href="img/sprite.svg#p-rail"/></svg></span>
+              <div><h3>鋪設軌道</h3><p>從升降機出口出發，新零件會自動接在軌道末端，也能自由拖曳、旋轉與調整高度。</p></div>
+            </li>
+            <li data-reveal style="--delay:.08s">
+              <span class="goal-medal" aria-hidden="true"><svg class="icon"><use href="img/sprite.svg#i-cycle"/></svg></span>
+              <div><h3>接通閉環</h3><p>讓最後一段軌道回到升降機入口，彈珠就會被送回高處，無限循環。</p></div>
+            </li>
+            <li data-reveal style="--delay:.16s">
+              <span class="goal-medal" aria-hidden="true"><svg class="icon"><use href="img/sprite.svg#i-bolt"/></svg></span>
+              <div><h3>讀懂能量</h3><p>打開「能量帳本」，即時看見位能如何化為動能，又在摩擦中流失。</p></div>
+            </li>
+          </ol>
+          <div class="mascot-note" data-reveal style="--delay:.22s">
+            <img src="img/mascot.svg" alt="工坊學徒小珠" width="96" height="99" loading="lazy">
+            <p><strong>小珠</strong>升降機的高度是 <b>5.05</b>。把每段零件的落差加起來剛好等於它，軌道就接得回來喔！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ GUIDE ============================ -->
+    <section class="section guide" id="guide" aria-labelledby="guide-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="kicker">How to Play</p>
+          <h2 class="section-title" id="guide-title">三步上手</h2>
+          <p class="section-lead">不需要說明書。點一點零件、按一下放球，軌道哪裡有缺口，彈珠會直接告訴你。</p>
+        </header>
+        <ol class="steps" role="list">
+          <li class="step frame" data-reveal>
+            <span class="step-no">01</span>
+            <div class="step-art" aria-hidden="true">
+              <svg class="icon"><use href="img/sprite.svg#p-rail"/></svg>
+              <svg class="icon"><use href="img/sprite.svg#p-right"/></svg>
+              <svg class="icon"><use href="img/sprite.svg#p-loop"/></svg>
             </div>
-            <label class="repeat-toggle">
-              <input type="checkbox" id="repeat" checked>
-              <span class="switch-track" aria-hidden="true"></span>
-              <span>接通後循環</span>
-            </label>
-            <div class="selection-heading"><h3 id="selection-title">未選取零件</h3></div>
-            <p class="selection-empty" id="selection-empty">點選場景中的軌道，再拖曳調整。也可輸入座標和角度。</p>
-            <div id="selection-fields" hidden>
-              <div class="transform-fields">
-                <label for="position-x"><span>X</span> 左右</label>
-                <input id="position-x" type="number" inputmode="decimal" step="0.1" aria-label="X 左右位置">
-                <label for="position-z"><span>Z</span> 前後</label>
-                <input id="position-z" type="number" inputmode="decimal" step="0.1" aria-label="Z 前後位置">
-                <label for="position-y"><span>Y</span> 高度</label>
-                <input id="position-y" type="number" inputmode="decimal" step="0.1" aria-label="Y 高度">
-                <label for="rotation"><span>°</span> 旋轉</label>
-                <input id="rotation" type="number" inputmode="decimal" step="1" aria-label="旋轉角度">
-              </div>
-              <div class="piece-actions">
-                <button type="button" class="quiet-button snap-button" id="snap">吸附接合</button>
-                <button type="button" class="quiet-button danger-button" id="delete">移除</button>
-              </div>
+            <h3>選零件，接軌道</h3>
+            <p>點選零件庫，新零件會自動接上軌道末端。想自由擺放時，用移動、旋轉、高度三種工具拖曳調整。</p>
+          </li>
+          <li class="step frame" data-reveal style="--delay:.1s">
+            <span class="step-no">02</span>
+            <div class="step-art" aria-hidden="true">
+              <svg class="icon"><use href="img/sprite.svg#i-marble"/></svg>
+              <svg class="icon"><use href="img/sprite.svg#i-play"/></svg>
+            </div>
+            <h3>放球試跑</h3>
+            <p>按「放球」或空白鍵。軌道有缺口時彈珠會掉落——掉下去的地方，就是需要補強的接點。</p>
+          </li>
+          <li class="step frame" data-reveal style="--delay:.2s">
+            <span class="step-no">03</span>
+            <div class="step-art" aria-hidden="true">
+              <svg class="icon"><use href="img/sprite.svg#i-cycle"/></svg>
+              <svg class="icon"><use href="img/sprite.svg#p-lift"/></svg>
+            </div>
+            <h3>接通循環</h3>
+            <p>終點接回升降機入口，閉環就完成了。彈珠會被螺旋升降機送回高處，一圈又一圈地跑。</p>
+          </li>
+        </ol>
+        <div class="keys" data-reveal>
+          <p class="keys-title">操作速查</p>
+          <ul role="list">
+            <li><kbd>Space</kbd>放球</li>
+            <li><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>移動／旋轉／高度</li>
+            <li><kbd>Ctrl</kbd>+<kbd>Z</kbd>復原</li>
+            <li><kbd>Delete</kbd>移除零件</li>
+            <li><span class="key-gesture">拖曳空白處</span>旋轉視角</li>
+            <li><span class="key-gesture">滾輪／雙指</span>縮放</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CHALLENGES ============================ -->
+    <section class="section challenges" id="challenges" aria-labelledby="challenges-title">
+      <div class="container--wide">
+        <header class="section-head" data-reveal>
+          <p class="kicker">Star Trials</p>
+          <h2 class="section-title" id="challenges-title">星章挑戰</h2>
+          <p class="section-lead">六道由淺入深的軌道謎題，每關三顆星。所有零件的落差加總要剛好等於升降機的 5.05，路線還得繞回原點——動手之前，先動動腦。</p>
+        </header>
+        <ol class="quests" role="list">
+          <li class="quest" data-challenge="c1" data-reveal>
+            <div class="quest-head"><span class="quest-no">I</span><span class="chip">入門</span></div>
+            <h3>初次閉環</h3>
+            <p>從升降機出口出發，鋪一條能回到升降機入口的路。</p>
+            <ul class="quest-goals" role="list"><li>接通閉環</li><li>完成 3 圈循環</li><li>只用 8 件零件</li></ul>
+            <div class="quest-foot">
+              <span class="stars" data-stars aria-label="尚未獲得星章"></span>
+              <a class="btn btn--sm btn--ghost" href="play/?challenge=c1">挑戰</a>
+            </div>
+          </li>
+          <li class="quest" data-challenge="c2" data-reveal style="--delay:.06s">
+            <div class="quest-head"><span class="quest-no">II</span><span class="chip">螺旋</span></div>
+            <h3>螺旋迴廊</h3>
+            <p>把繞柱一圈的螺旋軌編進閉環。落差少了一點？想想接點的容許誤差。</p>
+            <ul class="quest-goals" role="list"><li>閉環中包含螺旋軌</li><li>完成 5 圈循環</li><li>9 件以內完成</li></ul>
+            <div class="quest-foot">
+              <span class="stars" data-stars aria-label="尚未獲得星章"></span>
+              <a class="btn btn--sm btn--ghost" href="play/?challenge=c2">挑戰</a>
+            </div>
+          </li>
+          <li class="quest" data-challenge="c3" data-reveal style="--delay:.12s">
+            <div class="quest-head"><span class="quest-no">III</span><span class="chip">翻轉</span></div>
+            <h3>雙重翻轉</h3>
+            <p>垂直翻轉會讓軌道側移 0.27。一個對不齊，那就用兩個互相抵消。</p>
+            <ul class="quest-goals" role="list"><li>閉環中包含垂直翻轉</li><li>使用兩個垂直翻轉</li><li>9 件以內完成</li></ul>
+            <div class="quest-foot">
+              <span class="stars" data-stars aria-label="尚未獲得星章"></span>
+              <a class="btn btn--sm btn--ghost" href="play/?challenge=c3">挑戰</a>
+            </div>
+          </li>
+          <li class="quest" data-challenge="c4" data-reveal style="--delay:.18s">
+            <div class="quest-head"><span class="quest-no">IV</span><span class="chip">節奏</span></div>
+            <h3>波浪三重奏</h3>
+            <p>波浪軌左右擺盪、落差 0.50。湊出三段波浪，再讓機台穩穩地跑。</p>
+            <ul class="quest-goals" role="list"><li>閉環中包含 2 段波浪軌</li><li>包含 3 段波浪軌</li><li>連續 10 圈零掉落</li></ul>
+            <div class="quest-foot">
+              <span class="stars" data-stars aria-label="尚未獲得星章"></span>
+              <a class="btn btn--sm btn--ghost" href="play/?challenge=c4">挑戰</a>
+            </div>
+          </li>
+          <li class="quest" data-challenge="c5" data-reveal style="--delay:.24s">
+            <div class="quest-head"><span class="quest-no">V</span><span class="chip">組合</span></div>
+            <h3>百變工匠</h3>
+            <p>直軌、下坡、彎道、波浪、翻轉、螺旋——一條軌道能塞進幾種零件？</p>
+            <ul class="quest-goals" role="list"><li>使用 5 種零件</li><li>使用 6 種零件</li><li>6 種零件且 10 件以內</li></ul>
+            <div class="quest-foot">
+              <span class="stars" data-stars aria-label="尚未獲得星章"></span>
+              <a class="btn btn--sm btn--ghost" href="play/?challenge=c5">挑戰</a>
+            </div>
+          </li>
+          <li class="quest" data-challenge="c6" data-reveal style="--delay:.3s">
+            <div class="quest-head"><span class="quest-no">VI</span><span class="chip">巨構</span></div>
+            <h3>摩天迴廊</h3>
+            <p>直軌沒有落差，卻能拉長路線。蓋一座繞滿工作台的巨型迴廊。</p>
+            <ul class="quest-goals" role="list"><li>12 件以上的閉環</li><li>16 件以上的閉環</li><li>20 件以上的閉環</li></ul>
+            <div class="quest-foot">
+              <span class="stars" data-stars aria-label="尚未獲得星章"></span>
+              <a class="btn btn--sm btn--ghost" href="play/?challenge=c6">挑戰</a>
+            </div>
+          </li>
+        </ol>
+        <p class="quests-total" data-reveal>已收集星章 <strong data-star-total>0</strong> / 18</p>
+      </div>
+    </section>
+
+    <!-- ============================ CODEX ============================ -->
+    <section class="section codex-section" id="codex" aria-labelledby="codex-title">
+      <div class="container--wide">
+        <header class="section-head" data-reveal>
+          <p class="kicker">Track Codex</p>
+          <h2 class="section-title" id="codex-title">零件圖鑑</h2>
+          <p class="section-lead">每一段軌道都有自己的脾氣：有的負責加速，有的負責轉向，有的只是為了好看。認識它們，才能組出會循環的機台。</p>
+        </header>
+        <div class="codex frame" data-reveal>
+          <div class="codex-tabs" role="tablist" aria-label="軌道零件">
+            <button type="button" role="tab" id="tab-rail" aria-controls="part-rail" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#p-rail"/></svg><span>下坡</span></button>
+            <button type="button" role="tab" id="tab-straight" aria-controls="part-straight" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#p-straight"/></svg><span>直軌</span></button>
+            <button type="button" role="tab" id="tab-curve" aria-controls="part-curve" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#p-right"/></svg><span>彎道</span></button>
+            <button type="button" role="tab" id="tab-wave" aria-controls="part-wave" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#p-wave"/></svg><span>波浪軌</span></button>
+            <button type="button" role="tab" id="tab-loop" aria-controls="part-loop" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#p-loop"/></svg><span>垂直翻轉</span></button>
+            <button type="button" role="tab" id="tab-helix" aria-controls="part-helix" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#p-helix"/></svg><span>螺旋軌</span></button>
+            <button type="button" role="tab" id="tab-lift" aria-controls="part-lift" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#p-lift"/></svg><span>升降機</span></button>
+          </div>
+
+          <div class="codex-panel" role="tabpanel" id="part-rail" aria-labelledby="tab-rail">
+            <figure class="codex-figure"><img src="img/parts/rail.webp" width="900" height="700" loading="lazy" alt="下坡軌道：兩條木軌與枕木組成的斜坡"></figure>
+            <div class="codex-info">
+              <p class="eyebrow">Slope · 加速零件</p>
+              <h3>下坡</h3>
+              <span class="stars codex-rarity" aria-label="稀有度三星"><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg></span>
+              <dl class="codex-stats">
+                <div><dt>落差</dt><dd>1.15</dd></div>
+                <div><dt>長度</dt><dd>2.10</dd></div>
+                <div><dt>轉向</dt><dd>直行</dd></div>
+              </dl>
+              <p class="codex-desc">工坊最可靠的加速器。四段下坡的落差加起來是 4.60，再配上四個彎道，就是升降機的完整高度。</p>
+              <p class="codex-note"><span>物理筆記</span>忽略摩擦時，高度每下降 <var>h</var>，速度的平方就增加 <var>2gh</var>——這就是位能轉換成動能。</p>
             </div>
           </div>
-        </details>
-      </aside>
-    </div>
-    <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+          <div class="codex-panel" role="tabpanel" id="part-straight" aria-labelledby="tab-straight" hidden>
+            <figure class="codex-figure"><img src="img/parts/straight.webp" width="900" height="700" loading="lazy" alt="水平直軌：保持速度的平直木軌"></figure>
+            <div class="codex-info">
+              <p class="eyebrow">Straight · 延長零件</p>
+              <h3>直軌</h3>
+              <span class="stars codex-rarity" aria-label="稀有度三星"><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg></span>
+              <dl class="codex-stats">
+                <div><dt>落差</dt><dd>0</dd></div>
+                <div><dt>長度</dt><dd>2.10</dd></div>
+                <div><dt>轉向</dt><dd>直行</dd></div>
+              </dl>
+              <p class="codex-desc">完全水平的軌道。它不改變高度，因此能拉長路線、調整形狀，而不破壞落差的總帳。</p>
+              <p class="codex-note"><span>物理筆記</span>在水平面上，重力和運動方向垂直，不做功。彈珠靠慣性前進，只會被摩擦慢慢拖慢。</p>
+            </div>
+          </div>
+          <div class="codex-panel" role="tabpanel" id="part-curve" aria-labelledby="tab-curve" hidden>
+            <figure class="codex-figure"><img src="img/parts/curve.webp" width="900" height="700" loading="lazy" alt="九十度彎道：沿圓弧轉向的木軌"></figure>
+            <div class="codex-info">
+              <p class="eyebrow">Curve · 轉向零件</p>
+              <h3>左彎／右彎</h3>
+              <span class="stars codex-rarity" aria-label="稀有度四星"><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg></span>
+              <dl class="codex-stats">
+                <div><dt>落差</dt><dd>0.11</dd></div>
+                <div><dt>半徑</dt><dd>1.30</dd></div>
+                <div><dt>轉向</dt><dd>90°</dd></div>
+              </dl>
+              <p class="codex-desc">讓軌道轉九十度的圓弧，並順勢降低一點高度。想讓路線繞回升降機，至少需要四個彎道。</p>
+              <p class="codex-note"><span>物理筆記</span>轉彎需要向心力 <var>F = mv²/r</var>。速度越快、彎道越急，軌道側壁就得推得越用力。</p>
+            </div>
+          </div>
+          <div class="codex-panel" role="tabpanel" id="part-wave" aria-labelledby="tab-wave" hidden>
+            <figure class="codex-figure"><img src="img/parts/wave.webp" width="900" height="700" loading="lazy" alt="波浪軌：左右擺動的 S 形木軌"></figure>
+            <div class="codex-info">
+              <p class="eyebrow">Wave · 節奏零件</p>
+              <h3>波浪軌</h3>
+              <span class="stars codex-rarity" aria-label="稀有度四星"><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg></span>
+              <dl class="codex-stats">
+                <div><dt>落差</dt><dd>0.50</dd></div>
+                <div><dt>長度</dt><dd>2.65</dd></div>
+                <div><dt>轉向</dt><dd>擺盪後直行</dd></div>
+              </dl>
+              <p class="codex-desc">先往一側擺、再往另一側擺的 S 形彎。出口方向和入口相同，很適合放在需要一點落差、又不想改變方向的地方。</p>
+              <p class="codex-note"><span>物理筆記</span>方向不斷改變，代表彈珠一直在「加速」——加速度不只是變快，轉彎也是一種加速度。</p>
+            </div>
+          </div>
+          <div class="codex-panel" role="tabpanel" id="part-loop" aria-labelledby="tab-loop" hidden>
+            <figure class="codex-figure"><img src="img/parts/loop.webp" width="900" height="700" loading="lazy" alt="垂直翻轉：讓彈珠倒立繞一整圈的環形木軌"></figure>
+            <div class="codex-info">
+              <p class="eyebrow">Vertical Loop · 招牌零件</p>
+              <h3>垂直翻轉</h3>
+              <span class="stars codex-rarity" aria-label="稀有度五星"><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg></span>
+              <dl class="codex-stats">
+                <div><dt>落差</dt><dd>0.98</dd></div>
+                <div><dt>側移</dt><dd>0.27</dd></div>
+                <div><dt>轉向</dt><dd>翻轉後直行</dd></div>
+              </dl>
+              <p class="codex-desc">彈珠沿著圓環倒立繞一圈，是整座機台最吸睛的一段。出口會往旁邊偏 0.27，規劃路線時要記得補回來。</p>
+              <p class="codex-note"><span>物理筆記</span>在最高點，速度必須滿足 <var>v² ≥ gR</var> 才不會脫軌。實心球從靜止滾下時，起點至少要比環底高 <var>2.7R</var>。</p>
+              <a class="link-arrow" href="learn/loop/">閱讀垂直迴圈課文<svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-arrow"/></svg></a>
+            </div>
+          </div>
+          <div class="codex-panel" role="tabpanel" id="part-helix" aria-labelledby="tab-helix" hidden>
+            <figure class="codex-figure"><img src="img/parts/helix.webp" width="900" height="700" loading="lazy" alt="螺旋軌：繞著立柱盤旋一圈的木軌"></figure>
+            <div class="codex-info">
+              <p class="eyebrow">Helix · 招牌零件</p>
+              <h3>螺旋軌</h3>
+              <span class="stars codex-rarity" aria-label="稀有度五星"><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg></span>
+              <dl class="codex-stats">
+                <div><dt>落差</dt><dd>1.04</dd></div>
+                <div><dt>長度</dt><dd>2.55</dd></div>
+                <div><dt>轉向</dt><dd>盤旋後直行</dd></div>
+              </dl>
+              <p class="codex-desc">沿著立柱盤旋一圈，在很小的面積裡完成一大段下降。出口不偏不倚，是取代下坡的優雅選擇。</p>
+              <p class="codex-note"><span>物理筆記</span>螺旋其實是「捲起來的斜坡」：把同樣的落差攤在更長的路徑上，坡度變緩，加速也比較溫和。</p>
+            </div>
+          </div>
+          <div class="codex-panel" role="tabpanel" id="part-lift" aria-labelledby="tab-lift" hidden>
+            <figure class="codex-figure"><img src="img/parts/lift.webp" width="900" height="700" loading="lazy" alt="螺旋升降機：齒輪帶動木製阿基米德螺旋，把彈珠往上送"></figure>
+            <div class="codex-info">
+              <p class="eyebrow">Archimedes Lift · 動力核心</p>
+              <h3>螺旋升降機</h3>
+              <span class="stars codex-rarity" aria-label="稀有度五星"><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg><svg class="icon"><use href="img/sprite.svg#i-star"/></svg></span>
+              <dl class="codex-stats">
+                <div><dt>高度</dt><dd>5.05</dd></div>
+                <div><dt>螺距</dt><dd>0.78</dd></div>
+                <div><dt>齒輪比</dt><dd>22 : 13</dd></div>
+              </dl>
+              <p class="codex-desc">機台的心臟。齒輪帶動木製螺旋轉動，每轉一圈就把彈珠抬高一個螺距。它是唯一能讓彈珠「往上走」的零件。</p>
+              <p class="codex-note"><span>物理筆記</span>彈珠滾一圈會因摩擦損失能量，永動機並不存在。升降機的馬達做功，把損失的能量補回來，循環才能持續。</p>
+              <a class="link-arrow" href="learn/lift-and-gears/">閱讀升降機與齒輪課文<svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PHYSICS ============================ -->
+    <section class="section physics" id="physics" aria-labelledby="physics-title">
+      <div class="container--wide">
+        <header class="section-head" data-reveal>
+          <p class="kicker">Physics Lab</p>
+          <h2 class="section-title" id="physics-title">物理學堂</h2>
+          <p class="section-lead">為什麼彈珠越滾越快？為什麼翻轉時不會掉下來？為什麼一定要有升降機？把工坊裡的現象拆開來看，每一課都附互動實驗。</p>
+        </header>
+        <div class="physics-grid">
+          <figure class="lab frame" data-lab="energy" data-reveal>
+            <figcaption class="lab-head">
+              <span class="eyebrow">Live Experiment</span>
+              <strong>能量滑坡實驗</strong>
+              <span class="lab-sub">拖動起點高度、調整摩擦，看位能怎麼變成動能與熱。</span>
+            </figcaption>
+            <div class="lab-body"></div>
+          </figure>
+          <ul class="lessons" role="list">
+            <li data-reveal>
+              <a class="lesson-card" href="learn/energy/">
+                <span class="lesson-no">01</span>
+                <span class="lesson-text"><strong>位能與動能</strong><span>彈珠為什麼越滾越快？用能量守恆算出它的速度。</span></span>
+                <svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-arrow"/></svg>
+              </a>
+            </li>
+            <li data-reveal style="--delay:.06s">
+              <a class="lesson-card" href="learn/loop/">
+                <span class="lesson-no">02</span>
+                <span class="lesson-text"><strong>垂直迴圈與向心力</strong><span>倒立繞圈卻不會掉下來，關鍵是頂點的速度。</span></span>
+                <svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-arrow"/></svg>
+              </a>
+            </li>
+            <li data-reveal style="--delay:.12s">
+              <a class="lesson-card" href="learn/friction/">
+                <span class="lesson-no">03</span>
+                <span class="lesson-text"><strong>摩擦與永動機</strong><span>能量跑去哪了？為什麼彈珠永遠回不到原本的高度。</span></span>
+                <svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-arrow"/></svg>
+              </a>
+            </li>
+            <li data-reveal style="--delay:.18s">
+              <a class="lesson-card" href="learn/lift-and-gears/">
+                <span class="lesson-no">04</span>
+                <span class="lesson-text"><strong>螺旋升降機與齒輪</strong><span>兩千年前的抽水機，如何把彈珠送回高處。</span></span>
+                <svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-arrow"/></svg>
+              </a>
+            </li>
+            <li data-reveal style="--delay:.24s">
+              <a class="lesson-card lesson-card--teacher" href="learn/teachers/">
+                <span class="lesson-no"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-cap"/></svg></span>
+                <span class="lesson-text"><strong>教師專區</strong><span>45 分鐘課程設計、學習單與課堂提問。</span></span>
+                <svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-arrow"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ BADGES ============================ -->
+    <section class="section badges-section" id="badges" aria-labelledby="badges-title">
+      <div class="container--wide">
+        <header class="section-head" data-reveal>
+          <p class="kicker">Atelier Badges</p>
+          <h2 class="section-title" id="badges-title">工坊徽章</h2>
+          <p class="section-lead">在工作台、星章挑戰與物理學堂裡完成特定成就，就能點亮徽章。進度保存在你的瀏覽器裡。</p>
+          <div class="badge-progress" data-reveal>
+            <span>已點亮 <strong data-badge-count>0</strong> / 12</span>
+            <span class="badge-meter" aria-hidden="true"><i data-badge-meter></i></span>
+          </div>
+        </header>
+        <ul class="badges" role="list">
+          <li class="badge" data-badge="first-loop" data-reveal><span class="badge-medal"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-cycle"/></svg></span><strong>初次閉環</strong><span>第一次接通循環軌道</span></li>
+          <li class="badge" data-badge="first-ball" data-reveal><span class="badge-medal"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-marble"/></svg></span><strong>啟程</strong><span>放出第一顆彈珠</span></li>
+          <li class="badge" data-badge="loop-master" data-reveal><span class="badge-medal"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#p-loop"/></svg></span><strong>翻轉高手</strong><span>讓彈珠在閉環中通過垂直翻轉</span></li>
+          <li class="badge" data-badge="helix-fan" data-reveal><span class="badge-medal"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#p-helix"/></svg></span><strong>螺旋迷</strong><span>用兩個螺旋軌接通閉環</span></li>
+          <li class="badge" data-badge="hundred-laps" data-reveal><span class="badge-medal"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-infinity"/></svg></span><strong>百轉千迴</strong><span>累計完成 100 圈循環</span></li>
+          <li class="badge" data-badge="flawless" data-reveal><span class="badge-medal"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-shield"/></svg></span><strong>零失誤</strong><span>連續 20 圈沒有任何掉落</span></li>
+          <li class="badge" data-badge="architect" data-reveal><span class="badge-medal"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-tower"/></svg></span><strong>建築師</strong><span>用 16 件以上零件接通閉環</span></li>
+          <li class="badge" data-badge="collector" data-reveal><span class="badge-medal"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-gem"/></svg></span><strong>收藏家</strong><span>一條閉環用上 6 種零件</span></li>
+          <li class="badge" data-badge="rookie" data-reveal><span class="badge-medal"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-star"/></svg></span><strong>星章新秀</strong><span>任一道挑戰拿到三顆星</span></li>
+          <li class="badge" data-badge="all-stars" data-reveal><span class="badge-medal"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-crown"/></svg></span><strong>滿天星斗</strong><span>六道挑戰全部三星</span></li>
+          <li class="badge" data-badge="scholar" data-reveal><span class="badge-medal"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-book"/></svg></span><strong>物理學徒</strong><span>答對物理學堂的一回小測驗</span></li>
+          <li class="badge" data-badge="sharer" data-reveal><span class="badge-medal"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-share"/></svg></span><strong>分享工坊</strong><span>產生一條軌道分享連結</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ FAQ ============================ -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="kicker">Q &amp; A</p>
+          <h2 class="section-title" id="faq-title">常見問題</h2>
+        </header>
+        <div class="faq" data-reveal>
+          <details>
+            <summary>星軌彈珠工坊是什麼？</summary>
+            <p>一款免費的瀏覽器 3D 彈珠軌道遊戲。你可以在木製機台上拼接下坡、直軌、彎道、波浪軌、垂直翻轉與螺旋軌，接通螺旋升降機後，彈珠就會無限循環。遊戲同時是物理教具：能量帳本會即時顯示彈珠的位能、動能與摩擦損耗。</p>
+          </details>
+          <details>
+            <summary>需要下載或註冊嗎？</summary>
+            <p>不需要。用瀏覽器打開網頁就能玩。你的軌道、星章與徽章只存在自己的瀏覽器（localStorage）裡，不會上傳到任何伺服器。</p>
+          </details>
+          <details>
+            <summary>手機和平板可以玩嗎？</summary>
+            <p>可以。單指拖曳空白處旋轉視角、雙指縮放，點選零件就會自動接到軌道末端。建議使用支援 WebGL 2 的新版 Chrome、Safari、Edge 或 Firefox；畫面卡頓時，關閉其他分頁通常會有幫助。</p>
+          </details>
+          <details>
+            <summary>怎麼讓軌道循環？</summary>
+            <p>軌道必須從升降機出口一路接到升降機入口。升降機高 5.05，所有零件的落差加起來要剛好等於這個高度（接點容許約 ±0.12 的誤差），而且路線最後要繞回升降機底部。工作台右側的「高度預算」會即時告訴你還差多少。</p>
+          </details>
+          <details>
+            <summary>為什麼彈珠會掉下去？</summary>
+            <p>代表某個接點沒有對齊：位置、高度或方向差太多。編輯時，未接合的出口會顯示金色菱形、入口顯示青色圓環；把零件拖近後按「吸附接合」，就會自動對齊最近的接點。</p>
+          </details>
+          <details>
+            <summary>適合用在課堂上嗎？</summary>
+            <p>很適合國小高年級到國中的能量、力與運動單元。物理學堂有四篇附互動實驗的課文與小測驗，教師專區則提供一份 45 分鐘的課程設計、分組任務與提問建議。</p>
+          </details>
+          <details>
+            <summary>遊戲裡的物理是真實的嗎？</summary>
+            <p>彈珠沿軌道的加速度依坡度計算（a = −g·sinθ），並加入固定的滾動阻力；為了遊戲手感，速度設有上下限，因此數值是「相對值」。物理學堂的互動實驗則使用完整的能量守恆與向心力公式。</p>
+          </details>
+          <details>
+            <summary>可以分享我設計的軌道嗎？</summary>
+            <p>可以。在工作台按「分享」，整條軌道會被編碼成一段網址並複製到剪貼簿。朋友打開連結，就會在工作台載入同一條軌道。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CTA ============================ -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-inner" data-reveal>
+        <img src="img/mascot.svg" alt="" width="120" height="124" loading="lazy" class="cta-mascot">
+        <div>
+          <p class="kicker">Ready</p>
+          <h2 class="section-title" id="cta-title">升降機已經在轉了</h2>
+          <p class="section-lead">準備好讓第一顆彈珠回家了嗎？</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn--lg" href="play/"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-play"/></svg>開始搭建</a>
+          <a class="btn btn--lg btn--ghost" href="play/?mode=idle">觀看展示運轉</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <dialog id="help" aria-labelledby="help-heading">
-    <form method="dialog" class="dialog-head">
-      <h2 id="help-heading">工作台操作</h2>
-      <button type="submit" class="icon-button close-button" aria-label="關閉操作說明">×</button>
-    </form>
-    <ol>
-      <li>從零件庫新增軌道，在場景中點選要調整的零件。</li>
-      <li>選擇移動、旋轉或高度工具，再拖曳零件。需要精準定位時，可輸入座標和角度。</li>
-      <li>把出口移近下一段入口，再用「吸附接合」。軌道從升降機出口接回入口後，就能循環。</li>
-      <li>按「放球測試」或空白鍵。彈珠通過缺口時會掉落。</li>
-    </ol>
-  </dialog>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="./">
+          <img src="img/logo.svg" alt="" width="42" height="42">
+          <span class="brand-text"><strong>星軌彈珠工坊</strong><small>MARBLE RUN</small></span>
+        </a>
+        <p>一座可以在瀏覽器裡遊玩的 3D 彈珠軌道工作台，結合遊戲、設計與物理教育。免費、免下載。</p>
+      </div>
+      <div class="footer-col">
+        <h2>Play</h2>
+        <ul>
+          <li><a href="play/">自由搭建</a></li>
+          <li><a href="play/?mode=challenge">星章挑戰</a></li>
+          <li><a href="play/?mode=idle">展示運轉</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="learn/">物理學堂</a></li>
+          <li><a href="learn/energy/">位能與動能</a></li>
+          <li><a href="learn/loop/">垂直迴圈與向心力</a></li>
+          <li><a href="learn/friction/">摩擦與永動機</a></li>
+          <li><a href="learn/lift-and-gears/">螺旋升降機與齒輪</a></li>
+          <li><a href="learn/teachers/">教師專區</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Atelier</h2>
+        <ul>
+          <li><a href="#codex">零件圖鑑</a></li>
+          <li><a href="#badges">工坊徽章</a></li>
+          <li><a href="#faq">常見問題</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-base">
+      <span>© 2026 星軌彈珠工坊 Marble Run · marble-run.sectools.tw</span>
+      <span>3D 繪圖使用 <a href="https://threejs.org/" rel="noopener">Three.js</a>（MIT License）</span>
+    </div>
+  </footer>
+
+  <nav class="side-dots" aria-label="頁面章節">
+    <a href="#top" data-label="主視覺"></a>
+    <a href="#story" data-label="工坊委託"></a>
+    <a href="#guide" data-label="玩法"></a>
+    <a href="#challenges" data-label="星章挑戰"></a>
+    <a href="#codex" data-label="零件圖鑑"></a>
+    <a href="#physics" data-label="物理學堂"></a>
+    <a href="#badges" data-label="徽章"></a>
+    <a href="#faq" data-label="問答"></a>
+  </nav>
 </body>
 </html>

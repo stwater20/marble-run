@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>摩擦與永動機：彈珠的能量跑去哪裡了？｜物理學堂 — 星軌彈珠工坊</title>
+  <meta name="description" content="彈珠為什麼最後總會停下來？用 U 形軌道認識摩擦、熱與聲音、滾動阻力，了解永動機為什麼做不出來，以及彈珠機台為什麼需要升降機。附互動實驗與小測驗。">
+  <link rel="canonical" href="https://marble-run.sectools.tw/learn/friction/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0a0d2e">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="星軌彈珠工坊 Marble Run">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:url" content="https://marble-run.sectools.tw/learn/friction/">
+  <meta property="og:title" content="摩擦與永動機：彈珠的能量跑去哪裡了？">
+  <meta property="og:description" content="彈珠為什麼最後總會停下來？用 U 形軌道認識摩擦、熱與聲音、滾動阻力，了解永動機為什麼做不出來，以及彈珠機台為什麼需要升降機。附互動實驗與小測驗。">
+  <meta property="og:image" content="https://marble-run.sectools.tw/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="星軌彈珠工坊：暮色星空下的木製 3D 彈珠機台">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="摩擦與永動機：彈珠的能量跑去哪裡了？">
+  <meta name="twitter:description" content="彈珠為什麼最後總會停下來？用 U 形軌道認識摩擦、熱與聲音、滾動阻力，了解永動機為什麼做不出來，以及彈珠機台為什麼需要升降機。附互動實驗與小測驗。">
+  <meta name="twitter:image" content="https://marble-run.sectools.tw/img/og-image.jpg">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../img/icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+TC:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/theme.css?v=2">
+  <link rel="stylesheet" href="../../css/learn.css?v=2">
+  <link rel="stylesheet" href="../../css/lab.css?v=2">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="../../js/progress.js?v=2" defer></script>
+  <script src="../../js/site.js?v=2" defer></script>
+  <script src="../../js/labs/energy.js?v=2" defer></script>
+  <script src="../../js/labs/quiz.js?v=2" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://marble-run.sectools.tw/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "物理學堂",
+          "item": "https://marble-run.sectools.tw/learn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "摩擦與永動機",
+          "item": "https://marble-run.sectools.tw/learn/friction/"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "Article",
+        "LearningResource"
+      ],
+      "@id": "https://marble-run.sectools.tw/learn/friction/#lesson",
+      "headline": "摩擦與永動機：彈珠的能量跑去哪裡了？",
+      "name": "摩擦與永動機：彈珠的能量跑去哪裡了？",
+      "description": "彈珠為什麼最後總會停下來？用 U 形軌道認識摩擦、熱與聲音、滾動阻力，了解永動機為什麼做不出來，以及彈珠機台為什麼需要升降機。附互動實驗與小測驗。",
+      "url": "https://marble-run.sectools.tw/learn/friction/",
+      "image": "https://marble-run.sectools.tw/img/og-image.jpg",
+      "inLanguage": "zh-Hant-TW",
+      "educationalLevel": "國小高年級至國中",
+      "learningResourceType": [
+        "課程",
+        "互動實驗",
+        "測驗"
+      ],
+      "educationalUse": [
+        "自主學習",
+        "課堂教學"
+      ],
+      "isAccessibleForFree": true,
+      "timeRequired": "PT15M",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "摩擦力"
+        },
+        {
+          "@type": "Thing",
+          "name": "滾動阻力"
+        },
+        {
+          "@type": "Thing",
+          "name": "能量守恆"
+        },
+        {
+          "@type": "Thing",
+          "name": "永動機"
+        },
+        {
+          "@type": "Thing",
+          "name": "熱力學"
+        }
+      ],
+      "teaches": [
+        "摩擦會把動能轉換成熱與聲音",
+        "滾動阻力與表面材質的關係",
+        "永動機為什麼不可能實現",
+        "機台需要外部能量輸入才能持續運轉"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "星軌彈珠工坊 Marble Run",
+        "url": "https://marble-run.sectools.tw/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "星軌彈珠工坊 Marble Run",
+        "url": "https://marble-run.sectools.tw/"
+      },
+      "datePublished": "2026-12-09",
+      "isPartOf": {
+        "@id": "https://marble-run.sectools.tw/learn/#collection"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="site learn">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="site-nav site-nav--solid" id="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../" aria-label="星軌彈珠工坊 首頁">
+        <img src="../../img/logo.svg" alt="" width="42" height="42">
+        <span class="brand-text"><strong>星軌彈珠工坊</strong><small>MARBLE RUN</small></span>
+      </a>
+      <nav aria-label="主選單">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../../">首頁</a></li>
+          <li><a href="../../play/">工作台</a></li>
+          <li><a href="../../learn/">物理學堂</a></li>
+          <li><a href="../../learn/energy/">能量</a></li>
+          <li><a href="../../learn/loop/">迴圈</a></li>
+          <li><a href="../../learn/friction/" aria-current="page">摩擦</a></li>
+          <li><a href="../../learn/lift-and-gears/">齒輪</a></li>
+          <li><a href="../../learn/teachers/">教師專區</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn music-btn" data-music aria-pressed="false" aria-label="背景音樂" title="背景音樂">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <a class="btn btn--sm" href="../../play/">開始搭建</a>
+        <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="開啟選單">
+          <svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="lesson-hero">
+      <div class="container lesson-hero-inner">
+        <div class="lesson-hero-copy">
+          <nav class="breadcrumb" aria-label="導覽路徑"><ol role="list"><li><a href="../../">首頁</a></li><li><a href="../../learn/">物理學堂</a></li><li aria-current="page">摩擦與永動機</li></ol></nav>
+          <p class="kicker">Lesson 03 · Friction</p>
+          <h1 class="lesson-title">摩擦與永動機</h1>
+          <p class="lesson-lead">在 U 形軌道上放開彈珠，它會來回滾動，但每次都爬得比上一次低一點，最後停在谷底。能量跑到哪裡去了？為什麼從來沒有人做出永遠不停的機器？</p>
+          <ul class="lesson-meta" role="list"><li class="chip">閱讀約 15 分鐘</li><li class="chip">互動實驗</li><li class="chip">小測驗 4 題</li><li class="chip">國小高年級至國中</li></ul>
+        </div>
+        <div class="lesson-hero-art" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#i-infinity"/></svg></div>
+      </div>
+    </header>
+    <div class="container lesson-layout">
+      <aside class="lesson-toc" aria-label="本課目錄">
+        <span class="eyebrow">Contents</span>
+        <ol role="list"><li><a href="#where">能量跑去哪裡了</a></li><li><a href="#rolling-resistance">滾動阻力</a></li><li><a href="#perpetual">永動機的夢</a></li><li><a href="#lift">機台為什麼需要升降機</a></li><li><a href="#lab">動手實驗</a></li><li><a href="#try">在工坊裡試試</a></li><li><a href="#quiz-title">小測驗</a></li></ol>
+        <div class="toc-cta"><a class="btn btn--sm btn--ghost" href="../../play/">開啟工作台</a></div>
+      </aside>
+      <article class="prose">
+          <section aria-labelledby="where">
+            <h2 id="where">能量跑去哪裡了</h2>
+            <p>把彈珠放在 U 形軌道的一端，它會滾到另一邊、再滾回來，像鐘擺一樣來回擺盪。可是仔細觀察就會發現：每一次折返的位置，都比上一次低一點點。照第一課的能量守恆，位能和動能加起來應該不變才對，那少掉的能量到哪裡去了？</p>
+            <figure class="figure">
+              <div class="figure-art">
+                <svg viewBox="0 0 720 300" role="img" aria-labelledby="fig-uramp-t fig-uramp-d"><title id="fig-uramp-t">U 形軌道上的折返高度</title><desc id="fig-uramp-d">彈珠從 U 形軌道左上方出發，第一次在右側折返時比起點低，第二次在左側折返時又更低。谷底標示能量變成了熱與聲音。</desc>
+                  <line class="guide" x1="40" y1="50" x2="680" y2="50"/>
+                  <line class="guide" x1="40" y1="87" x2="680" y2="87"/>
+                  <line class="guide" x1="40" y1="117" x2="680" y2="117"/>
+                  <text class="t-gold t-small" x="360" y="44" text-anchor="middle">起點高度</text>
+                  <text class="t-small" x="360" y="81" text-anchor="middle">第 1 次折返（右側）</text>
+                  <text class="t-small" x="360" y="111" text-anchor="middle">第 2 次折返（左側）</text>
+                  <path class="track-shadow" d="M60 50 Q360 420 660 50"/>
+                  <path class="track" d="M60 50 Q360 420 660 50"/>
+                  <circle class="ball" cx="70" cy="42" r="9"/>
+                  <circle class="ball" cx="618" cy="78" r="9" style="opacity: .75"/>
+                  <circle class="ball" cx="129" cy="108" r="9" style="opacity: .55"/>
+                  <path class="arrow-rose" d="M318 262 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0" style="stroke-width: 2"/>
+                  <text class="t-rose" x="360" y="286" text-anchor="middle">熱與聲音</text>
+                </svg>
+              </div>
+              <figcaption>彈珠每次折返都比上一次低：每來回一趟，就有一部分能量變成了熱與聲音。</figcaption>
+            </figure>
+            <p>答案是：它變成了<strong>熱</strong>和<strong>聲音</strong>。彈珠滾過木頭時會發出咕嚕咕嚕的聲音，聲音是空氣的振動，製造振動需要能量。彈珠和軌道接觸的地方會被反覆壓扁又彈回，材料內部的分子被推來推去，溫度就微微升高。只是這些熱量非常少，用手摸也感覺不出來。</p>
+            <aside class="callout callout--note">
+              <p class="callout-label"><svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#i-book"/></svg>物理筆記</p>
+              <p>能量守恆並沒有被打破。總能量 = 位能 + 動能 + 熱 + 聲音……一點都沒少。只是熱和聲音散到四周以後，就很難再收集回來讓彈珠重新爬高。這些能量還在，卻已經「用不回來」了。</p>
+            </aside>
+          </section>
+          <section aria-labelledby="rolling-resistance">
+            <h2 id="rolling-resistance">滾動阻力</h2>
+            <p>滾動比滑動省力得多，這正是人類發明輪子的原因。但滾動也不是完全沒有阻力。彈珠壓在軌道上時，接觸的地方會產生極小的凹陷，彈珠必須不斷「爬出」自己壓出來的小坑，這種阻礙叫做<strong>滾動阻力</strong>。</p>
+            <div class="formula">
+              <span class="formula-label">滾動阻力</span>
+              <p class="formula-main"><var>f</var><span class="op">≈</span><var>μ</var><var>m</var><var>g</var></p>
+              <p class="formula-note"><var>μ</var> 是滾動阻力係數。堅硬的球在堅硬的軌道上，<var>μ</var> 往往只有千分之幾到百分之一左右。</p>
+            </div>
+            <p>影響彈珠能跑多遠的因素有很多：</p>
+            <ul>
+              <li><strong>材質軟硬</strong>：軟的表面（地毯、海綿）凹陷多、阻力大；堅硬的玻璃、鋼、拋光木頭阻力小。</li>
+              <li><strong>表面平整度</strong>：軌道接縫、木紋和灰塵都會讓彈珠顛簸，每顛一下就損失一點能量。</li>
+              <li><strong>碰撞</strong>：轉彎時撞到護欄，會瞬間損失不少能量，還伴隨清脆的「喀」一聲。</li>
+              <li><strong>空氣阻力</strong>：速度越快越明顯，不過對小小的彈珠來說影響不大。</li>
+            </ul>
+            <aside class="callout callout--think">
+              <p class="callout-label"><svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#i-bulb"/></svg>想一想</p>
+              <p>腳踏車輪胎氣不足時，騎起來為什麼特別累？</p>
+              <details><summary>看答案</summary><p>輪胎變軟，和地面接觸時凹陷得更厲害，滾動阻力變大。你的雙腳必須額外付出這份能量，而它最後都變成了輪胎發熱。</p></details>
+            </aside>
+          </section>
+          <section aria-labelledby="perpetual">
+            <h2 id="perpetual">永動機的夢</h2>
+            <p>幾百年來，許多發明家嘗試製造<strong>永動機</strong>：一旦啟動，不需要任何能量輸入就能永遠運轉，最好還能對外做功、替人類免費發電。常見的設計包括邊緣掛著重錘、號稱會一直轉的「過重輪」，用磁鐵互相推動的轉盤，以及自己抽水給自己的水車。</p>
+            <p>但這些設計全部失敗了。原因就是我們剛剛看到的：每一次運動都會有一點能量變成熱和聲音。只要沒有外部能量補充，機器的總能量只會越來越少，最後一定會停下來。</p>
+            <figure class="figure">
+              <div class="figure-art">
+                <svg viewBox="0 0 640 270" role="img" aria-labelledby="fig-laps-t fig-laps-d"><title id="fig-laps-t">每一圈剩下的能量</title><desc id="fig-laps-d">示意圖：假設每跑一圈損失 18% 的能量，五圈之後剩下的能量不到一半，其餘都變成了熱與聲音。</desc>
+                  <rect class="bar-ke" x="430" y="18" width="14" height="14"/><text x="450" y="30">剩下的能量</text>
+                  <rect class="bar-heat" x="430" y="42" width="14" height="14"/><text x="450" y="54">變成熱與聲音</text>
+                  <line class="line-dim" x1="40" y1="230" x2="400" y2="230"/>
+                  <rect class="bar-heat" x="52" y="50" width="44" height="0.0"/>
+                  <rect class="bar-ke" x="52" y="50.0" width="44" height="180.0"/>
+                  <text class="t-small" x="74" y="68.0" text-anchor="middle" style="fill: #1b1440; font-weight: 700">100%</text>
+                  <text class="t-dim" x="74" y="252" text-anchor="middle">第 1 圈</text>
+                  <rect class="bar-heat" x="122" y="50" width="44" height="32.4"/>
+                  <rect class="bar-ke" x="122" y="82.4" width="44" height="147.6"/>
+                  <text class="t-small" x="144" y="100.4" text-anchor="middle" style="fill: #1b1440; font-weight: 700">82%</text>
+                  <text class="t-dim" x="144" y="252" text-anchor="middle">第 2 圈</text>
+                  <rect class="bar-heat" x="192" y="50" width="44" height="59.0"/>
+                  <rect class="bar-ke" x="192" y="109.0" width="44" height="121.0"/>
+                  <text class="t-small" x="214" y="127.0" text-anchor="middle" style="fill: #1b1440; font-weight: 700">67%</text>
+                  <text class="t-dim" x="214" y="252" text-anchor="middle">第 3 圈</text>
+                  <rect class="bar-heat" x="262" y="50" width="44" height="80.8"/>
+                  <rect class="bar-ke" x="262" y="130.8" width="44" height="99.2"/>
+                  <text class="t-small" x="284" y="148.8" text-anchor="middle" style="fill: #1b1440; font-weight: 700">55%</text>
+                  <text class="t-dim" x="284" y="252" text-anchor="middle">第 4 圈</text>
+                  <rect class="bar-heat" x="332" y="50" width="44" height="98.6"/>
+                  <rect class="bar-ke" x="332" y="148.6" width="44" height="81.4"/>
+                  <text class="t-small" x="354" y="166.6" text-anchor="middle" style="fill: #1b1440; font-weight: 700">45%</text>
+                  <text class="t-dim" x="354" y="252" text-anchor="middle">第 5 圈</text>
+                  <text class="t-gold" x="430" y="120">永動機的夢想：</text>
+                  <text x="430" y="146">每一圈都維持 100%，</text>
+                  <text x="430" y="170">還能多出能量去點燈。</text>
+                  <text class="t-rose" x="430" y="206">現實：一定會一點一點變少。</text>
+                </svg>
+              </div>
+              <figcaption>示意圖：假設每跑一圈損失 18%，五圈之後剩下的能量就不到一半。</figcaption>
+            </figure>
+            <p>科學家把這些觀察整理成<strong>熱力學定律</strong>：能量不會憑空產生，也不會憑空消失；而且在真實的過程中，一定會有一部分能量變成難以再利用的熱。因此，許多國家的專利機構對自稱永動機的發明特別嚴格，常常要求拿出真正能運作的實物。</p>
+            <aside class="callout callout--think">
+              <p class="callout-label"><svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#i-bulb"/></svg>想一想</p>
+              <p>網路影片說：「這台磁鐵輪子已經連續轉了三天！」你會怎麼檢查它是不是真的永動機？</p>
+              <details><summary>看答案</summary><p>先檢查有沒有藏著電池、馬達或電線；把它放進透明盒子觀察更久的時間。最關鍵的是：如果它真的是永動機，應該還能「多出」能量去點亮燈泡——到目前為止，從來沒有人做到過。</p></details>
+            </aside>
+          </section>
+          <section aria-labelledby="lift">
+            <h2 id="lift">機台為什麼需要升降機</h2>
+            <p>星軌彈珠工坊的機台讓彈珠一圈又一圈地跑，看起來很像永動機，對嗎？其實不是。機台中央有一座由馬達驅動的<strong>螺旋升降機</strong>，每一圈都把彈珠重新抬高，這就是外部能量的輸入。</p>
+            <figure class="figure">
+              <div class="figure-art">
+                <svg viewBox="0 0 640 270" role="img" aria-labelledby="fig-cycle-t fig-cycle-d"><title id="fig-cycle-t">彈珠機台的能量循環</title><desc id="fig-cycle-d">馬達驅動升降機，把電能變成彈珠的位能；彈珠沿軌道下坡，位能變成動能；摩擦把動能變成熱與聲音；彈珠回到底部，再由升降機補充能量。</desc><defs><marker id="cyc-sky" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--sky)"/></marker><marker id="cyc-rose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--rose)"/></marker><marker id="cyc-mint" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--mint)"/></marker><marker id="cyc-gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--gold-2)"/></marker></defs>
+                  <rect class="box" x="30" y="30" width="220" height="72" rx="6"/>
+                  <text class="t-gold" x="140" y="61" text-anchor="middle">① 馬達與升降機</text>
+                  <text class="t-small" x="140" y="85" text-anchor="middle">電能 → 位能</text>
+                  <rect class="box" x="390" y="30" width="220" height="72" rx="6"/>
+                  <text class="t-gold" x="500" y="61" text-anchor="middle">② 下坡、翻轉、螺旋</text>
+                  <text class="t-small" x="500" y="85" text-anchor="middle">位能 ⇄ 動能</text>
+                  <rect class="box-hot" x="390" y="170" width="220" height="72" rx="6"/>
+                  <text class="t-gold" x="500" y="201" text-anchor="middle">③ 摩擦與碰撞</text>
+                  <text class="t-small" x="500" y="225" text-anchor="middle">動能 → 熱與聲音</text>
+                  <rect class="box" x="30" y="170" width="220" height="72" rx="6"/>
+                  <text class="t-gold" x="140" y="201" text-anchor="middle">④ 回到升降機底部</text>
+                  <text class="t-small" x="140" y="225" text-anchor="middle">能量所剩無幾</text>
+                  <line class="arrow-gold" x1="256" y1="66" x2="382" y2="66" marker-end="url(#cyc-gold)"/>
+                  <line class="arrow-gold" x1="500" y1="108" x2="500" y2="162" marker-end="url(#cyc-gold)"/>
+                  <line class="arrow-gold" x1="384" y1="206" x2="258" y2="206" marker-end="url(#cyc-gold)"/>
+                  <line class="arrow-gold" x1="140" y1="164" x2="140" y2="110" marker-end="url(#cyc-gold)"/>
+                  <text class="t-big t-gold" x="320" y="134" text-anchor="middle">每一圈</text>
+                  <text class="t-dim" x="320" y="156" text-anchor="middle">都要補充能量</text>
+                  <text class="t-mint t-small" x="30" y="20">外部能量：插電的馬達</text>
+                </svg>
+              </div>
+              <figcaption>機台的能量循環：馬達透過升降機把能量補進來，摩擦再把能量帶走，兩者平衡，彈珠才能一直跑下去。</figcaption>
+            </figure>
+            <p>工坊也模擬了摩擦：彈珠在軌道上會受到一個固定大小的阻力，讓它慢慢失速；速度也被限制在一定範圍內，既不會慢到卡住，也不會快到飛出畫面。打開能量帳本，可以看到「摩擦損耗」那一列隨著彈珠前進越來越長；彈珠回到升降機時，這一列會變成「待補充」，表示升降機正在把損失的能量補回來。升降機怎麼運作，會在<a href="../../learn/lift-and-gears/">第四課</a>詳細介紹。</p>
+          </section>
+          <section aria-labelledby="lab">
+            <h2 id="lab">動手實驗</h2>
+            <p>回到第一課的 U 形軌道實驗，這次把注意力放在「滾動阻力 μ」和紅色的「熱與聲音」量表上。</p>
+            <figure class="lab frame" data-lab="energy">
+              <figcaption class="lab-head">
+                <span class="eyebrow">Live Experiment</span>
+                <strong>摩擦實驗</strong>
+                <span class="lab-sub">把滾動阻力 μ 調大，觀察彈珠每次折返的高度與熱的累積。</span>
+              </figcaption>
+              <div class="lab-body"></div>
+            </figure>
+            <aside class="callout callout--lab">
+              <p class="callout-label"><svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#i-flask"/></svg>工坊實驗</p>
+              <ol>
+                <li>把 μ 設為 0：彈珠是否每次都回到同樣的高度？</li>
+                <li>把 μ 依序設為 0.04、0.1、0.2，數一數彈珠來回幾次後停下。</li>
+                <li>觀察紅色的「熱與聲音」量表：它會不會再變回位能？為什麼？</li>
+              </ol>
+            </aside>
+          </section>
+          <aside class="try-block" aria-labelledby="try">
+            <img src="../../img/mascot.svg" alt="" width="100" height="103" loading="lazy">
+            <div>
+              <h2 id="try">在工坊裡試試</h2>
+              <ul><li>挑戰委託 IV「波浪三重奏」：連續的波浪軌會一點一點消耗能量，讓機台穩穩跑完十圈。</li><li>在自由搭建中鋪一段很長的直軌，觀察彈珠怎麼慢慢失速，再接一段下坡讓它恢復速度。</li><li>切換到展示運轉，看能量帳本裡的「摩擦損耗」怎麼變成「待補充」。</li></ul>
+              <div class="try-actions"><a class="btn" href="../../play/?challenge=c4"><svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#i-star"/></svg>挑戰委託 IV</a><a class="btn btn--ghost" href="../../play/?mode=idle"><svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#i-eye"/></svg>展示運轉</a></div>
+            </div>
+          </aside>
+        <section class="quiz frame" data-quiz aria-labelledby="quiz-title">
+          <div class="quiz-head">
+            <div>
+              <p class="eyebrow">Quick Quiz</p>
+              <h2 id="quiz-title">小測驗：摩擦與永動機</h2>
+              <p class="quiz-intro">選出答案後會立刻看到解說。全部答對可以點亮「物理學徒」徽章。</p>
+            </div>
+            <p class="quiz-score" data-quiz-score>答對 <b>0</b> / 4</p>
+          </div>
+          <div class="quiz-body"></div>
+          <script type="application/json">{"questions": [{"q": "彈珠在 U 形軌道上來回滾動，每次折返都比上一次低。少掉的能量主要變成了什麼？", "choices": ["直接消失了", "熱和聲音", "更多的位能", "彈珠的質量"], "answer": 1, "explain": "能量守恆並沒有被打破：少掉的位能與動能，透過摩擦和碰撞變成了熱與聲音，散到周圍環境裡。"}, {"q": "下列哪一種表面，彈珠滾動時的滾動阻力通常最大？", "choices": ["拋光的玻璃", "光滑的木軌", "厚厚的地毯", "鋼製軌道"], "answer": 2, "explain": "軟的表面被壓出的凹陷比較大，彈珠要不斷爬出小坑，所以滾動阻力最大。"}, {"q": "為什麼星軌工坊的機台可以一直循環運轉？", "choices": ["因為它是永動機", "因為遊戲裡完全沒有摩擦", "因為馬達驅動升降機持續補充能量", "因為彈珠越跑越快"], "answer": 2, "explain": "工坊有模擬摩擦，彈珠每圈都會損失能量；是升降機每圈把彈珠重新抬高，補回了這些能量。"}, {"q": "關於永動機，下列哪一個敘述正確？", "choices": ["只要磁鐵夠強就能做出來", "沒有外部能量輸入，機器的總能量只會減少，終究會停下", "放在真空中就能永遠運轉，還能一直對外供電", "已經有人做出來並大量販售"], "answer": 1, "explain": "真實的過程一定會有能量變成熱。沒有外部能量補充，機器只會越來越慢，更不可能多出能量對外供電。"}]}</script>
+        </section>
+          <nav class="lesson-pager" aria-label="上一課與下一課">
+          <a class="pager-link" href="../../learn/loop/"><small>PREVIOUS</small><strong>← 02 垂直迴圈與向心力</strong></a>
+          <a class="pager-link pager-link--next" href="../../learn/lift-and-gears/"><small>NEXT</small><strong>04 螺旋升降機與齒輪 →</strong></a>
+          </nav>
+      </article>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="../../">
+          <img src="../../img/logo.svg" alt="" width="42" height="42">
+          <span class="brand-text"><strong>星軌彈珠工坊</strong><small>MARBLE RUN</small></span>
+        </a>
+        <p>一座可以在瀏覽器裡遊玩的 3D 彈珠軌道工作台，結合遊戲、設計與物理教育。免費、免下載。</p>
+      </div>
+      <div class="footer-col">
+        <h2>Play</h2>
+        <ul>
+          <li><a href="../../play/">自由搭建</a></li>
+          <li><a href="../../play/?mode=challenge">星章挑戰</a></li>
+          <li><a href="../../play/?mode=idle">展示運轉</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../learn/">物理學堂</a></li>
+          <li><a href="../../learn/energy/">位能與動能</a></li>
+          <li><a href="../../learn/loop/">垂直迴圈與向心力</a></li>
+          <li><a href="../../learn/friction/">摩擦與永動機</a></li>
+          <li><a href="../../learn/lift-and-gears/">螺旋升降機與齒輪</a></li>
+          <li><a href="../../learn/teachers/">教師專區</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Atelier</h2>
+        <ul>
+          <li><a href="../../#codex">零件圖鑑</a></li>
+          <li><a href="../../#badges">工坊徽章</a></li>
+          <li><a href="../../#faq">常見問題</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-base">
+      <span>© 2026 星軌彈珠工坊 Marble Run · marble-run.sectools.tw</span>
+      <span>3D 繪圖使用 <a href="https://threejs.org/" rel="noopener">Three.js</a>（MIT License）</span>
+    </div>
+  </footer>
+</body>
+</html>

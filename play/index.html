@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>3D 彈珠工作台｜星軌彈珠工坊 Marble Run</title>
+  <meta name="description" content="免費線上 3D 彈珠軌道工作台：拼接下坡、彎道、垂直翻轉與螺旋軌，接通升降機做成無限循環。挑戰 6 道星章關卡，用能量帳本即時觀察位能、動能與摩擦損耗。">
+  <link rel="canonical" href="https://marble-run.sectools.tw/play/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0a0d2e">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="星軌彈珠工坊 Marble Run">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:url" content="https://marble-run.sectools.tw/play/">
+  <meta property="og:title" content="3D 彈珠工作台｜星軌彈珠工坊">
+  <meta property="og:description" content="拼接軌道、放球試跑、挑戰星章。免費、免下載，手機也能玩。">
+  <meta property="og:image" content="https://marble-run.sectools.tw/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://marble-run.sectools.tw/img/og-image.jpg">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../img/icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+TC:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../css/theme.css?v=2">
+  <link rel="stylesheet" href="../css/play.css?v=2">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="../vendor/three.js" defer></script>
+  <script src="../js/circuit.js?v=2" defer></script>
+  <script src="../js/assembly.js?v=2" defer></script>
+  <script src="../js/machine.js?v=2" defer></script>
+  <script src="../js/stage.js?v=2" defer></script>
+  <script src="../js/sound.js?v=2" defer></script>
+  <script src="../js/progress.js?v=2" defer></script>
+  <script src="../js/site.js?v=2" defer></script>
+  <script src="../js/workshop.js?v=2" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "星軌彈珠工坊", "item": "https://marble-run.sectools.tw/" },
+      { "@type": "ListItem", "position": 2, "name": "3D 彈珠工作台", "item": "https://marble-run.sectools.tw/play/" }
+    ]
+  }
+  </script>
+</head>
+<body class="app" data-mode="build">
+  <header class="game-bar">
+    <a class="brand" href="../" aria-label="回到星軌彈珠工坊首頁">
+      <img src="../img/logo.svg" alt="" width="38" height="38">
+      <span class="brand-text"><strong>星軌彈珠工坊</strong><small>WORKBENCH</small></span>
+    </a>
+    <nav class="mode-tabs" aria-label="遊戲模式">
+      <button type="button" data-mode="build" aria-pressed="true">
+        <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-grid"/></svg><span>自由搭建</span>
+      </button>
+      <button type="button" data-mode="challenge" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-star"/></svg><span>星章挑戰</span>
+      </button>
+      <button type="button" data-mode="idle" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-eye"/></svg><span>展示運轉</span>
+      </button>
+    </nav>
+    <div class="bar-actions">
+      <button type="button" class="star-chip" id="star-chip" title="星章挑戰進度">
+        <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-star"/></svg>
+        <span><b data-star-total>0</b><small> / 18</small></span>
+        <span class="sr-only">顆星章，開啟關卡選擇</span>
+      </button>
+      <button type="button" class="icon-btn" id="ledger-toggle" aria-pressed="true" aria-controls="ledger" aria-label="能量帳本" title="能量帳本">
+        <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-chart"/></svg>
+      </button>
+      <button type="button" class="icon-btn sound-btn" id="sound" aria-pressed="false" aria-label="音效" title="音效">
+        <svg class="icon icon-off" aria-hidden="true"><use href="../img/sprite.svg#i-mute"/></svg>
+        <svg class="icon icon-on" aria-hidden="true"><use href="../img/sprite.svg#i-sound"/></svg>
+      </button>
+      <button type="button" class="icon-btn music-btn" data-music aria-pressed="false" aria-label="背景音樂" title="背景音樂">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button type="button" class="icon-btn" id="help-button" aria-label="操作說明" aria-haspopup="dialog" title="操作說明">
+        <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-help"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace" id="main">
+    <h1 class="sr-only">星軌彈珠工坊 3D 彈珠工作台</h1>
+
+    <aside class="panel library" id="library" aria-labelledby="library-heading">
+      <header class="panel-head">
+        <p class="eyebrow">Parts</p>
+        <h2 id="library-heading">零件庫</h2>
+      </header>
+      <p class="panel-tip">點一下零件，它會自動接在軌道末端。</p>
+      <div class="parts" id="parts" role="group" aria-label="新增軌道零件"></div>
+      <div class="preset-row" role="group" aria-label="軌道配置">
+        <button type="button" class="ghost-btn" id="sample">
+          <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-sparkle"/></svg>範例
+        </button>
+        <button type="button" class="ghost-btn" id="clear">
+          <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-trash"/></svg>清空
+        </button>
+        <button type="button" class="ghost-btn" id="share">
+          <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-share"/></svg>分享
+        </button>
+      </div>
+    </aside>
+
+    <section class="viewport" aria-label="3D 工作區">
+      <div class="stage" id="stage">
+        <div class="markers" id="markers" hidden></div>
+      </div>
+
+      <div class="view-top">
+        <p class="machine-status" id="status" data-state="ready"><span class="status-dot" aria-hidden="true"></span><span id="status-text">準備中</span></p>
+        <div class="toolset" role="group" aria-label="操作工具">
+          <button type="button" data-tool="move" aria-pressed="true" aria-keyshortcuts="1" title="移動（1）">
+            <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-move"/></svg><span>移動</span>
+          </button>
+          <button type="button" data-tool="rotate" aria-pressed="false" aria-keyshortcuts="2" title="旋轉（2）">
+            <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-rotate"/></svg><span>旋轉</span>
+          </button>
+          <button type="button" data-tool="height" aria-pressed="false" aria-keyshortcuts="3" title="高度（3）">
+            <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-height"/></svg><span>高度</span>
+          </button>
+        </div>
+        <div class="view-actions">
+          <button type="button" class="round-btn" id="undo" aria-label="復原" title="復原（Ctrl+Z）" disabled>
+            <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-undo"/></svg>
+          </button>
+          <button type="button" class="round-btn" id="redo" aria-label="重做" title="重做（Ctrl+Y）" disabled>
+            <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-redo"/></svg>
+          </button>
+          <button type="button" class="round-btn" id="camera" aria-label="切換視角" title="切換視角">
+            <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-camera"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <section class="quest" id="quest" aria-labelledby="quest-title" hidden>
+        <div class="quest-head">
+          <p class="eyebrow" id="quest-eyebrow">Challenge I</p>
+          <button type="button" class="quest-fold" id="quest-fold" aria-expanded="true" aria-controls="quest-body" aria-label="收合委託內容">
+            <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-chevron"/></svg>
+          </button>
+        </div>
+        <h2 id="quest-title">初次閉環</h2>
+        <div class="quest-body" id="quest-body">
+          <p class="quest-brief" id="quest-brief"></p>
+          <ol class="quest-goals" id="quest-goals" role="list"></ol>
+          <p class="quest-round" id="quest-round"></p>
+          <ol class="quest-hints" id="quest-hints" role="list" hidden></ol>
+          <div class="quest-actions">
+            <button type="button" class="ghost-btn ghost-btn--sm" id="quest-hint">
+              <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-bulb"/></svg><span>提示</span>
+            </button>
+            <button type="button" class="ghost-btn ghost-btn--sm" id="quest-switch">
+              <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-flag"/></svg>選擇委託
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="idle-card" id="idle-card" aria-label="展示運轉說明" hidden>
+        <p class="eyebrow">Showcase</p>
+        <h2>展示運轉</h2>
+        <p>機台自動放球，每跑 24 圈換一種軌道配置。想自己動手？切換到「自由搭建」。</p>
+      </section>
+
+      <aside class="ledger" id="ledger" aria-labelledby="ledger-title">
+        <header class="ledger-head">
+          <h2 id="ledger-title">能量帳本</h2>
+          <span class="ledger-phase" id="ledger-phase">等待放球</span>
+        </header>
+        <div class="ledger-rows">
+          <div class="ledger-row is-potential">
+            <span class="ledger-label">位能</span>
+            <span class="ledger-bar"><i id="ledger-pe"></i></span>
+            <output id="ledger-pe-value">0%</output>
+          </div>
+          <div class="ledger-row is-kinetic">
+            <span class="ledger-label">動能</span>
+            <span class="ledger-bar"><i id="ledger-ke"></i></span>
+            <output id="ledger-ke-value">0%</output>
+          </div>
+          <div class="ledger-row is-heat">
+            <span class="ledger-label" id="ledger-heat-label">摩擦損耗</span>
+            <span class="ledger-bar"><i id="ledger-heat"></i></span>
+            <output id="ledger-heat-value">0%</output>
+          </div>
+        </div>
+        <p class="ledger-foot"><span>高度 <b id="ledger-height">–</b></span><span>速度 <b id="ledger-speed">–</b></span><a href="../learn/energy/">這是什麼？</a></p>
+      </aside>
+
+      <div class="view-bottom">
+        <dl class="stats" aria-label="機台計數">
+          <div class="is-laps"><dt>完成循環</dt><dd id="laps">0</dd></div>
+          <div><dt>場上彈珠</dt><dd id="active">0</dd></div>
+          <div><dt>掉落</dt><dd id="drops">0</dd></div>
+          <div><dt>最高速度</dt><dd id="top-speed">0.0</dd></div>
+        </dl>
+        <div class="run-controls">
+          <div class="speed" id="speed" role="group" aria-label="運轉速度" hidden>
+            <button type="button" data-speed="1" aria-pressed="true">1×</button>
+            <button type="button" data-speed="2" aria-pressed="false">2×</button>
+            <button type="button" data-speed="3" aria-pressed="false">3×</button>
+          </div>
+          <button type="button" class="btn btn--sm action-btn" id="action" aria-keyshortcuts="Space">
+            <svg class="icon icon-play" aria-hidden="true"><use href="../img/sprite.svg#i-play"/></svg>
+            <svg class="icon icon-pause" aria-hidden="true"><use href="../img/sprite.svg#i-pause"/></svg>
+            <span id="action-label">放球測試</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="view-hint" aria-hidden="true">
+        <span class="desktop-hint">拖曳空白處轉視角 · 右鍵平移 · 滾輪縮放</span>
+        <span class="touch-hint">拖曳空白處轉視角 · 雙指縮放</span>
+      </p>
+
+      <section class="fallback" id="fallback" aria-labelledby="fallback-heading" hidden>
+        <img src="../img/mascot.svg" alt="" width="120" height="120">
+        <h2 id="fallback-heading">3D 場景暫時無法啟動</h2>
+        <p>請使用支援 WebGL 2 的新版瀏覽器，並確認已開啟硬體加速。也可以先到<a href="../learn/">物理學堂</a>玩互動實驗。</p>
+      </section>
+      <noscript><p class="fallback">啟用 JavaScript 後即可遊玩 3D 彈珠工作台。</p></noscript>
+    </section>
+
+    <aside class="panel inspector" id="inspector" aria-labelledby="inspector-heading">
+      <header class="panel-head">
+        <p class="eyebrow">Inspector</p>
+        <h2 id="inspector-heading">軌道狀態</h2>
+      </header>
+      <div class="connection" id="connection" data-closed="false">
+        <span class="connection-icon" aria-hidden="true">
+          <svg class="icon icon-open"><use href="../img/sprite.svg#i-link"/></svg>
+          <svg class="icon icon-closed"><use href="../img/sprite.svg#i-cycle"/></svg>
+        </span>
+        <div><strong id="connection-title">接合狀態</strong><span id="connection-detail">等待載入軌道</span></div>
+      </div>
+      <div class="budget" id="budget" data-state="open">
+        <div class="budget-head"><span>高度預算</span><b id="budget-value">0.00 / 5.05</b></div>
+        <span class="budget-bar" aria-hidden="true"><i id="budget-fill"></i></span>
+        <p id="budget-note">升降機高 5.05：零件的落差加起來要剛好這麼多。</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="repeat" checked>
+        <span class="switch-track" aria-hidden="true"></span>
+        <span>接通後自動循環</span>
+      </label>
+
+      <div class="selection">
+        <h3 id="selection-title">零件屬性</h3>
+        <p class="selection-empty" id="selection-empty">點選場景中的軌道零件，再拖曳移動、旋轉或調整高度。需要精準時可以直接輸入數值。</p>
+        <div id="selection-fields" hidden>
+          <div class="fields">
+            <label for="position-x"><span>X</span>左右</label>
+            <input id="position-x" type="number" inputmode="decimal" step="0.1">
+            <label for="position-z"><span>Z</span>前後</label>
+            <input id="position-z" type="number" inputmode="decimal" step="0.1">
+            <label for="position-y"><span>Y</span>高度</label>
+            <input id="position-y" type="number" inputmode="decimal" step="0.1">
+            <label for="rotation"><span>°</span>旋轉</label>
+            <input id="rotation" type="number" inputmode="decimal" step="1">
+          </div>
+          <div class="piece-actions">
+            <button type="button" class="ghost-btn" id="snap">
+              <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-magnet"/></svg>吸附接合
+            </button>
+            <button type="button" class="ghost-btn ghost-btn--danger" id="delete">
+              <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-trash"/></svg>移除
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+  </main>
+
+  <dialog class="dialog" id="help" aria-labelledby="help-heading">
+    <div class="dialog-panel frame">
+      <form method="dialog" class="dialog-head">
+        <div>
+          <p class="eyebrow">How to Play</p>
+          <h2 id="help-heading">工作台操作</h2>
+        </div>
+        <button type="submit" class="icon-btn dialog-close" aria-label="關閉操作說明">
+          <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-close"/></svg>
+        </button>
+      </form>
+      <ol class="help-steps" role="list">
+        <li><b>1</b><p><strong>鋪軌道</strong>點零件庫的零件，它會自動接在軌道末端。第一件會接在升降機出口。</p></li>
+        <li><b>2</b><p><strong>算高度</strong>升降機高 5.05。所有零件的落差加起來剛好 5.05，最後一段的出口才會回到升降機入口。</p></li>
+        <li><b>3</b><p><strong>微調</strong>點選場景中的零件，用移動、旋轉、高度工具拖曳；拖近接點後按「吸附接合」。</p></li>
+        <li><b>4</b><p><strong>放球</strong>按「放球測試」或空白鍵。接通閉環後，彈珠會一圈又一圈地循環。</p></li>
+      </ol>
+      <h3 class="help-sub">快捷鍵</h3>
+      <dl class="keys">
+        <div><dt><kbd>Space</kbd></dt><dd>放球／暫停</dd></div>
+        <div><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>移動／旋轉／高度</dd></div>
+        <div><dt><kbd>Delete</kbd></dt><dd>移除選取的零件</dd></div>
+        <div><dt><kbd>Ctrl</kbd><kbd>Z</kbd></dt><dd>復原（加 Shift 重做）</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>取消選取</dd></div>
+      </dl>
+    </div>
+  </dialog>
+
+  <dialog class="dialog dialog--wide" id="challenge-dialog" aria-labelledby="challenge-heading">
+    <div class="dialog-panel frame">
+      <form method="dialog" class="dialog-head">
+        <div>
+          <p class="eyebrow">Star Commissions</p>
+          <h2 id="challenge-heading">選擇委託</h2>
+        </div>
+        <button type="submit" class="icon-btn dialog-close" aria-label="關閉關卡選擇">
+          <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-close"/></svg>
+        </button>
+      </form>
+      <p class="dialog-lead">每道委託有三個目標，各值一顆星章。草稿會自動保存，隨時可以換關。</p>
+      <ul class="challenge-list" id="challenge-list" role="list"></ul>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="complete-dialog" aria-labelledby="complete-title">
+    <div class="dialog-panel frame complete">
+      <div class="complete-rays" aria-hidden="true"></div>
+      <div class="complete-stars" aria-hidden="true">
+        <svg class="icon"><use href="../img/sprite.svg#i-star"/></svg>
+        <svg class="icon"><use href="../img/sprite.svg#i-star"/></svg>
+        <svg class="icon"><use href="../img/sprite.svg#i-star"/></svg>
+      </div>
+      <p class="kicker">Commission Complete</p>
+      <h2 id="complete-title">委託完成</h2>
+      <p class="complete-text" id="complete-text"></p>
+      <form method="dialog" class="complete-actions">
+        <button type="submit" class="btn btn--sm btn--ghost" value="stay">留在這裡</button>
+        <button type="submit" class="btn btn--sm" id="complete-next" value="next">下一道委託</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="share-dialog" aria-labelledby="share-heading">
+    <div class="dialog-panel frame">
+      <form method="dialog" class="dialog-head">
+        <div>
+          <p class="eyebrow">Share</p>
+          <h2 id="share-heading">分享這條軌道</h2>
+        </div>
+        <button type="submit" class="icon-btn dialog-close" aria-label="關閉分享">
+          <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-close"/></svg>
+        </button>
+      </form>
+      <p class="dialog-lead">整條軌道都編碼在這段網址裡。朋友打開連結，就會在自由搭建模式看到同一條軌道。</p>
+      <label class="share-field">
+        <span class="sr-only">分享連結</span>
+        <input id="share-url" type="text" readonly spellcheck="false">
+      </label>
+      <div class="share-actions">
+        <button type="button" class="btn btn--sm" id="share-copy">
+          <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-link"/></svg><span>複製連結</span>
+        </button>
+        <button type="button" class="btn btn--sm btn--ghost" id="share-native" hidden>
+          <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-share"/></svg>分享到…
+        </button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

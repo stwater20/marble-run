@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>螺旋升降機與齒輪：阿基米德螺旋、功與齒輪比｜物理學堂 — 星軌彈珠工坊</title>
+  <meta name="description" content="彈珠機台怎麼把彈珠送回高處？認識兩千年前的阿基米德螺旋、功 W = mgh 與功率，以及齒輪比如何改變轉速與扭力（22 : 13 ≈ 1.69 倍）。附互動齒輪實驗與小測驗。">
+  <link rel="canonical" href="https://marble-run.sectools.tw/learn/lift-and-gears/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0a0d2e">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="星軌彈珠工坊 Marble Run">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:url" content="https://marble-run.sectools.tw/learn/lift-and-gears/">
+  <meta property="og:title" content="螺旋升降機與齒輪：阿基米德螺旋、功與齒輪比">
+  <meta property="og:description" content="彈珠機台怎麼把彈珠送回高處？認識兩千年前的阿基米德螺旋、功 W = mgh 與功率，以及齒輪比如何改變轉速與扭力（22 : 13 ≈ 1.69 倍）。附互動齒輪實驗與小測驗。">
+  <meta property="og:image" content="https://marble-run.sectools.tw/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="星軌彈珠工坊：暮色星空下的木製 3D 彈珠機台">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="螺旋升降機與齒輪：阿基米德螺旋、功與齒輪比">
+  <meta name="twitter:description" content="彈珠機台怎麼把彈珠送回高處？認識兩千年前的阿基米德螺旋、功 W = mgh 與功率，以及齒輪比如何改變轉速與扭力（22 : 13 ≈ 1.69 倍）。附互動齒輪實驗與小測驗。">
+  <meta name="twitter:image" content="https://marble-run.sectools.tw/img/og-image.jpg">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../img/icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+TC:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/theme.css?v=2">
+  <link rel="stylesheet" href="../../css/learn.css?v=2">
+  <link rel="stylesheet" href="../../css/lab.css?v=2">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="../../js/progress.js?v=2" defer></script>
+  <script src="../../js/site.js?v=2" defer></script>
+  <script src="../../js/labs/gears.js?v=2" defer></script>
+  <script src="../../js/labs/quiz.js?v=2" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://marble-run.sectools.tw/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "物理學堂",
+          "item": "https://marble-run.sectools.tw/learn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "螺旋升降機與齒輪",
+          "item": "https://marble-run.sectools.tw/learn/lift-and-gears/"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "Article",
+        "LearningResource"
+      ],
+      "@id": "https://marble-run.sectools.tw/learn/lift-and-gears/#lesson",
+      "headline": "螺旋升降機與齒輪：阿基米德螺旋、功與齒輪比",
+      "name": "螺旋升降機與齒輪：阿基米德螺旋、功與齒輪比",
+      "description": "彈珠機台怎麼把彈珠送回高處？認識兩千年前的阿基米德螺旋、功 W = mgh 與功率，以及齒輪比如何改變轉速與扭力（22 : 13 ≈ 1.69 倍）。附互動齒輪實驗與小測驗。",
+      "url": "https://marble-run.sectools.tw/learn/lift-and-gears/",
+      "image": "https://marble-run.sectools.tw/img/og-image.jpg",
+      "inLanguage": "zh-Hant-TW",
+      "educationalLevel": "國小高年級至國中",
+      "learningResourceType": [
+        "課程",
+        "互動實驗",
+        "測驗"
+      ],
+      "educationalUse": [
+        "自主學習",
+        "課堂教學"
+      ],
+      "isAccessibleForFree": true,
+      "timeRequired": "PT15M",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "阿基米德螺旋"
+        },
+        {
+          "@type": "Thing",
+          "name": "功"
+        },
+        {
+          "@type": "Thing",
+          "name": "功率"
+        },
+        {
+          "@type": "Thing",
+          "name": "齒輪"
+        },
+        {
+          "@type": "Thing",
+          "name": "簡單機械"
+        }
+      ],
+      "teaches": [
+        "阿基米德螺旋把轉動變成上升",
+        "功 W = mgh 與功率 P = W/t",
+        "齒輪比與轉速、扭力的關係",
+        "升降機補回摩擦損失的能量"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "星軌彈珠工坊 Marble Run",
+        "url": "https://marble-run.sectools.tw/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "星軌彈珠工坊 Marble Run",
+        "url": "https://marble-run.sectools.tw/"
+      },
+      "datePublished": "2026-12-09",
+      "isPartOf": {
+        "@id": "https://marble-run.sectools.tw/learn/#collection"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="site learn">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="site-nav site-nav--solid" id="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../" aria-label="星軌彈珠工坊 首頁">
+        <img src="../../img/logo.svg" alt="" width="42" height="42">
+        <span class="brand-text"><strong>星軌彈珠工坊</strong><small>MARBLE RUN</small></span>
+      </a>
+      <nav aria-label="主選單">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../../">首頁</a></li>
+          <li><a href="../../play/">工作台</a></li>
+          <li><a href="../../learn/">物理學堂</a></li>
+          <li><a href="../../learn/energy/">能量</a></li>
+          <li><a href="../../learn/loop/">迴圈</a></li>
+          <li><a href="../../learn/friction/">摩擦</a></li>
+          <li><a href="../../learn/lift-and-gears/" aria-current="page">齒輪</a></li>
+          <li><a href="../../learn/teachers/">教師專區</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn music-btn" data-music aria-pressed="false" aria-label="背景音樂" title="背景音樂">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <a class="btn btn--sm" href="../../play/">開始搭建</a>
+        <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="開啟選單">
+          <svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="lesson-hero">
+      <div class="container lesson-hero-inner">
+        <div class="lesson-hero-copy">
+          <nav class="breadcrumb" aria-label="導覽路徑"><ol role="list"><li><a href="../../">首頁</a></li><li><a href="../../learn/">物理學堂</a></li><li aria-current="page">螺旋升降機與齒輪</li></ol></nav>
+          <p class="kicker">Lesson 04 · Lift & Gears</p>
+          <h1 class="lesson-title">螺旋升降機與齒輪</h1>
+          <p class="lesson-lead">彈珠滾下來很容易，要把它送回高處就得「做功」。兩千多年前的阿基米德螺旋，加上一對大小不同的齒輪，就是讓工坊機台循環不停的動力心臟。</p>
+          <ul class="lesson-meta" role="list"><li class="chip">閱讀約 15 分鐘</li><li class="chip">齒輪實驗</li><li class="chip">小測驗 4 題</li><li class="chip">國小高年級至國中</li></ul>
+        </div>
+        <div class="lesson-hero-art" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#p-lift"/></svg></div>
+      </div>
+    </header>
+    <div class="container lesson-layout">
+      <aside class="lesson-toc" aria-label="本課目錄">
+        <span class="eyebrow">Contents</span>
+        <ol role="list"><li><a href="#history">兩千年前的抽水機</a></li><li><a href="#screw">螺旋怎麼往上送</a></li><li><a href="#work">功與功率</a></li><li><a href="#gears">齒輪比</a></li><li><a href="#workshop">工坊裡的升降機</a></li><li><a href="#try">在工坊裡試試</a></li><li><a href="#quiz-title">小測驗</a></li></ol>
+        <div class="toc-cta"><a class="btn btn--sm btn--ghost" href="../../play/">開啟工作台</a></div>
+      </aside>
+      <article class="prose">
+          <section aria-labelledby="history">
+            <h2 id="history">兩千年前的抽水機</h2>
+            <p>相傳古希臘學者阿基米德（約西元前 287–212 年）介紹過一種抽水工具：把螺旋狀的葉片裝進一根傾斜的圓筒，下端泡在水裡，轉動上端的把手，水就會一格一格被「捲」上去，從頂端流出來。後人把它叫做<strong>阿基米德螺旋</strong>。</p>
+            <figure class="figure">
+              <div class="figure-art">
+                <svg viewBox="0 0 640 300" role="img" aria-labelledby="fig-screw-t fig-screw-d"><title id="fig-screw-t">阿基米德螺旋抽水機</title><desc id="fig-screw-d">傾斜的圓筒裡裝著螺旋葉片，下端泡在水裡。轉動上端的把手，葉片之間的小隔間把水一格一格往上送，最後從頂端流進水槽。</desc><defs><marker id="screw-sky" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--sky)"/></marker><marker id="screw-rose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--rose)"/></marker><marker id="screw-mint" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--mint)"/></marker><marker id="screw-gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--gold-2)"/></marker></defs>
+                  <path class="water" d="M0 238 Q 30 230 60 238 T 120 238 T 180 238 T 240 238 L 240 300 L 0 300 Z"/>
+                  <path d="M102.8 279.3 L492.8 109.3 L467.2 50.7 L77.2 220.7 Z" style="fill: rgb(201 143 78 / .1); stroke: #8a5c22; stroke-width: 1.5"/>
+                  <line class="line-dim" x1="77.2" y1="255.6" x2="500.2" y2="71.2"/>
+                  <ellipse class="water" cx="111.9" cy="259.0" rx="13" ry="6" transform="rotate(-23.6 111.9 259.0)"/><ellipse class="water" cx="172.4" cy="232.6" rx="13" ry="6" transform="rotate(-23.6 172.4 232.6)"/><ellipse class="water" cx="232.9" cy="206.2" rx="13" ry="6" transform="rotate(-23.6 232.9 206.2)"/><ellipse class="water" cx="293.4" cy="179.9" rx="13" ry="6" transform="rotate(-23.6 293.4 179.9)"/><ellipse class="water" cx="353.9" cy="153.5" rx="13" ry="6" transform="rotate(-23.6 353.9 153.5)"/><ellipse class="water" cx="414.4" cy="127.1" rx="13" ry="6" transform="rotate(-23.6 414.4 127.1)"/>
+                  <path d="M90.0 250.0 L93.6 253.4 L97.2 256.6 L100.7 259.5 L104.0 262.0 L107.0 263.9 L109.7 265.2 L112.2 265.8 L114.2 265.6 L116.0 264.6 L117.4 262.8 L118.5 260.3 L119.2 257.0 L119.8 253.2 L120.1 248.9 L120.2 244.2 L120.2 239.3 L120.3 234.3 L120.3 229.4 L120.4 224.7 L120.7 220.4 L121.3 216.6 L122.0 213.4 L123.1 210.8 L124.5 209.0 L126.3 208.0 L128.3 207.8 L130.8 208.4 L133.5 209.7 L136.6 211.6 L139.8 214.1 L143.3 217.0 L146.9 220.3 L150.5 223.6 L154.2 227.0 L157.7 230.2 L161.2 233.1 L164.5 235.6 L167.5 237.6 L170.2 238.8 L172.7 239.4 L174.7 239.2 L176.5 238.2 L177.9 236.4 L179.0 233.9 L179.8 230.7 L180.3 226.8 L180.6 222.5 L180.7 217.8 L180.7 212.9 L180.8 208.0 L180.8 203.0 L180.9 198.4 L181.2 194.0 L181.8 190.2 L182.5 187.0 L183.6 184.5 L185.0 182.7 L186.8 181.7 L188.9 181.5 L191.3 182.0 L194.0 183.3 L197.1 185.3 L200.3 187.8 L203.8 190.7 L207.4 193.9 L211.0 197.3 L214.7 200.6 L218.2 203.8 L221.7 206.8 L225.0 209.2 L228.0 211.2 L230.7 212.5 L233.2 213.0 L235.3 212.8 L237.0 211.8 L238.4 210.1 L239.5 207.5 L240.3 204.3 L240.8 200.5 L241.1 196.1 L241.2 191.5 L241.2 186.6 L241.3 181.6 L241.3 176.7 L241.4 172.0 L241.7 167.7 L242.3 163.8 L243.0 160.6 L244.1 158.1 L245.5 156.3 L247.3 155.3 L249.4 155.1 L251.8 155.7 L254.5 157.0 L257.6 158.9 L260.8 161.4 L264.3 164.3 L267.9 167.5 L271.5 170.9 L275.2 174.2 L278.7 177.5 L282.2 180.4 L285.5 182.9 L288.5 184.8 L291.2 186.1 L293.7 186.7 L295.8 186.5 L297.5 185.5 L298.9 183.7 L300.0 181.1 L300.8 177.9 L301.3 174.1 L301.6 169.8 L301.7 165.1 L301.8 160.2 L301.8 155.2 L301.8 150.3 L301.9 145.6 L302.2 141.3 L302.8 137.5 L303.5 134.2 L304.6 131.7 L306.0 129.9 L307.8 128.9 L309.9 128.7 L312.3 129.3 L315.0 130.6 L318.1 132.5 L321.3 135.0 L324.8 137.9 L328.4 141.1 L332.0 144.5 L335.7 147.9 L339.2 151.1 L342.7 154.0 L346.0 156.5 L349.0 158.4 L351.7 159.7 L354.2 160.3 L356.3 160.1 L358.0 159.1 L359.4 157.3 L360.5 154.8 L361.3 151.5 L361.8 147.7 L362.1 143.4 L362.2 138.7 L362.3 133.8 L362.3 128.8 L362.3 123.9 L362.4 119.2 L362.7 114.9 L363.3 111.1 L364.0 107.9 L365.1 105.3 L366.5 103.6 L368.3 102.6 L370.4 102.4 L372.8 102.9 L375.5 104.2 L378.6 106.2 L381.8 108.6 L385.3 111.6 L388.9 114.8 L392.5 118.1 L396.2 121.5 L399.7 124.7 L403.2 127.6 L406.5 130.1 L409.5 132.1 L412.2 133.4 L414.7 133.9 L416.8 133.7 L418.5 132.7 L419.9 130.9 L421.0 128.4 L421.8 125.2 L422.3 121.3 L422.6 117.0 L422.7 112.3 L422.8 107.4 L422.8 102.5 L422.8 97.6 L422.9 92.9 L423.2 88.6 L423.8 84.7 L424.5 81.5 L425.6 79.0 L427.0 77.2 L428.8 76.2 L430.9 76.0 L433.3 76.5 L436.0 77.8 L439.1 79.8 L442.3 82.3 L445.8 85.2 L449.4 88.4 L453.0 91.8 L456.7 95.1 L460.2 98.3 L463.7 101.3 L467.0 103.7 L470.0 105.7 L472.7 107.0 L475.2 107.6 L477.3 107.3 L479.0 106.3 L480.4 104.6 L481.5 102.0 L482.3 98.8 L482.8 95.0 L483.1 90.7" style="fill: none; stroke: #d9a35e; stroke-width: 4; stroke-linejoin: round"/>
+                  <circle class="wood" cx="500.2" cy="71.2" r="11"/>
+                  <line x1="500.2" y1="71.2" x2="504.2" y2="37.2" style="stroke: #c98f4e; stroke-width: 6; stroke-linecap: round"/>
+                  <text class="t-gold" x="518.2" y="41.2">轉動把手</text>
+                  <path d="M488.0 98.3 Q 540 110 556 150" style="fill: none; stroke: rgb(127 216 255 / .7); stroke-width: 6; stroke-linecap: round"/>
+                  <rect class="wood" x="520" y="150" width="100" height="26" rx="3"/>
+                  <rect class="water" x="524" y="152" width="92" height="10"/>
+                  <text class="t-dim" x="570" y="198" text-anchor="middle">流進水槽</text>
+                  <line class="arrow-gold" x1="132.6" y1="172.5" x2="297.6" y2="100.6" marker-end="url(#screw-gold)"/>
+                  <text class="t-gold t-small" x="208.7" y="121.9" transform="rotate(-23.6 208.7 121.9)">水沿著軸往上走</text>
+                  <text class="t-sky" x="20" y="226">水池</text>
+                  <text class="t-small" x="300" y="284">葉片間的小隔間各裝著一點水</text>
+                </svg>
+              </div>
+              <figcaption>阿基米德螺旋：轉動把手時，葉片之間的小隔間帶著水沿軸往上移動。</figcaption>
+            </figure>
+            <p>兩千多年後的今天，阿基米德螺旋仍在工作：污水處理廠用它抬升污水，農田用它灌溉，有些地方還反過來用——讓水從上往下流、推動螺旋轉動來發電。食品工廠運送穀物和塑膠粒的「螺旋輸送機」，原理也一模一樣。</p>
+          </section>
+          <section aria-labelledby="screw">
+            <h2 id="screw">螺旋怎麼往上送</h2>
+            <p>螺旋明明只是在原地「轉」，東西怎麼會「往上」走？關鍵在葉片之間形成的一個個小隔間。圓筒傾斜時，每個隔間的最低處會積住一點水；轉動螺旋，隔間的位置就沿著軸線慢慢往上移，水也被帶著一起爬升。每轉一圈，水就上升一個<strong>螺距</strong>的距離。</p>
+            <div class="formula">
+              <span class="formula-label">螺旋上升的高度</span>
+              <p class="formula-main"><var>H</var><span class="op">=</span><var>p</var><span class="op">×</span><var>n</var></p>
+              <p class="formula-note"><var>p</var>：螺距，葉片繞一圈時沿軸前進的距離　<var>n</var>：轉動的圈數</p>
+            </div>
+            <p>工坊機台的升降機是一根垂直的螺旋：螺距 0.78、總高度 5.05。算一算，彈珠要被轉 5.05 ÷ 0.78 ≈ 6.5 圈才會抵達頂端。垂直放置時，彈珠會想跟著螺旋一起轉，所以旁邊加了<strong>導軌</strong>擋住它。彈珠不能跟著轉，只好沿著螺紋往上爬，就像轉動螺絲時，被扶住的螺帽會沿著螺紋前進一樣。</p>
+            <aside class="callout callout--note">
+              <p class="callout-label"><svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#i-book"/></svg>物理筆記</p>
+              <p>生活中到處都是螺旋：螺絲、瓶蓋、絞肉機、鑽頭。它們都把「轉動」變成「前進」，而且轉很多圈才前進一點點，所以只要用小小的力氣轉動，就能產生很大的推力。</p>
+            </aside>
+          </section>
+          <section aria-labelledby="work">
+            <h2 id="work">功與功率</h2>
+            <p>要把彈珠抬高，必須付出能量。物理學把「用力讓物體沿著力的方向移動一段距離」叫做<strong>做功</strong>。把物體慢慢等速往上抬時，做的功剛好等於它增加的重力位能：</p>
+            <div class="formula">
+              <span class="formula-label">功</span>
+              <p class="formula-main"><var>W</var><span class="op">=</span><var>F</var><span class="op">×</span><var>d</var><span class="op">=</span><var>m</var><var>g</var><var>h</var></p>
+              <p class="formula-note">單位和能量一樣是焦耳（J）。做功就是在搬運能量。</p>
+            </div>
+            <p>同樣的功，可以很快做完，也可以慢慢做。每秒鐘做多少功，叫做<strong>功率</strong>，單位是瓦特（W）。</p>
+            <div class="formula">
+              <span class="formula-label">功率</span>
+              <p class="formula-main"><var>P</var><span class="op">=</span><span class="frac"><span><var>W</var></span><span><var>t</var></span></span></p>
+              <p class="formula-note">1 瓦特 = 每秒做 1 焦耳的功。</p>
+            </div>
+            <div class="worked">
+              <p class="worked-head"><svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#i-ruler"/></svg>範例：把 20 g 彈珠抬高 50 cm</p>
+              <ol><li>做的功：<var>W</var> = 0.02 × 9.8 × 0.5 = 0.098 J。</li><li>如果花 2 秒完成：<var>P</var> = 0.098 ÷ 2 ≈ 0.049 W。</li><li>對照一下：把 5 kg 的書包從地上提到 80 cm 高的桌面，需要 5 × 9.8 × 0.8 ≈ 39 J，是抬一顆彈珠的 400 倍。</li></ol>
+              <p class="answer">抬一顆彈珠只需要約 0.1 J，一顆小馬達就能輕鬆勝任。</p>
+            </div>
+            <aside class="callout callout--think">
+              <p class="callout-label"><svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#i-bulb"/></svg>想一想</p>
+              <p>走樓梯和搭手扶梯到二樓，你身體增加的位能一樣嗎？分別是誰在做功？</p>
+              <details><summary>看答案</summary><p>增加的位能一樣多，因為高度相同。走樓梯是你的肌肉在做功，搭手扶梯則是手扶梯的馬達在做功。跑上樓比走上樓累，是因為同樣的功在更短的時間內完成，功率比較大。</p></details>
+            </aside>
+          </section>
+          <section aria-labelledby="gears">
+            <h2 id="gears">齒輪比</h2>
+            <p>螺旋需要轉動，轉動來自馬達和齒輪。兩個齒輪咬合時，齒會一個接一個地傳過去：大齒輪轉一圈，會推過 22 個齒；小齒輪只有 13 個齒，被推過 22 個齒就得轉 22 ÷ 13 ≈ 1.69 圈。</p>
+            <figure class="figure">
+              <div class="figure-art">
+                <svg viewBox="0 0 640 300" role="img" aria-labelledby="fig-gears-t fig-gears-d"><title id="fig-gears-t">22 齒與 13 齒的齒輪組</title><desc id="fig-gears-d">左邊是 22 齒的主動輪，順時針轉動；右邊是 13 齒的從動輪，逆時針轉動，轉速約為主動輪的 1.69 倍。</desc><defs><marker id="gear-sky" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--sky)"/></marker><marker id="gear-rose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--rose)"/></marker><marker id="gear-mint" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--mint)"/></marker><marker id="gear-gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--gold-2)"/></marker></defs>
+                  <path class="wood" d="M257.6 140.3 L258.0 144.7 L273.9 146.9 L273.9 153.1 L258.0 155.3 L257.6 159.7 L256.8 164.1 L271.4 170.7 L269.7 176.6 L253.8 174.2 L252.1 178.4 L250.1 182.4 L262.3 192.8 L258.9 198.0 L244.4 191.2 L241.6 194.7 L238.5 198.0 L247.3 211.4 L242.6 215.5 L230.6 204.9 L226.9 207.4 L223.1 209.7 L227.7 225.1 L222.0 227.7 L213.5 214.1 L209.2 215.5 L204.9 216.6 L205.0 232.6 L198.9 233.5 L194.5 218.1 L190.0 218.2 L185.5 218.1 L181.1 233.5 L175.0 232.6 L175.1 216.6 L170.8 215.5 L166.5 214.1 L158.0 227.7 L152.3 225.1 L156.9 209.7 L153.1 207.4 L149.4 204.9 L137.4 215.5 L132.7 211.4 L141.5 198.0 L138.4 194.7 L135.6 191.2 L121.1 198.0 L117.7 192.8 L129.9 182.4 L127.9 178.4 L126.2 174.2 L110.3 176.6 L108.6 170.7 L123.2 164.1 L122.4 159.7 L122.0 155.3 L106.1 153.1 L106.1 146.9 L122.0 144.7 L122.4 140.3 L123.2 135.9 L108.6 129.3 L110.3 123.4 L126.2 125.8 L127.9 121.6 L129.9 117.6 L117.7 107.2 L121.1 102.0 L135.6 108.8 L138.4 105.3 L141.5 102.0 L132.7 88.6 L137.4 84.5 L149.4 95.1 L153.1 92.6 L156.9 90.3 L152.3 74.9 L158.0 72.3 L166.5 85.9 L170.8 84.5 L175.1 83.4 L175.0 67.4 L181.1 66.5 L185.5 81.9 L190.0 81.8 L194.5 81.9 L198.9 66.5 L205.0 67.4 L204.9 83.4 L209.2 84.5 L213.5 85.9 L222.0 72.3 L227.7 74.9 L223.1 90.3 L226.9 92.6 L230.6 95.1 L242.6 84.5 L247.3 88.6 L238.5 102.0 L241.6 105.3 L244.4 108.8 L258.9 102.0 L262.3 107.2 L250.1 117.6 L252.1 121.6 L253.8 125.8 L269.7 123.4 L271.4 129.3 L256.8 135.9 Z"/>
+                  <circle cx="219.7" cy="179.7" r="14" style="fill: #12153f"/><circle cx="160.3" cy="179.7" r="14" style="fill: #12153f"/><circle cx="160.3" cy="120.3" r="14" style="fill: #12153f"/><circle cx="219.7" cy="120.3" r="14" style="fill: #12153f"/>
+                  <circle cx="190.0" cy="150.0" r="9" style="fill: #12153f; stroke: #6b4818; stroke-width: 2"/>
+                  <circle class="fill-rose" cx="190.0" cy="90.0" r="6"/>
+                  <path class="wood-light" d="M280.0 167.1 L278.3 163.4 L262.4 165.7 L260.8 159.3 L276.0 154.1 L275.8 150.0 L276.0 145.9 L260.8 140.7 L262.4 134.3 L278.3 136.6 L280.0 132.9 L282.1 129.4 L271.1 117.7 L275.5 112.8 L288.4 122.3 L291.6 119.8 L295.1 117.6 L290.8 102.2 L297.0 99.8 L304.1 114.2 L308.1 113.5 L312.1 113.3 L315.5 97.6 L322.1 98.4 L321.6 114.4 L325.5 115.6 L329.3 117.3 L339.6 105.0 L345.0 108.8 L337.1 122.7 L340.0 125.6 L342.5 128.8 L357.4 122.7 L360.4 128.6 L347.0 137.3 L348.2 141.2 L348.9 145.2 L364.9 146.7 L364.9 153.3 L348.9 154.8 L348.2 158.8 L347.0 162.7 L360.4 171.4 L357.4 177.3 L342.5 171.2 L340.0 174.4 L337.1 177.3 L345.0 191.2 L339.6 195.0 L329.3 182.7 L325.5 184.4 L321.6 185.6 L322.1 201.6 L315.5 202.4 L312.1 186.7 L308.1 186.5 L304.1 185.8 L297.0 200.2 L290.8 197.8 L295.1 182.4 L291.6 180.2 L288.4 177.7 L275.5 187.2 L271.1 182.3 L282.1 170.6 Z"/>
+                  <circle cx="312.5" cy="150.0" r="7" style="fill: #12153f; stroke: #8a5c22; stroke-width: 2"/>
+                  <circle class="fill-sky" cx="312.5" cy="120.0" r="5"/>
+                  <path class="arrow-rose" d="M92.3 114.4 A 104 104 0 0 1 154.4 52.3" marker-end="url(#gear-rose)"/>
+                  <path class="arrow-sky" d="M380.2 125.4 A 72 72 0 0 0 337.1 82.3" marker-end="url(#gear-sky)"/>
+                  <text class="t-rose t-small" x="64" y="64">順時針</text>
+                  <text class="t-sky t-small" x="378" y="78">逆時針</text>
+                  <text x="190.0" y="270" text-anchor="middle">主動輪 22 齒</text>
+                  <text x="312.5" y="270" text-anchor="middle">從動輪 13 齒</text>
+                  <text class="t-gold" x="440" y="124">齒輪比</text>
+                  <text class="t-math" x="440" y="156">ω₂ ∶ ω₁ = 22 ∶ 13 ≈ 1.69</text>
+                  <text class="t-small" x="440" y="190">從動輪轉得比較快</text>
+                  <text class="t-small" x="440" y="214">扭力只剩約 0.59 倍</text>
+                  <text class="t-small" x="440" y="238">兩個齒輪轉向相反</text>
+                </svg>
+              </div>
+              <figcaption>22 齒的主動輪帶動 13 齒的從動輪：從動輪轉得快約 1.69 倍，轉向相反。</figcaption>
+            </figure>
+            <div class="formula">
+              <span class="formula-label">齒輪比</span>
+              <p class="formula-main"><span class="frac"><span><var>ω</var><sub>2</sub></span><span><var>ω</var><sub>1</sub></span></span><span class="op">=</span><span class="frac"><span><var>N</var><sub>1</sub></span><span><var>N</var><sub>2</sub></span></span><span class="op">，</span><span class="frac"><span><var>τ</var><sub>2</sub></span><span><var>τ</var><sub>1</sub></span></span><span class="op">=</span><span class="frac"><span><var>N</var><sub>2</sub></span><span><var>N</var><sub>1</sub></span></span></p>
+              <p class="formula-note"><var>N</var>：齒數　<var>ω</var>：轉速　<var>τ</var>：扭力（讓物體轉動的力量）；下標 1 是主動輪，2 是從動輪。</p>
+            </div>
+            <p>齒輪不會憑空變出能量：轉速變快，扭力就變小；轉速變慢，扭力就變大，兩者相乘（也就是功率）大致不變，只會被摩擦吃掉一點點。所以想要「省力」，就用小齒輪帶動大齒輪；想要「快」，就用大齒輪帶動小齒輪。另外別忘了，兩個直接咬合的齒輪，轉動方向一定相反。</p>
+            <p>腳踏車就是最好的例子：踏板上的大齒盤透過鏈條帶動後輪的小飛輪。爬坡時換到後面較大的飛輪，雙腳轉起來輕鬆，但車子跑得慢；在平路上換到小飛輪，每踩一圈後輪就轉好幾圈，速度自然變快。</p>
+            <figure class="lab frame" data-lab="gears">
+              <figcaption class="lab-head">
+                <span class="eyebrow">Live Experiment</span>
+                <strong>齒輪實驗</strong>
+                <span class="lab-sub">改變兩個齒輪的齒數與轉速，看轉速倍率與扭力倍率怎麼變化。</span>
+              </figcaption>
+              <div class="lab-body"></div>
+            </figure>
+            <aside class="callout callout--lab">
+              <p class="callout-label"><svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#i-flask"/></svg>工坊實驗</p>
+              <ol>
+                <li>按「套用機台 22 : 13」：主動輪每分鐘轉 12 圈時，從動輪每分鐘轉幾圈？</li>
+                <li>把兩個齒輪的齒數設成一樣，轉速倍率和扭力倍率會變成多少？</li>
+                <li>設計一組齒輪，讓從動輪的轉速「變慢 3 倍」。這時扭力變成幾倍？</li>
+              </ol>
+            </aside>
+          </section>
+          <section aria-labelledby="workshop">
+            <h2 id="workshop">工坊裡的升降機</h2>
+            <p>工坊機台的動力來自一組傳動齒輪：連著曲柄的 22 齒主動輪帶動 13 齒的從動輪，轉速提高約 1.69 倍，再把動力送到螺旋升降機。在 3D 工作台裡轉動視角，就能找到這組齒輪。</p>
+            <div class="table-wrap" role="region" aria-label="工坊升降機的規格" tabindex="0">
+              <table class="data-table"><caption>工坊使用自己的簡化單位。</caption>
+                <thead><tr><th scope="col">零件</th><th scope="col">工坊數值</th><th scope="col">說明</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主動輪</th><td>22 齒</td><td>連著曲柄，由馬達帶動</td></tr>
+                  <tr><th scope="row">從動輪</th><td>13 齒</td><td>轉速提高約 1.69 倍</td></tr>
+                  <tr><th scope="row">螺距 <var>p</var></th><td>0.78</td><td>螺旋每轉一圈，彈珠上升的高度</td></tr>
+                  <tr><th scope="row">升降機高度 <var>H</var></th><td>5.05</td><td>也是每一圈軌道的落差預算</td></tr>
+                  <tr><th scope="row">需要的圈數</th><td>約 6.5 圈</td><td>5.05 ÷ 0.78</td></tr>
+                  <tr><th scope="row">上升速度</th><td>1.82</td><td>固定速度，不受軌道設計影響</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>升降機以固定的速度把彈珠往上送。不管你在軌道上搭了多少零件，它每一圈都把彈珠抬高 5.05，這就是整條軌道可以「花用」的落差。這也是為什麼第一道挑戰要求：所有零件的落差加起來必須剛好是 5.05。換句話說，升降機做的功，正好補回彈珠一路上被摩擦帶走的能量。</p>
+          </section>
+          <aside class="try-block" aria-labelledby="try">
+            <img src="../../img/mascot.svg" alt="" width="100" height="103" loading="lazy">
+            <div>
+              <h2 id="try">在工坊裡試試</h2>
+              <ul><li>切換到展示運轉，觀察彈珠怎麼被螺旋一圈一圈送上去，並找找看機台的齒輪。</li><li>挑戰委託 I「初次閉環」：把升降機給的 5.05 落差，分配給下坡和彎道。</li><li>數一數：彈珠從升降機底部到頂端，螺旋大約轉了幾圈？</li></ul>
+              <div class="try-actions"><a class="btn" href="../../play/?mode=idle"><svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#i-eye"/></svg>觀看展示運轉</a><a class="btn btn--ghost" href="../../play/?challenge=c1"><svg class="icon" aria-hidden="true"><use href="../../img/sprite.svg#i-star"/></svg>挑戰委託 I</a></div>
+            </div>
+          </aside>
+        <section class="quiz frame" data-quiz aria-labelledby="quiz-title">
+          <div class="quiz-head">
+            <div>
+              <p class="eyebrow">Quick Quiz</p>
+              <h2 id="quiz-title">小測驗：升降機與齒輪</h2>
+              <p class="quiz-intro">選出答案後會立刻看到解說。全部答對可以點亮「物理學徒」徽章。</p>
+            </div>
+            <p class="quiz-score" data-quiz-score>答對 <b>0</b> / 4</p>
+          </div>
+          <div class="quiz-body"></div>
+          <script type="application/json">{"questions": [{"q": "22 齒的主動輪帶動 13 齒的從動輪，從動輪的轉速大約是主動輪的幾倍？", "choices": ["約 0.59 倍", "約 1.69 倍", "約 9 倍", "一樣快"], "answer": 1, "explain": "ω₂/ω₁ = N₁/N₂ = 22/13 ≈ 1.69。從動輪齒數少，轉得比較快。"}, {"q": "工坊升降機的螺距是 0.78、高度 5.05，彈珠大約要被轉幾圈才會到頂端？", "choices": ["約 4 圈", "約 6.5 圈", "約 39 圈", "1 圈"], "answer": 1, "explain": "圈數 = 高度 ÷ 螺距 = 5.05 ÷ 0.78 ≈ 6.5 圈。"}, {"q": "把 20 g 的彈珠等速抬高 0.5 m，至少要做多少功？（g = 9.8 m/s²）", "choices": ["0.098 J", "9.8 J", "0.01 J", "98 J"], "answer": 0, "explain": "W = mgh = 0.02 × 9.8 × 0.5 = 0.098 J。記得把公克換成公斤。"}, {"q": "用小齒輪帶動大齒輪，會得到什麼效果？", "choices": ["轉速變快、扭力變小", "轉速變慢、扭力變大", "轉速和扭力都變大", "能量變多"], "answer": 1, "explain": "從動輪齒數多，轉速變慢、扭力變大。齒輪只能交換轉速和扭力，不能創造能量。"}]}</script>
+        </section>
+          <nav class="lesson-pager" aria-label="上一課與下一課">
+          <a class="pager-link" href="../../learn/friction/"><small>PREVIOUS</small><strong>← 03 摩擦與永動機</strong></a>
+          <a class="pager-link pager-link--next" href="../../learn/teachers/"><small>NEXT</small><strong>教師專區 →</strong></a>
+          </nav>
+      </article>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="../../">
+          <img src="../../img/logo.svg" alt="" width="42" height="42">
+          <span class="brand-text"><strong>星軌彈珠工坊</strong><small>MARBLE RUN</small></span>
+        </a>
+        <p>一座可以在瀏覽器裡遊玩的 3D 彈珠軌道工作台，結合遊戲、設計與物理教育。免費、免下載。</p>
+      </div>
+      <div class="footer-col">
+        <h2>Play</h2>
+        <ul>
+          <li><a href="../../play/">自由搭建</a></li>
+          <li><a href="../../play/?mode=challenge">星章挑戰</a></li>
+          <li><a href="../../play/?mode=idle">展示運轉</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../learn/">物理學堂</a></li>
+          <li><a href="../../learn/energy/">位能與動能</a></li>
+          <li><a href="../../learn/loop/">垂直迴圈與向心力</a></li>
+          <li><a href="../../learn/friction/">摩擦與永動機</a></li>
+          <li><a href="../../learn/lift-and-gears/">螺旋升降機與齒輪</a></li>
+          <li><a href="../../learn/teachers/">教師專區</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Atelier</h2>
+        <ul>
+          <li><a href="../../#codex">零件圖鑑</a></li>
+          <li><a href="../../#badges">工坊徽章</a></li>
+          <li><a href="../../#faq">常見問題</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-base">
+      <span>© 2026 星軌彈珠工坊 Marble Run · marble-run.sectools.tw</span>
+      <span>3D 繪圖使用 <a href="https://threejs.org/" rel="noopener">Three.js</a>（MIT License）</span>
+    </div>
+  </footer>
+</body>
+</html>
