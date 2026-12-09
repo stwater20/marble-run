@@ -177,7 +177,7 @@
       if (!width) return;
       ctx.clearRect(0, 0, width, heightPx);
       // Grid
-      ctx.strokeStyle = "rgba(242,210,138,0.07)";
+      ctx.strokeStyle = "rgba(60,60,67,0.08)";
       ctx.lineWidth = 1;
       for (let i = 0; i <= 5; i++) {
         const [, gy] = project(0, (MAX_HEIGHT / 5) * i);
@@ -185,20 +185,20 @@
         ctx.moveTo(0, gy);
         ctx.lineTo(width, gy);
         ctx.stroke();
-        ctx.fillStyle = "rgba(214,209,236,0.45)";
+        ctx.fillStyle = "rgba(60,60,67,0.45)";
         ctx.font = "11px system-ui, sans-serif";
         ctx.fillText(`${fmt((MAX_HEIGHT / 5) * i, 1)} m`, 6, gy - 4);
       }
       // Release height line
       const [, ry] = project(0, h0());
       ctx.setLineDash([6, 6]);
-      ctx.strokeStyle = "rgba(127,216,255,0.55)";
+      ctx.strokeStyle = "rgba(0,113,227,0.5)";
       ctx.beginPath();
       ctx.moveTo(0, ry);
       ctx.lineTo(width, ry);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = "rgba(127,216,255,0.85)";
+      ctx.fillStyle = "#0066cc";
       // Centred over the valley, where the U-shaped track is far below the line.
       ctx.textAlign = "center";
       ctx.fillText(`起點高度 ${fmt(h0())} m`, width / 2, ry - 6);
@@ -220,7 +220,7 @@
       // Trail
       for (let i = 0; i < trail.length; i++) {
         const [tx, ty] = trail[i];
-        ctx.fillStyle = `rgba(255,210,140,${(i / trail.length) * 0.5})`;
+        ctx.fillStyle = `rgba(255,149,0,${(i / trail.length) * 0.5})`;
         ctx.beginPath();
         ctx.arc(tx, ty, 2.2, 0, Math.PI * 2);
         ctx.fill();
@@ -233,7 +233,7 @@
       gradient.addColorStop(0.3, "#bfe9ff");
       gradient.addColorStop(1, "#4e47c4");
       ctx.fillStyle = gradient;
-      ctx.shadowColor = "rgba(127,216,255,0.7)";
+      ctx.shadowColor = "rgba(40,60,160,0.35)";
       ctx.shadowBlur = 14;
       ctx.beginPath();
       ctx.arc(bx, by - 1, radius, 0, Math.PI * 2);

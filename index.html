@@ -7,7 +7,7 @@
   <meta name="description" content="在瀏覽器裡自由拼接 3D 木製彈珠軌道：下坡、彎道、垂直翻轉、螺旋軌一應俱全。挑戰 6 道星章關卡、收集工坊徽章，用互動實驗看懂位能、動能與能量守恆。免費、免下載，支援手機與平板。">
   <link rel="canonical" href="https://marble-run.sectools.tw/">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#0a0d2e">
+  <meta name="theme-color" content="#f4f5f9">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="星軌彈珠工坊 Marble Run">
@@ -15,30 +15,27 @@
   <meta property="og:url" content="https://marble-run.sectools.tw/">
   <meta property="og:title" content="星軌彈珠工坊｜免費 3D 彈珠軌道遊戲，邊玩邊學物理">
   <meta property="og:description" content="拼接下坡、翻轉與螺旋軌，讓彈珠搭上升降機無限循環。6 道星章挑戰、12 枚徽章，還有看得見的能量課。">
-  <meta property="og:image" content="https://marble-run.sectools.tw/img/og-image.jpg">
+  <meta property="og:image" content="https://marble-run.sectools.tw/img/og-image.jpg?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="星軌彈珠工坊：暮色星空下的木製 3D 彈珠機台">
+  <meta property="og:image:alt" content="星軌彈珠工坊：明亮工坊裡的木製 3D 彈珠機台">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="星軌彈珠工坊｜免費 3D 彈珠軌道遊戲">
   <meta name="twitter:description" content="拼接軌道、挑戰關卡、邊玩邊學物理。免費、免下載。">
-  <meta name="twitter:image" content="https://marble-run.sectools.tw/img/og-image.jpg">
+  <meta name="twitter:image" content="https://marble-run.sectools.tw/img/og-image.jpg?v=3">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/icons/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+TC:wght@700;900&display=swap">
   <link rel="preload" as="image" href="img/hero-machine.webp" fetchpriority="high">
-  <link rel="stylesheet" href="css/theme.css?v=2">
-  <link rel="stylesheet" href="css/home.css?v=2">
-  <link rel="stylesheet" href="css/lab.css?v=2">
+  <link rel="stylesheet" href="css/theme.css?v=3">
+  <link rel="stylesheet" href="css/home.css?v=3">
+  <link rel="stylesheet" href="css/lab.css?v=3">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="js/progress.js?v=2" defer></script>
-  <script src="js/site.js?v=2" defer></script>
-  <script src="js/labs/energy.js?v=2" defer></script>
-  <script src="js/home.js?v=2" defer></script>
+  <script src="js/progress.js?v=3" defer></script>
+  <script src="js/site.js?v=3" defer></script>
+  <script src="js/labs/energy.js?v=3" defer></script>
+  <script src="js/home.js?v=3" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -56,7 +53,7 @@
         "@id": "https://marble-run.sectools.tw/#game",
         "name": "星軌彈珠工坊 Marble Run",
         "url": "https://marble-run.sectools.tw/play/",
-        "image": "https://marble-run.sectools.tw/img/og-image.jpg",
+        "image": "https://marble-run.sectools.tw/img/og-image.jpg?v=3",
         "description": "免費的瀏覽器 3D 彈珠軌道遊戲。自由拼接下坡、彎道、垂直翻轉與螺旋軌，接通螺旋升降機形成循環，並透過能量帳本觀察位能與動能的轉換。",
         "genre": ["益智", "模擬", "教育"],
         "gamePlatform": ["Web browser", "Mobile web browser"],
@@ -119,7 +116,6 @@
     <!-- ============================ HERO ============================ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-sky" aria-hidden="true"></div>
-      <canvas class="hero-stars" aria-hidden="true"></canvas>
       <div class="hero-astrolabe" aria-hidden="true">
         <svg viewBox="0 0 800 800" fill="none">
           <g class="ring ring-a">
@@ -159,7 +155,7 @@
             <span class="hero-title-sub">STARLIT MARBLE ATELIER</span>
           </h1>
           <p class="hero-lead" data-reveal style="--delay:.16s">
-            在暮色星空下的木工坊拼接 3D 彈珠軌道，讓彈珠俯衝、翻轉、盤旋，再搭上螺旋升降機回到起點。每一次放球，都是一堂看得見的能量課。
+            在明亮的木工坊裡拼接 3D 彈珠軌道，讓彈珠俯衝、翻轉、盤旋，再搭上螺旋升降機回到起點。每一次放球，都是一堂看得見的能量課。
           </p>
           <div class="hero-cta" data-reveal style="--delay:.24s">
             <a class="btn btn--lg" href="play/">
@@ -595,7 +591,7 @@
           </details>
           <details>
             <summary>為什麼彈珠會掉下去？</summary>
-            <p>代表某個接點沒有對齊：位置、高度或方向差太多。編輯時，未接合的出口會顯示金色菱形、入口顯示青色圓環；把零件拖近後按「吸附接合」，就會自動對齊最近的接點。</p>
+            <p>代表某個接點沒有對齊：位置、高度或方向差太多。編輯時，未接合的出口會顯示橘色菱形、入口顯示青色圓環；把零件拖近後按「吸附接合」，就會自動對齊最近的接點。</p>
           </details>
           <details>
             <summary>適合用在課堂上嗎？</summary>

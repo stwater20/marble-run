@@ -70,106 +70,6 @@
     update();
   }
 
-  /* ---------- Twinkling sky ---------- */
-  function sky(canvas) {
-    const context = canvas.getContext("2d");
-    if (!context) return;
-    let stars = [];
-    let meteors = [];
-    let width = 0;
-    let height = 0;
-    let running = false;
-    let last = 0;
-    const ratio = Math.min(devicePixelRatio || 1, 2);
-
-    function resize() {
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
-      canvas.width = Math.round(width * ratio);
-      canvas.height = Math.round(height * ratio);
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const total = Math.round(Math.min(260, width * height / 5200));
-      stars = Array.from({ length: total }, () => {
-        const warm = Math.random();
-        return {
-          x: Math.random() * width,
-          y: Math.random() ** 1.4 * height * 0.92,
-          r: Math.random() ** 2.4 * 1.7 + 0.35,
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.6 + Math.random() * 1.8,
-          color: warm > 0.86 ? "255,226,180" : warm > 0.7 ? "190,225,255" : "255,255,255",
-        };
-      });
-      draw(performance.now());
-    }
-
-    function draw(time) {
-      context.clearRect(0, 0, width, height);
-      const t = time / 1000;
-      for (const star of stars) {
-        const alpha = reduced.matches ? 0.75 : 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * star.speed + star.phase));
-        context.fillStyle = `rgba(${star.color},${alpha.toFixed(3)})`;
-        context.beginPath();
-        context.arc(star.x, star.y, star.r, 0, Math.PI * 2);
-        context.fill();
-        if (star.r > 1.45) {
-          context.strokeStyle = `rgba(${star.color},${(alpha * 0.35).toFixed(3)})`;
-          context.lineWidth = 0.6;
-          context.beginPath();
-          context.moveTo(star.x - star.r * 4, star.y);
-          context.lineTo(star.x + star.r * 4, star.y);
-          context.moveTo(star.x, star.y - star.r * 4);
-          context.lineTo(star.x, star.y + star.r * 4);
-          context.stroke();
-        }
-      }
-      for (const meteor of meteors) {
-        const progress = (t - meteor.start) / meteor.duration;
-        if (progress > 1) continue;
-        const x = meteor.x + meteor.dx * progress;
-        const y = meteor.y + meteor.dy * progress;
-        const fade = Math.sin(progress * Math.PI);
-        const gradient = context.createLinearGradient(x, y, x - meteor.dx * 0.18, y - meteor.dy * 0.18);
-        gradient.addColorStop(0, `rgba(255,244,220,${(0.9 * fade).toFixed(3)})`);
-        gradient.addColorStop(1, "rgba(255,244,220,0)");
-        context.strokeStyle = gradient;
-        context.lineWidth = 1.4;
-        context.beginPath();
-        context.moveTo(x, y);
-        context.lineTo(x - meteor.dx * 0.18, y - meteor.dy * 0.18);
-        context.stroke();
-      }
-      meteors = meteors.filter((meteor) => t - meteor.start < meteor.duration);
-      if (!reduced.matches && Math.random() < 0.004 && meteors.length < 2) {
-        meteors.push({ x: Math.random() * width * 0.8 + width * 0.1, y: Math.random() * height * 0.35, dx: -260 - Math.random() * 200, dy: 120 + Math.random() * 90, start: t, duration: 1.1 + Math.random() * 0.6 });
-      }
-    }
-
-    function frame(time) {
-      if (!running) return;
-      if (time - last > 33) {
-        draw(time);
-        last = time;
-      }
-      requestAnimationFrame(frame);
-    }
-
-    function setRunning(value) {
-      const next = value && !reduced.matches && !document.hidden;
-      if (next === running) return;
-      running = next;
-      if (running) requestAnimationFrame(frame);
-    }
-
-    new ResizeObserver(resize).observe(canvas);
-    resize();
-    let inView = true;
-    new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; setRunning(inView); }).observe(canvas);
-    document.addEventListener("visibilitychange", () => setRunning(inView));
-    setRunning(true);
-  }
-  document.querySelectorAll(".hero-stars, [data-sky]").forEach(sky);
-
   /* ---------- Background music (procedural music box) ---------- */
   const musicButtons = [...document.querySelectorAll("[data-music]")];
   let musicLoading = null;
@@ -177,7 +77,7 @@
     if (globalThis.MarbleMusic) return Promise.resolve(globalThis.MarbleMusic);
     musicLoading ??= new Promise((resolve, reject) => {
       const tag = document.createElement("script");
-      tag.src = new URL("js/music.js?v=2", base).href;
+      tag.src = new URL("js/music.js?v=3", base).href;
       tag.onload = () => resolve(globalThis.MarbleMusic);
       tag.onerror = reject;
       document.head.append(tag);
@@ -231,6 +131,22 @@
   }
   renderProgress();
   globalThis.MarbleProgress?.subscribe(renderProgress);
+
+  /* ---------- Range sliders: paint the filled part of the track ---------- */
+  function paintRange(input) {
+    const min = Number(input.min) || 0;
+    const max = Number(input.max) || 100;
+    const share = max > min ? (Number(input.value) - min) / (max - min) : 0;
+    input.style.setProperty("--fill", `${Math.min(100, Math.max(0, share * 100))}%`);
+  }
+  const paintAllRanges = () => document.querySelectorAll('input[type="range"]').forEach(paintRange);
+  document.addEventListener("input", (event) => {
+    if (event.target instanceof HTMLInputElement && event.target.type === "range") paintRange(event.target);
+  });
+  // Presets and resets change values in code, so repaint after any click.
+  document.addEventListener("click", () => requestAnimationFrame(paintAllRanges));
+  if (document.readyState === "complete") paintAllRanges();
+  else addEventListener("load", paintAllRanges, { once: true });
 
   globalThis.MarbleSite = Object.freeze({ base, reduced });
 })();

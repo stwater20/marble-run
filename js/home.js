@@ -49,7 +49,7 @@
   async function startShowcase() {
     if (!hero || !host || reduced.matches || !supportsWebGL2()) return;
     if (navigator.connection?.saveData) return;
-    for (const src of ["vendor/three.js", "js/circuit.js?v=2", "js/machine.js?v=2", "js/stage.js?v=2"]) await loadScript(src);
+    for (const src of ["vendor/three.js", "js/circuit.js?v=3", "js/machine.js?v=3", "js/stage.js?v=3"]) await loadScript(src);
     const { buildRoute, idleLayout, Simulation } = globalThis.MarbleCircuit;
     const narrow = matchMedia("(max-width: 900px)").matches;
     const stage = globalThis.MarbleStage.create(host, null, {}, {
