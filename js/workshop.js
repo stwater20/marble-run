@@ -1020,8 +1020,8 @@
   });
   get("share-native").addEventListener("click", () => {
     navigator.share?.({
-      title: "我的彈珠軌道｜星軌彈珠工坊",
-      text: "來看看我在星軌彈珠工坊搭的 3D 彈珠軌道！",
+      title: "我的彈珠軌道｜木軌彈珠工坊",
+      text: "來看看我在木軌彈珠工坊搭的 3D 彈珠軌道！",
       url: shareInput.value,
     }).catch(() => {});
   });
