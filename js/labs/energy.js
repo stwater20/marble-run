@@ -177,7 +177,7 @@
       if (!width) return;
       ctx.clearRect(0, 0, width, heightPx);
       // Grid
-      ctx.strokeStyle = "rgba(60,60,67,0.08)";
+      ctx.strokeStyle = "rgba(90,65,40,0.08)";
       ctx.lineWidth = 1;
       for (let i = 0; i <= 5; i++) {
         const [, gy] = project(0, (MAX_HEIGHT / 5) * i);
@@ -185,20 +185,20 @@
         ctx.moveTo(0, gy);
         ctx.lineTo(width, gy);
         ctx.stroke();
-        ctx.fillStyle = "rgba(60,60,67,0.45)";
+        ctx.fillStyle = "rgba(90,65,40,0.5)";
         ctx.font = "11px system-ui, sans-serif";
         ctx.fillText(`${fmt((MAX_HEIGHT / 5) * i, 1)} m`, 6, gy - 4);
       }
       // Release height line
       const [, ry] = project(0, h0());
       ctx.setLineDash([6, 6]);
-      ctx.strokeStyle = "rgba(0,113,227,0.5)";
+      ctx.strokeStyle = "rgba(168,83,47,0.55)";
       ctx.beginPath();
       ctx.moveTo(0, ry);
       ctx.lineTo(width, ry);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = "#0066cc";
+      ctx.fillStyle = "#9a4b2a";
       // Centred over the valley, where the U-shaped track is far below the line.
       ctx.textAlign = "center";
       ctx.fillText(`起點高度 ${fmt(h0())} m`, width / 2, ry - 6);
@@ -220,7 +220,7 @@
       // Trail
       for (let i = 0; i < trail.length; i++) {
         const [tx, ty] = trail[i];
-        ctx.fillStyle = `rgba(255,149,0,${(i / trail.length) * 0.5})`;
+        ctx.fillStyle = `rgba(200,120,58,${(i / trail.length) * 0.5})`;
         ctx.beginPath();
         ctx.arc(tx, ty, 2.2, 0, Math.PI * 2);
         ctx.fill();
@@ -230,10 +230,10 @@
       const radius = 9;
       const gradient = ctx.createRadialGradient(bx - 3, by - 4, 1, bx, by, radius);
       gradient.addColorStop(0, "#ffffff");
-      gradient.addColorStop(0.3, "#bfe9ff");
-      gradient.addColorStop(1, "#4e47c4");
+      gradient.addColorStop(0.3, "#cfdbe6");
+      gradient.addColorStop(1, "#3f5a78");
       ctx.fillStyle = gradient;
-      ctx.shadowColor = "rgba(40,60,160,0.35)";
+      ctx.shadowColor = "rgba(40,50,70,0.35)";
       ctx.shadowBlur = 14;
       ctx.beginPath();
       ctx.arc(bx, by - 1, radius, 0, Math.PI * 2);

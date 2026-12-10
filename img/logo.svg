@@ -1,28 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <radialGradient id="glass" cx="36%" cy="30%" r="78%">
+    <radialGradient id="marble" cx="34%" cy="30%" r="75%">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".2" stop-color="#dcf4ff"/>
-      <stop offset=".55" stop-color="#6f8cff"/>
-      <stop offset="1" stop-color="#4a36c9"/>
+      <stop offset=".24" stop-color="#e6ebed"/>
+      <stop offset=".66" stop-color="#6d87a3"/>
+      <stop offset="1" stop-color="#2f4560"/>
     </radialGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5ac8fa"/>
-      <stop offset=".5" stop-color="#5e7cf5"/>
-      <stop offset="1" stop-color="#a35cf0"/>
+    <linearGradient id="oak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e4ba82"/>
+      <stop offset="1" stop-color="#b9844f"/>
     </linearGradient>
-    <linearGradient id="swirl" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffd690"/>
-      <stop offset="1" stop-color="#ff8d5c"/>
-    </linearGradient>
-    <clipPath id="ball"><circle cx="32" cy="32" r="16.5"/></clipPath>
+    <clipPath id="ball"><circle cx="22.5" cy="23.5" r="10.5"/></clipPath>
   </defs>
-  <ellipse cx="32" cy="32" rx="28" ry="9.5" fill="none" stroke="url(#gold)" stroke-width="2.2" opacity=".5" transform="rotate(-18 32 32)"/>
-  <circle cx="32" cy="32" r="16.5" fill="url(#glass)"/>
-  <path d="M14 39c6-9 18-12 34-6" fill="none" stroke="url(#swirl)" stroke-width="3.4" stroke-linecap="round" opacity=".92" clip-path="url(#ball)"/>
-  <ellipse cx="26" cy="24.5" rx="5.5" ry="3" fill="#fff" opacity=".75" transform="rotate(-32 26 24.5)"/>
-  <circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-opacity=".28"/>
-  <path d="M4 32a28 9.5 0 0 0 56 0" fill="none" stroke="url(#gold)" stroke-width="2.8" stroke-linecap="round" transform="rotate(-18 32 32)"/>
-  <circle cx="58.6" cy="25.3" r="2.6" fill="#ff6fa3"/>
-  <path d="M50 4.5l1.5 3.9 3.9 1.5-3.9 1.5L50 15.3l-1.5-3.9-3.9-1.5 3.9-1.5z" fill="#ffb300"/>
+  <rect x="17" y="38" width="4.2" height="19" rx="1" fill="#8a5f3a"/>
+  <rect x="42" y="46" width="4.2" height="11" rx="1" fill="#8a5f3a"/>
+  <rect x="10" y="55.5" width="44" height="3.6" rx="1.6" fill="#5e4129"/>
+  <path d="M5 33C20 33 30 51 59 49" fill="none" stroke="#5e4129" stroke-width="8.4" stroke-linecap="round"/>
+  <path d="M5 33C20 33 30 51 59 49" fill="none" stroke="url(#oak)" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M5 31.4C20 31.4 30 49.4 59 47.4" fill="none" stroke="#f7e0b8" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
+  <circle cx="22.5" cy="23.5" r="10.5" fill="url(#marble)"/>
+  <path d="M10.5 27.5c5-6 14-8 24-3" fill="none" stroke="#c0643c" stroke-width="3" stroke-linecap="round" clip-path="url(#ball)"/>
+  <ellipse cx="18.6" cy="19" rx="3.8" ry="2.1" fill="#fff" opacity=".85" transform="rotate(-30 18.6 19)"/>
 </svg>

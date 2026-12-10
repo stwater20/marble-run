@@ -77,7 +77,7 @@
     if (globalThis.MarbleMusic) return Promise.resolve(globalThis.MarbleMusic);
     musicLoading ??= new Promise((resolve, reject) => {
       const tag = document.createElement("script");
-      tag.src = new URL("js/music.js?v=3", base).href;
+      tag.src = new URL("js/music.js?v=4", base).href;
       tag.onload = () => resolve(globalThis.MarbleMusic);
       tag.onerror = reject;
       document.head.append(tag);

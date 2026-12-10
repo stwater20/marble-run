@@ -126,7 +126,7 @@
         const a = rotation + (i * Math.PI * 2) / holes + Math.PI / holes;
         ctx.beginPath();
         ctx.arc(cx + Math.cos(a) * pitchRadius * 0.52, cy + Math.sin(a) * pitchRadius * 0.52, holeRadius, 0, Math.PI * 2);
-        ctx.fillStyle = "#f4f7fd";
+        ctx.fillStyle = "#f7f1e6";
         ctx.fill();
         ctx.strokeStyle = palette[2];
         ctx.lineWidth = 1;
@@ -137,7 +137,7 @@
       ctx.arc(cx, cy, Math.max(5, pitchRadius * 0.14), 0, Math.PI * 2);
       ctx.fillStyle = "#3a2a1c";
       ctx.fill();
-      ctx.strokeStyle = "#ffffff";
+      ctx.strokeStyle = "#fffcf6";
       ctx.lineWidth = 2;
       ctx.stroke();
       // Marker so turns are easy to count
@@ -150,7 +150,7 @@
       ctx.shadowBlur = 10;
       ctx.fill();
       ctx.shadowBlur = 0;
-      ctx.fillStyle = "rgba(60,60,67,0.8)";
+      ctx.fillStyle = "rgba(70,52,34,0.85)";
       ctx.font = "600 13px system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(label, cx, cy + pitchRadius + module + 22);
@@ -171,10 +171,10 @@
       const c1 = width / 2 - total / 2;
       const c2 = c1 + total;
       const rotation2 = Math.PI + Math.PI / b - angle * (a / b);
-      drawGear(c1, cy, a, r1, module, angle, ["#ffe6a8", "#b9802f", "#6b4818", "#0a84ff"], `主動輪 N₁ = ${a}`);
-      drawGear(c2, cy, b, r2, module, rotation2, ["#fff3dc", "#c99a5e", "#7a5428", "#ff375f"], `從動輪 N₂ = ${b}`);
+      drawGear(c1, cy, a, r1, module, angle, ["#ffe6a8", "#b9802f", "#6b4818", "#3f5a78"], `主動輪 N₁ = ${a}`);
+      drawGear(c2, cy, b, r2, module, rotation2, ["#fff3dc", "#c99a5e", "#7a5428", "#b2402e"], `從動輪 N₂ = ${b}`);
       // Direction hints
-      ctx.strokeStyle = "rgba(0,113,227,0.5)";
+      ctx.strokeStyle = "rgba(168,83,47,0.55)";
       ctx.lineWidth = 1.5;
       for (const [cx, radius, clockwise] of [[c1, r1, true], [c2, r2, false]]) {
         const ring = radius + module + 8;
@@ -189,7 +189,7 @@
         const dir = clockwise ? 1 : -1;
         const tangentX = -Math.sin(tipAngle) * dir;
         const tangentY = Math.cos(tipAngle) * dir;
-        ctx.fillStyle = "rgba(0,113,227,0.8)";
+        ctx.fillStyle = "rgba(168,83,47,0.85)";
         ctx.beginPath();
         ctx.moveTo(tx + tangentX * 7, ty + tangentY * 7);
         ctx.lineTo(tx - tangentX * 3 - tangentY * 4, ty - tangentY * 3 + tangentX * 4);

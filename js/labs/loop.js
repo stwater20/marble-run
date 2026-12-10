@@ -287,39 +287,39 @@
       ctx.font = "11px system-ui, sans-serif";
       for (let level = 1; level <= MAX_H; level++) {
         const y = sy(level * R);
-        ctx.strokeStyle = "rgba(60,60,67,0.08)";
+        ctx.strokeStyle = "rgba(90,65,40,0.08)";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(width, y);
         ctx.stroke();
-        ctx.fillStyle = "rgba(60,60,67,0.45)";
+        ctx.fillStyle = "rgba(90,65,40,0.5)";
         ctx.fillText(`${level}R`, 6, y - 4);
       }
       // Minimum height and release height guides
       const need = threshold();
       ctx.setLineDash([6, 6]);
       ctx.lineWidth = 1.2;
-      ctx.strokeStyle = "rgba(255,149,0,0.8)";
+      ctx.strokeStyle = "rgba(200,120,58,0.85)";
       ctx.beginPath();
       ctx.moveTo(0, sy(need * R));
       ctx.lineTo(width, sy(need * R));
       ctx.stroke();
-      ctx.strokeStyle = "rgba(0,113,227,0.55)";
+      ctx.strokeStyle = "rgba(168,83,47,0.55)";
       ctx.beginPath();
       ctx.moveTo(0, sy(H() * R));
       ctx.lineTo(width, sy(H() * R));
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.font = "600 12px system-ui, sans-serif";
-      ctx.fillStyle = "#c46a00";
+      ctx.fillStyle = "#9a5a1c";
       ctx.textAlign = "right";
       ctx.fillText(`最低起點 ${need}R`, width - 8, sy(need * R) - 6);
-      ctx.fillStyle = "#0066cc";
+      ctx.fillStyle = "#9a4b2a";
       ctx.fillText(`起點 ${fmt(H())}R`, width - 8, sy(H() * R) + (Math.abs(H() - need) < 0.2 ? 16 : -6));
       ctx.textAlign = "left";
       // Ground
-      ctx.strokeStyle = "rgba(60,60,67,0.16)";
+      ctx.strokeStyle = "rgba(90,65,40,0.16)";
       ctx.beginPath();
       ctx.moveTo(0, groundY + 6);
       ctx.lineTo(width, groundY + 6);
@@ -338,7 +338,7 @@
       }
       // Trail
       sim.trail.forEach(([tx, ty], index) => {
-        ctx.fillStyle = `rgba(255,149,0,${((index + 1) / sim.trail.length) * 0.55})`;
+        ctx.fillStyle = `rgba(200,120,58,${((index + 1) / sim.trail.length) * 0.55})`;
         ctx.beginPath();
         ctx.arc(sx(tx), sy(ty), 2, 0, Math.PI * 2);
         ctx.fill();
@@ -347,12 +347,12 @@
       if (sim.leave) {
         const lx = sx(sim.leave.x);
         const ly = sy(sim.leave.y);
-        ctx.strokeStyle = "#ff3b30";
+        ctx.strokeStyle = "#b2402e";
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(lx, ly, 11, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.fillStyle = "#e0352b";
+        ctx.fillStyle = "#a8341f";
         ctx.font = "700 12px system-ui, sans-serif";
         ctx.fillText("脫軌", lx + 14, ly - 8);
       }
@@ -364,16 +364,16 @@
         const towardX = -Math.sin(point.theta);
         const towardY = Math.cos(point.theta); // toward the centre, in world coordinates (y up)
         const length = Math.max(0, sim.normal) * 16;
-        arrow(bx, by, towardX * length, -towardY * length, "#28a745", "N");
+        arrow(bx, by, towardX * length, -towardY * length, "#5f7a4a", "N");
       }
-      if (sim.phase !== "done") arrow(bx, by, 0, 26, "#ff375f", "mg");
+      if (sim.phase !== "done") arrow(bx, by, 0, 26, "#b5545c", "mg");
       const radius = 9;
       const gradient = ctx.createRadialGradient(bx - 3, by - 4, 1, bx, by, radius);
       gradient.addColorStop(0, "#ffffff");
-      gradient.addColorStop(0.3, "#bfe9ff");
-      gradient.addColorStop(1, "#4e47c4");
+      gradient.addColorStop(0.3, "#cfdbe6");
+      gradient.addColorStop(1, "#3f5a78");
       ctx.fillStyle = gradient;
-      ctx.shadowColor = "rgba(40,60,160,0.35)";
+      ctx.shadowColor = "rgba(40,50,70,0.35)";
       ctx.shadowBlur = 14;
       ctx.beginPath();
       ctx.arc(bx, by, radius, 0, Math.PI * 2);

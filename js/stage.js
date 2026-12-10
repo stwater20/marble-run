@@ -82,7 +82,7 @@
     }
     controls.update();
 
-    scene.add(new THREE.HemisphereLight(0xf1efff, 0x9c7353, 1.1));
+    scene.add(new THREE.HemisphereLight(0xfff4e2, 0x9c7353, 1.1));
     const main = new THREE.DirectionalLight(0xffeddb, 1.95);
     main.position.set(-4.7, 11.0, 6.4);
     main.castShadow = true;
@@ -99,7 +99,7 @@
     main.shadow.radius = 3.8;
     scene.add(main, main.target);
 
-    const rim = new THREE.DirectionalLight(0xc9c6ff, 1.25);
+    const rim = new THREE.DirectionalLight(0xe6dccb, 1.1);
     rim.position.set(4, 7, -7);
     scene.add(rim);
     const fill = new THREE.DirectionalLight(0xffd7b8, 0.55);
@@ -108,7 +108,7 @@
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(60, 60),
-      new THREE.ShadowMaterial({ color: 0x1c2340, opacity: 0.2 }),
+      new THREE.ShadowMaterial({ color: 0x3a2614, opacity: 0.2 }),
     );
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.377;
@@ -136,7 +136,7 @@
 
     const machine = globalThis.MarbleMachine.create({ THREE, scene });
     if (markerLayer) markerLayer.hidden = true;
-    const grid = new THREE.GridHelper(42, 42, 0x7f8fd6, 0xb9c3e6);
+    const grid = new THREE.GridHelper(42, 42, 0xb59a78, 0xd8c8b0);
     grid.position.y = -0.364;
     grid.material.transparent = true;
     grid.material.opacity = 0.55;
@@ -148,13 +148,13 @@
     const connectorStyle = (color) => new THREE.MeshBasicMaterial({ color, toneMapped: false });
     const sockets = {
       in: new THREE.InstancedMesh(
-        new THREE.TorusGeometry(0.12, 0.024, 6, 18), connectorStyle(0x1fb5c9), 128,
+        new THREE.TorusGeometry(0.12, 0.024, 6, 18), connectorStyle(0x4f7f7a), 128,
       ),
       out: new THREE.InstancedMesh(
-        new THREE.OctahedronGeometry(0.102), connectorStyle(0xff9500), 128,
+        new THREE.OctahedronGeometry(0.102), connectorStyle(0xc8783a), 128,
       ),
       linked: new THREE.InstancedMesh(
-        new THREE.SphereGeometry(0.064, 10, 8), connectorStyle(0x34c759), 128,
+        new THREE.SphereGeometry(0.064, 10, 8), connectorStyle(0x5f7a4a), 128,
       ),
     };
     for (const mesh of Object.values(sockets)) {
@@ -167,9 +167,9 @@
 
     const guides = new THREE.Group();
     const moveAxes = new THREE.Group();
-    const heightAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), 1.25, 0xff9500, 0.23, 0.16);
+    const heightAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), 1.25, 0xc8783a, 0.23, 0.16);
     for (const [direction, color] of [
-      [[1, 0, 0], 0xff6b5a], [[0, 0, 1], 0x0a84ff],
+      [[1, 0, 0], 0xb2402e], [[0, 0, 1], 0x3f5a78],
     ]) {
       const axis = new THREE.Vector3(...direction);
       const base = axis.clone().multiplyScalar(-0.73);
@@ -177,12 +177,12 @@
     }
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(0.8, 0.033, 8, 46),
-      new THREE.MeshBasicMaterial({ color: 0x34c759, toneMapped: false }),
+      new THREE.MeshBasicMaterial({ color: 0x5f7a4a, toneMapped: false }),
     );
     ring.rotation.x = -Math.PI / 2;
     const pivotLine = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, -1, 0)]),
-      new THREE.LineDashedMaterial({ color: 0x8e8e93, dashSize: 0.12, gapSize: 0.1, transparent: true, opacity: 0.63 }),
+      new THREE.LineDashedMaterial({ color: 0x8a7a68, dashSize: 0.12, gapSize: 0.1, transparent: true, opacity: 0.63 }),
     );
     pivotLine.computeLineDistances();
     guides.add(moveAxes, heightAxis, ring, pivotLine);
