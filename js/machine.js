@@ -338,6 +338,15 @@
       return { screw, motor, driven, topWheel, pitch, speed: lift.speed ?? 1.82 };
     }
 
+    // Rail frames stay level (side = tangent × up) wherever the track runs
+    // mostly horizontally. On steep stretches, such as the legs of a vertical
+    // loop, that cross product shrinks and swings into the loop plane, which
+    // folds both rails onto one line; there the side vector is carried along
+    // from the previous frame instead, and blended back to level afterwards.
+    const smoothstep = (edge0, edge1, value) => {
+      const t = Math.min(1, Math.max(0, (value - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
+    };
     function railFrames(points) {
       let lastSide = null;
       return points.map((value, index) => {
@@ -345,11 +354,22 @@
         const before = points[Math.max(0, index - 1)];
         const after = points[Math.min(points.length - 1, index + 1)];
         const tangent = new Vector3(after[0] - before[0], after[1] - before[1], after[2] - before[2]).normalize();
-        const side = new Vector3().crossVectors(tangent, unitY);
-        if (side.lengthSq() < 0.000005 && lastSide) side.copy(lastSide);
-        else if (side.lengthSq() < 0.000005) side.set(0, 0, 1);
-        side.normalize();
-        if (lastSide && side.dot(lastSide) < 0) side.negate();
+        const level = new Vector3().crossVectors(tangent, unitY);
+        const flatness = level.length();
+        let side;
+        if (!lastSide) {
+          side = flatness > 0.0001 ? level.divideScalar(flatness) : new Vector3(0, 0, 1);
+        } else {
+          side = lastSide.clone().addScaledVector(tangent, -lastSide.dot(tangent));
+          if (side.lengthSq() < 0.00000001) side.copy(lastSide);
+          side.normalize();
+          if (flatness > 0.0001) {
+            level.divideScalar(flatness);
+            if (level.dot(side) < 0) level.negate();
+            side.lerp(level, smoothstep(0.2, 0.8, flatness));
+            side.addScaledVector(tangent, -side.dot(tangent)).normalize();
+          }
+        }
         lastSide = side;
         const below = new Vector3().crossVectors(tangent, side).normalize();
         return { point, tangent, side, below };
@@ -537,7 +557,9 @@
       pick.userData.pieceId = piece.id;
       group.add(pick);
 
-      const standPositions = pick.geometry.boundingSphere.radius < 1.05 ? [0.5] : [0.31, 0.77];
+      // A loop is held at its low entry and exit runs, never on the ring itself.
+      const standPositions = section.key === "loop" ? [0.12, 0.9]
+        : pick.geometry.boundingSphere.radius < 1.05 ? [0.5] : [0.31, 0.77];
       const stands = standPositions.map((fraction) => {
         const frame = shape.frames[Math.round(fraction * (shape.frames.length - 1))];
         const stem = box(base, [cut, cut, cut, cut, pale, pale], 0, 0, 0, 0.105, 1, 0.105);

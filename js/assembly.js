@@ -16,6 +16,10 @@
   const liftBottom = Object.freeze([LIFT.x, LIFT.bottom, LIFT.z]);
 
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const smoothstep = (value) => {
+    const t = clamp(value, 0, 1);
+    return t * t * (3 - 2 * t);
+  };
   const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
   const wrap = (value) => ((value + Math.PI) % TAU + TAU) % TAU - Math.PI;
   const heading = (direction) => Math.atan2(-direction[2], direction[0]);
@@ -77,10 +81,16 @@
     left: track("左彎", "向左轉九十度，順勢降低高度。", "sweep", corner(-1), -1),
     right: track("右彎", "向右轉九十度，順勢降低高度。", "sweep", corner(1), 1),
     wave: track("波浪軌", "用連續的橫向彎道改變走向。", "wave", samples(40, (t) => [2.65 * t, -0.5 * t, 0.58 * Math.sin(TAU * t) * Math.sin(Math.PI * t) ** 2])),
+    // The entry swings out to one side and the ring drifts across to the
+    // other over its top, so the leg that comes down passes a full track
+    // width beside the way in. Drifting while the track is level keeps the
+    // rails from rolling on the steep legs. Both ends keep their old
+    // position and heading, so saved and shared layouts still join.
     loop: track("垂直翻轉", "彈珠沿軌道翻轉一整圈。", "loop", coil((t) => {
       const angle = TAU * t;
-      return [1.04 + 0.62 * t + 0.74 * Math.sin(angle), -0.62 + 0.74 * (1 - Math.cos(angle)) - 0.15 * t, 0.27 * t];
-    }, [0.64, -0.59, 0], [2.06, -0.8, 0.27], [2.72, -0.98, 0.27])),
+      const drift = smoothstep((t - 0.3) / 0.4);
+      return [1.04 + 0.62 * t + 0.74 * Math.sin(angle), -0.62 + 0.74 * (1 - Math.cos(angle)) - 0.15 * t, -0.3 + 0.57 * drift];
+    }, [0.64, -0.59, -0.3], [2.06, -0.8, 0.27], [2.72, -0.98, 0.27])),
     helix: track("螺旋軌", "沿立柱繞行，再滑往較低的軌道。", "helix", coil((t) => {
       const angle = TAU * t;
       return [0.93 + 0.61 * t + 0.6 * Math.sin(angle), -0.22 - 0.62 * t, 0.6 * (1 - Math.cos(angle))];
