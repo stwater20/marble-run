@@ -15,8 +15,7 @@
     onContextLoss = () => {},
   } = {}, {
     interactive = true,
-    autoRotate = false,
-    autoRotateSpeed = 0.45,
+    showcase = false,
     framing = 1,
   } = {}) {
     const THREE = globalThis.THREE;
@@ -35,8 +34,7 @@
     renderer.shadowMap.type = THREE.PCFShadowMap;
     const canvas = renderer.domElement;
     if (interactive) {
-      canvas.setAttribute("aria-label", "3D 軌道工作區。拖曳空白處旋轉視角，或使用右鍵平移。");
-      canvas.style.touchAction = "none";
+      canvas.setAttribute("aria-label", showcase ? "木製彈珠機，左右拖曳可旋轉。" : "3D 軌道工作區。拖曳空白處旋轉視角，或使用右鍵平移。");
     } else {
       canvas.setAttribute("aria-hidden", "true");
       canvas.style.pointerEvents = "none";
@@ -75,14 +73,17 @@
     controls.rotateSpeed = 0.68;
     controls.zoomSpeed = 0.76;
     controls.panSpeed = 0.78;
-    if (!interactive) {
-      controls.enabled = false;
-      controls.autoRotate = autoRotate && !reducedMotion.matches;
-      controls.autoRotateSpeed = autoRotateSpeed;
+    controls.enabled = interactive;
+    if (showcase) {
+      controls.enableZoom = false;
+      controls.minPolarAngle = 0.92;
+      controls.maxPolarAngle = 1.42;
+      canvas.style.touchAction = "pan-y";
     }
     controls.update();
 
-    scene.add(new THREE.HemisphereLight(0xfff4e2, 0x9c7353, 1.1));
+    const ambient = new THREE.HemisphereLight(0xfff4e2, 0x9c7353, 1.1);
+    scene.add(ambient);
     const main = new THREE.DirectionalLight(0xffeddb, 1.95);
     main.position.set(-4.7, 11.0, 6.4);
     main.castShadow = true;
@@ -135,6 +136,31 @@
     scene.add(contactShadow);
 
     const machine = globalThis.MarbleMachine.create({ THREE, scene });
+    const villages = new Map();
+    function lightFor(place) {
+      if (showcase && !assemblyEditing && !villages.has(place)) {
+        const village = globalThis.MarbleVillage.build(THREE, place);
+        villages.set(place, village);
+        scene.add(village);
+      }
+      for (const [name, group] of villages) group.visible = !assemblyEditing && name === place;
+      const night = place === "night";
+      const day = place === "grove";
+      scene.environmentIntensity = night ? 0.28 : 0.38;
+      renderer.toneMappingExposure = night ? 0.87 : 0.91;
+      ambient.intensity = night ? 0.36 : 0.65;
+      main.color.set(day ? 0xffefca : 0xffcd91);
+      main.intensity = night ? 2.55 : 2.25;
+      main.position.set(-6, 9, 3);
+      rim.color.set(night ? 0x96c6ff : day ? 0xfff8ca : 0xff9a64);
+      rim.position.set(4, 3, -7);
+      rim.intensity = night ? 2.6 : 2.2;
+      fill.intensity = 0.38;
+      floor.material.opacity = 0.52;
+      floor.material.color.set(0x130604);
+      contactShadow.material.opacity = 1;
+      dirty = true;
+    }
     if (markerLayer) markerLayer.hidden = true;
     const grid = new THREE.GridHelper(42, 42, 0xb59a78, 0xd8c8b0);
     grid.position.y = -0.364;
@@ -225,7 +251,7 @@
       renderer.setPixelRatio(Math.min(devicePixelRatio || 1, smallerScreen.matches ? 1.45 : 1.75));
       renderer.setSize(width, height, false);
       camera.aspect = aspect;
-      camera.zoom = Math.min(1, aspect / (smallerScreen.matches ? 1.22 : 1.16)) * framing;
+      camera.zoom = showcase ? Math.min(1.02, aspect * (smallerScreen.matches ? 0.88 : 0.85)) : Math.min(1, aspect / (smallerScreen.matches ? 1.22 : 1.16)) * framing;
       camera.updateProjectionMatrix();
       dirty = true;
     }
@@ -316,19 +342,24 @@
       dirty = true;
     }
 
+    function machineBounds() {
+      const bounds = new THREE.Box3(new THREE.Vector3(-5.7, 0, -4), new THREE.Vector3(5.7, 6.3, 4));
+      const sample = new THREE.Vector3();
+      for (const section of analysis.sections) {
+        for (const point of section.points) bounds.expandByPoint(sample.fromArray(point));
+      }
+      const size = bounds.getSize(new THREE.Vector3());
+      const margin = Math.max(1, size.x / 11.4, size.y / 6.3, size.z / 8);
+      return { bounds, margin };
+    }
+
     function switchView() {
       view = (view + 1) % VIEWS.length;
       const { label, eye, target } = VIEWS[view];
       const position = new THREE.Vector3().fromArray(eye);
       const focus = new THREE.Vector3().fromArray(target);
       if (analysis?.sections.length && view !== 2) {
-        const bounds = new THREE.Box3(new THREE.Vector3(-5.7, 0, -4), new THREE.Vector3(5.7, 6.3, 4));
-        const sample = new THREE.Vector3();
-        for (const section of analysis.sections) {
-          for (const point of section.points) bounds.expandByPoint(sample.fromArray(point));
-        }
-        const size = bounds.getSize(new THREE.Vector3());
-        const margin = Math.max(1, size.x / 11.4, size.y / 6.3, size.z / 8);
+        const { bounds, margin } = machineBounds();
         if (margin > 1.1) {
           const direction = position.sub(focus).multiplyScalar(Math.min(margin, 3.35));
           bounds.getCenter(focus);
@@ -474,6 +505,7 @@
       event.stopImmediatePropagation();
     }, true);
 
+    if (showcase) overview();
     const observer = new ResizeObserver(resize);
     observer.observe(root);
     resize();
@@ -486,8 +518,33 @@
       dirty = true;
     }
 
+    function overview() {
+      camera.position.set(8.3, 8.45, 17.65);
+      controls.target.set(0, 2.45, 0);
+      if (analysis?.sections.length) {
+        const { bounds, margin } = machineBounds();
+        if (margin > 1.01) {
+          camera.position.sub(controls.target).multiplyScalar(margin);
+          camera.position.add(bounds.getCenter(controls.target));
+        }
+      }
+      controls.update();
+    }
+
+    // Keep the user's viewing direction as the focus follows the latest ball.
+    const trackingOffset = new THREE.Vector3();
+    function follow(ball, dt) {
+      if (!ball) return;
+      trackingOffset.subVectors(camera.position, controls.target).setLength(10.5);
+      pivot.set(ball.x, ball.y, ball.z);
+      const amount = reducedMotion.matches || !dt ? 1 : 1 - Math.exp(-7 * dt);
+      controls.target.lerp(pivot, amount);
+      camera.position.lerp(stretch.addVectors(pivot, trackingOffset), amount);
+    }
+
     return {
       draw, setAssembly, setIdleRoute, setSelection, setTool, switchView, setCamera,
+      lightFor, overview, follow,
       scene, canvas,
       invalidate() { dirty = true; },
     };

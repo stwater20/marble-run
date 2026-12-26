@@ -3,7 +3,7 @@
 
   const { LIFT, buildRoute, idleLayout, Simulation } = globalThis.MarbleCircuit;
   const {
-    CATALOG, MAX_PIECES, analyze, defaultPieces, fromLegacyLayout, getPart, sanitizePieces, snapPiece, suggestPiece,
+    CATALOG, MAX_PIECES, analyze, encodeShare, decodeShare, defaultPieces, fromLegacyLayout, getPart, sanitizePieces, snapPiece, suggestPiece,
   } = globalThis.MarbleAssembly;
   const progress = globalThis.MarbleProgress ?? null;
   const SPRITE = new URL("../img/sprite.svg", document.currentScript?.src ?? location.href).href;
@@ -21,10 +21,6 @@
   const LIFT_DROP = LIFT.top - LIFT.bottom;
   const START_ENERGY = GRAVITY * LIFT_DROP + START_SPEED ** 2 / 2;
   const PART_ORDER = ["straight", "rail", "left", "right", "wave", "loop", "helix"];
-  const SHARE_CODES = { straight: "S", rail: "D", left: "L", right: "R", wave: "W", loop: "O", helix: "H" };
-  const SAMPLE_CODES = { rail: "r", sweep: "s", wave: "w", helix: "h", loop: "o" };
-  const CODE_TYPES = Object.fromEntries(Object.entries(SHARE_CODES).map(([type, code]) => [code, type]));
-  const SAMPLE_TYPES = Object.fromEntries(Object.entries(SAMPLE_CODES).map(([type, code]) => [code, type]));
   const challenges = progress?.CHALLENGES ?? [];
   const formatter = new Intl.NumberFormat("zh-TW");
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -85,43 +81,6 @@
 
   function count(value) {
     return Number.isSafeInteger(value) && value >= 0 ? value : 0;
-  }
-
-  /* ---------- Share links: the whole layout lives in the URL hash ---------- */
-  function shareCode(type) {
-    if (SHARE_CODES[type]) return SHARE_CODES[type];
-    const match = /^sample-([1-5])-(\w+)$/.exec(type);
-    return match && SAMPLE_CODES[match[2]] ? `${match[1]}${SAMPLE_CODES[match[2]]}` : null;
-  }
-
-  function codeType(code) {
-    if (CODE_TYPES[code]) return CODE_TYPES[code];
-    const match = /^([1-5])([a-z])$/.exec(code);
-    return match && SAMPLE_TYPES[match[2]] ? `sample-${match[1]}-${SAMPLE_TYPES[match[2]]}` : null;
-  }
-
-  function encodeShare(pieces) {
-    return pieces.map((piece) => {
-      const code = shareCode(piece.type);
-      if (!code) return null;
-      return [code, Math.round(piece.x * 100), Math.round(piece.y * 100), Math.round(piece.z * 100),
-        Math.round(piece.yaw * 1800 / Math.PI)].join(".");
-    }).filter(Boolean).join("_");
-  }
-
-  function decodeShare(hash) {
-    const match = /^#b=([A-Za-z0-9._-]{1,8000})$/.exec(hash);
-    if (!match) return null;
-    const pieces = match[1].split("_").slice(0, MAX_PIECES).map((chunk, index) => {
-      const [code, ...numbers] = chunk.split(".");
-      const type = codeType(code);
-      const values = numbers.map(Number);
-      if (!type || values.length !== 4 || !values.every(Number.isSafeInteger)) return null;
-      const [x, y, z, yaw] = values;
-      return { id: `shared-${index + 1}`, type, x: x / 100, y: y / 100, z: z / 100, yaw: yaw * Math.PI / 1800 };
-    }).filter(Boolean);
-    const clean = sanitizePieces(pieces);
-    return clean.length ? clean : null;
   }
 
   /* ---------- Saved state ---------- */
@@ -513,6 +472,9 @@
     const game = editor();
     if (!game) return;
     const { closed, connectedCount, ports, end } = game.analysis;
+    const preview = get("preview");
+    preview.hidden = !closed || state.mode !== "build";
+    if (!preview.hidden) preview.href = "../#run=" + encodeShare(game.pieces, true);
     const title = get("connection-title");
     title.textContent = closed ? "閉環已接通"
       : connectedCount ? "還沒接回升降機"
@@ -776,7 +738,7 @@
   }
 
   function feed(game, phase = "track") {
-    if (!game.sim.spawn(undefined, phase)) return false;
+    if (!game.sim.spawn(game === idle ? undefined : globalThis.MarbleBox.selected.id, phase)) return false;
     statsDirty = true;
     stage.invalidate();
     return true;
@@ -1058,6 +1020,8 @@
     if (previewDirty) showAssembly();
     const game = current();
     const running = !contextLost && (game === idle ? !idle.paused : Boolean(game.sim.balls.length));
+    const lead = game.sim.balls.at(-1);
+    const section = lead?.section;
     const dt = elapsed * (game === idle ? idle.speed : 1);
     if (running && game === idle) {
       let rest = dt;
@@ -1078,7 +1042,8 @@
     if (statsDirty) updateStats();
     updateLedger(time);
     const motor = running && (game.sim.repeat || game.sim.balls.some((ball) => ball.phase === "lift"));
-    sound?.update(motor, game.sim.balls.length);
+    if (lead?.phase === "track" && lead.section !== section) sound?.joint();
+    sound?.update(motor, game.sim.balls.length, lead?.phase === "track" ? lead.speed : 0);
     if (!contextLost) stage.draw(game.sim.balls, time, dt, running, motor);
     requestAnimationFrame(frame);
   }

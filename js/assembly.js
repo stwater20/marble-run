@@ -368,7 +368,54 @@
     return best;
   }
 
+  const SHARE_CODES = { straight: "S", rail: "D", left: "L", right: "R", wave: "W", loop: "O", helix: "H" };
+  const SAMPLE_CODES = { rail: "r", sweep: "s", wave: "w", helix: "h", loop: "o" };
+  const CODE_TYPES = Object.fromEntries(Object.entries(SHARE_CODES).map(([type, code]) => [code, type]));
+  const SAMPLE_TYPES = Object.fromEntries(Object.entries(SAMPLE_CODES).map(([type, code]) => [code, type]));
+
+  /* ---------- Share links: the whole layout lives in the URL hash ---------- */
+  function shareCode(type) {
+    if (SHARE_CODES[type]) return SHARE_CODES[type];
+    const match = /^sample-([1-5])-(\w+)$/.exec(type);
+    return match && SAMPLE_CODES[match[2]] ? `${match[1]}${SAMPLE_CODES[match[2]]}` : null;
+  }
+
+  function codeType(code) {
+    if (CODE_TYPES[code]) return CODE_TYPES[code];
+    const match = /^([1-5])([a-z])$/.exec(code);
+    return match && SAMPLE_TYPES[match[2]] ? `sample-${match[1]}-${SAMPLE_TYPES[match[2]]}` : null;
+  }
+
+  function encodeShare(pieces, precise = false) {
+    const unit = precise ? 1000000 : 100;
+    const angle = precise ? 1000000 : 1800 / Math.PI;
+    return pieces.map((piece) => {
+      const code = shareCode(piece.type);
+      if (!code) return null;
+      return [code, Math.round(piece.x * unit), Math.round(piece.y * unit), Math.round(piece.z * unit),
+        Math.round(piece.yaw * angle)].join(".");
+    }).filter(Boolean).join("_");
+  }
+
+  function decodeShare(hash, precise = false) {
+    const unit = precise ? 1000000 : 100;
+    const angle = precise ? 1000000 : 1800 / Math.PI;
+    const match = /^#(b|run)=([A-Za-z0-9._-]{1,8000})$/.exec(hash);
+    if (!match || match[1] !== (precise ? "run" : "b")) return null;
+    const pieces = match[2].split("_").slice(0, MAX_PIECES).map((chunk, index) => {
+      const [code, ...numbers] = chunk.split(".");
+      const type = codeType(code);
+      const values = numbers.map(Number);
+      if (!type || values.length !== 4 || !values.every(Number.isSafeInteger)) return null;
+      const [x, y, z, yaw] = values;
+      return { id: `shared-${index + 1}`, type, x: x / unit, y: y / unit, z: z / unit, yaw: yaw / angle };
+    }).filter(Boolean);
+    const clean = sanitizePieces(pieces);
+    return clean.length ? clean : null;
+  }
+
   globalThis.MarbleAssembly = Object.freeze({
+    encodeShare, decodeShare,
     CATALOG, BOUNDS, MAX_PIECES,
     getPart, boundsFor, defaultPieces, fromLegacyLayout, sanitizePieces, worldPoints, suggestPiece, snapPiece, analyze,
   });

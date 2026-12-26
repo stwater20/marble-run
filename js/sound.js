@@ -14,6 +14,11 @@
       ],
       noise: { frequency: 720, duration: 0.042, level: 0.14 },
     },
+    joint: {
+      cooldown: 0.095,
+      tones: [{ frequency: 670, end: 260, duration: 0.036, level: 0.065, type: "triangle" }],
+      noise: { frequency: 1150, duration: 0.035, level: 0.08 },
+    },
     lap: {
       cooldown: 0.45,
       tones: [
@@ -57,7 +62,18 @@
       level.gain.value = 0.24;
       overtone.connect(level).connect(motor);
       overtone.start();
-      return { context, master, motor, noise: makeNoise(context) };
+      const noise = makeNoise(context);
+      const wheel = context.createBufferSource();
+      wheel.buffer = noise;
+      wheel.loop = true;
+      const resonance = context.createBiquadFilter();
+      resonance.type = "bandpass";
+      resonance.Q.value = 1.6;
+      const rolling = context.createGain();
+      rolling.gain.value = 0;
+      wheel.connect(resonance).connect(rolling).connect(master);
+      wheel.start();
+      return { context, master, motor, noise, rolling, resonance };
     } catch (error) {
       context.close().catch(() => {});
       throw error;
@@ -154,8 +170,16 @@
       if (cue.noise) playNoise(graph, cue.noise);
     }
 
-    function update(running, activeCount) {
+    let lastSpeed = 0;
+    function update(running, activeCount, speed = 0) {
       const next = Boolean(running) && activeCount > 0;
+      const roll = next && enabled ? Math.round(speed * 2) / 2 : 0;
+      if (graph && roll !== lastSpeed) {
+        const time = graph.context.currentTime;
+        graph.resonance.frequency.setTargetAtTime(245 + roll * 49, time, 0.05);
+        graph.rolling.gain.setTargetAtTime(roll * 0.012, time, 0.05);
+        lastSpeed = roll;
+      }
       if (next === motorOn) return;
       motorOn = next;
       setLevels();
@@ -175,6 +199,7 @@
     return {
       setEnabled,
       click: () => play("click"),
+      joint: () => play("joint"),
       release: () => play("release"),
       lap: () => play("lap"),
       drop: () => play("drop"),

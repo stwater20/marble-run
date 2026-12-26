@@ -1,7 +1,6 @@
 (() => {
   "use strict";
 
-  const MARBLE_COLORS = [0xe96557, 0x398dc5, 0x65af91, 0xe7ae39, 0xa371bd, 0xd47c9f];
   const UP = [0, 1, 0];
 
   function create({ THREE, scene }) {
@@ -59,12 +58,39 @@
     const bronze = new MeshStandardMaterial({ color: 0xaf7540, metalness: 0.59, roughness: 0.42 });
     const brass = new MeshStandardMaterial({ color: 0xdca65a, metalness: 0.55, roughness: 0.34 });
     const enamel = new MeshStandardMaterial({ color: 0x53877a, roughness: 0.39 });
-    const whiteGlass = new MeshPhysicalMaterial({
-      color: 0xfff2d7, clearcoat: 1, clearcoatRoughness: 0.12, metalness: 0.02, roughness: 0.17,
-    });
-    const ballColors = MARBLE_COLORS.map((color) => new MeshPhysicalMaterial({
-      color: new Color(color), roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, metalness: 0.08,
-    }));
+    // Each sphere has a continuous band of coloured glass. Twist the pattern in
+    // object space so the veins turn with the ball, even on the vertical loop.
+    function artGlass({ base, light, vein, id }) {
+      const material = new MeshPhysicalMaterial({
+        color: base, roughness: 0.15, metalness: 0.17, clearcoat: 1,
+        clearcoatRoughness: 0.065, envMapIntensity: 1.55,
+      });
+      material.onBeforeCompile = (shader) => {
+        shader.uniforms.glassLight = { value: new Color(light) };
+        shader.uniforms.glassVein = { value: new Color(vein) };
+        shader.uniforms.glassTwist = { value: 1 + id % 3 };
+        shader.vertexShader = shader.vertexShader
+          .replace("#include <common>", "#include <common>\nvarying vec3 spherePoint;")
+          .replace("#include <begin_vertex>", "#include <begin_vertex>\nspherePoint = position;");
+        shader.fragmentShader = shader.fragmentShader
+          .replace("#include <common>", `#include <common>
+            varying vec3 spherePoint;
+            uniform vec3 glassLight, glassVein;
+            uniform float glassTwist;`)
+          .replace("#include <color_fragment>", `#include <color_fragment>
+            vec3 p = normalize(spherePoint);
+            float wave = p.y + .32*sin(3.*p.z + p.x * glassTwist);
+            float ribbon = 1. - smoothstep(.0,.30,abs(wave));
+            float swirl = 1. - smoothstep(.025,.125,abs(wave-.15));
+            float edge = 1. - max(0.,dot(normalize(vViewPosition),normalize(vNormal)));
+            diffuseColor.rgb = mix(diffuseColor.rgb,glassLight, .8*ribbon + .18*edge);
+            diffuseColor.rgb = mix(diffuseColor.rgb,glassVein,swirl);`)
+          .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+            totalEmissiveRadiance += diffuseColor.rgb * .27 + glassLight * edge*edge * .75;`);
+      };
+      return material;
+    }
+    const ballColors = globalThis.MarbleBox.marbles.map(artGlass);
     const selectionMaterial = new MeshStandardMaterial({
       color: 0xed735b, roughness: 0.5, emissive: 0xe04b2e, emissiveIntensity: 0.12,
     });
@@ -81,9 +107,7 @@
       lettering: new PlaneGeometry(1.71, 0.24),
     };
     const marbleRadius = globalThis.MarbleCircuit?.BALL_RADIUS ?? 0.18;
-    geometry.cap = new SphereGeometry(marbleRadius, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2);
-    geometry.bowl = new SphereGeometry(marbleRadius, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
-    geometry.seam = new TorusGeometry(marbleRadius - 0.002, 0.006, 7, 28);
+    geometry.marble = new SphereGeometry(marbleRadius, 32, 20);
 
     function place(parent, geo, material, x = 0, y = 0, z = 0, shadow = true) {
       const mesh = new Mesh(geo, material);
@@ -660,12 +684,9 @@
     function makeMarble(palette) {
       const group = new Group();
       rolling.add(group);
-      place(group, geometry.cap, whiteGlass);
-      place(group, geometry.bowl, ballColors[palette % ballColors.length] ?? ballColors[0]);
-      const seam = place(group, geometry.seam, dark, 0, 0, 0, false);
-      seam.rotation.x = -Math.PI / 2;
+      place(group, geometry.marble, ballColors[palette % ballColors.length]);
       group.rotation.set(0.55 + palette * 0.21, palette * 1.4, 0.27 + palette * 0.6);
-      return { group, seen: false };
+      return { group, seen: false, palette };
     }
 
     mountBase();
@@ -684,7 +705,8 @@
       for (const marble of marbles.values()) marble.seen = false;
       for (const ball of balls) {
         let marble = marbles.get(ball.id);
-        if (!marble) {
+        if (!marble || marble.palette !== ball.palette) {
+          marble?.group.removeFromParent();
           marble = makeMarble(ball.palette);
           marble.group.position.set(ball.x, ball.y, ball.z);
           marbles.set(ball.id, marble);
@@ -712,7 +734,7 @@
       for (const entry of assemblyParts.values()) removeAssemblyPart(entry);
       assemblyParts.clear();
       const allGeometries = new Set(Object.values(geometry));
-      const materials = new Set([highlight, pickMaterial, whiteGlass, ...ballColors]);
+      const materials = new Set([highlight, pickMaterial, ...ballColors]);
       for (const { rails, pick, material } of stock.values()) {
         for (const rail of rails) allGeometries.add(rail);
         allGeometries.add(pick);

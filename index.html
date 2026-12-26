@@ -4,41 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>木軌彈珠工坊 Marble Run｜免費 3D 彈珠軌道遊戲，邊玩邊學物理</title>
-  <meta name="description" content="在瀏覽器裡自由拼接 3D 木製彈珠軌道：下坡、彎道、垂直翻轉、螺旋軌一應俱全。挑戰 6 道星章關卡、收集工坊徽章，用互動實驗看懂位能、動能與能量守恆。免費、免下載，支援手機與平板。">
+  <meta name="description" content="在雪夜山屋、晨光森林和日落海岸玩 3D 木製彈珠機。自己拼軌道，收集 9 款彈珠，附上留言送給朋友。還能挑戰 6 道星章關卡、動手做物理實驗。免費免下載，支援手機與平板。">
   <link rel="canonical" href="https://marble-run.sectools.tw/">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#f3eee4">
+  <meta name="theme-color" content="#1f140f">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="木軌彈珠工坊 Marble Run">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:url" content="https://marble-run.sectools.tw/">
   <meta property="og:title" content="木軌彈珠工坊｜免費 3D 彈珠軌道遊戲，邊玩邊學物理">
-  <meta property="og:description" content="拼接下坡、翻轉與螺旋軌，讓彈珠搭上升降機無限循環。6 道星章挑戰、12 枚徽章，還有看得見的能量課。">
-  <meta property="og:image" content="https://marble-run.sectools.tw/img/og-image.jpg?v=5">
+  <meta property="og:description" content="雪夜山屋、晨光森林、日落海岸。放一顆彈珠，跟著它繞一圈。自己搭木軌，還能把收藏的彈珠和一句話送給朋友。">
+  <meta property="og:image" content="https://marble-run.sectools.tw/img/workshop.jpg?v=6">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="木軌彈珠工坊：明亮工坊裡的木製 3D 彈珠機台">
+  <meta property="og:image:alt" content="雪夜山屋窗邊的木製 3D 彈珠機，軌道下有微型村莊">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="木軌彈珠工坊｜免費 3D 彈珠軌道遊戲">
   <meta name="twitter:description" content="拼接軌道、挑戰關卡、邊玩邊學物理。免費、免下載。">
-  <meta name="twitter:image" content="https://marble-run.sectools.tw/img/og-image.jpg?v=5">
+  <meta name="twitter:image" content="https://marble-run.sectools.tw/img/workshop.jpg?v=6">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/icons/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" as="image" href="img/hero-machine.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="img/views/night.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="img/hero-machine.webp?v=6" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Serif+TC:wght@500;700&display=swap">
   <link rel="stylesheet" href="css/theme.css?v=4">
-  <link rel="stylesheet" href="css/home.css?v=4">
+  <link rel="stylesheet" href="css/home.css?v=6">
+  <link rel="stylesheet" href="css/showcase.css?v=6">
   <link rel="stylesheet" href="css/lab.css?v=4">
   <script>document.documentElement.classList.add("js");</script>
   <script src="js/progress.js?v=4" defer></script>
-  <script src="js/site.js?v=4" defer></script>
+  <script src="js/site.js?v=6" defer></script>
   <script src="js/labs/energy.js?v=4" defer></script>
-  <script src="js/home.js?v=4" defer></script>
+  <script src="js/marbles.js?v=6" defer></script>
+  <script src="js/sound.js?v=6" defer></script>
+  <script src="js/home.js?v=6" defer></script>
+  <script src="vendor/three.js" defer></script>
+  <script src="js/circuit.js?v=6" defer></script>
+  <script src="js/assembly.js?v=6" defer></script>
+  <script src="js/village.js?v=6" defer></script>
+  <script src="js/machine.js?v=6" defer></script>
+  <script src="js/stage.js?v=6" defer></script>
+  <script src="js/showcase.js?v=6" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -56,7 +67,7 @@
         "@id": "https://marble-run.sectools.tw/#game",
         "name": "木軌彈珠工坊 Marble Run",
         "url": "https://marble-run.sectools.tw/play/",
-        "image": "https://marble-run.sectools.tw/img/og-image.jpg?v=5",
+        "image": "https://marble-run.sectools.tw/img/workshop.jpg?v=6",
         "description": "免費的瀏覽器 3D 彈珠軌道遊戲。自由拼接下坡、彎道、垂直翻轉與螺旋軌，接通螺旋升降機形成循環，並透過能量帳本觀察位能與動能的轉換。",
         "genre": ["益智", "模擬", "教育"],
         "gamePlatform": ["Web browser", "Mobile web browser"],
@@ -105,97 +116,123 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
   <header class="site-nav" id="site-nav">
     <div class="nav-inner">
       <a class="brand" href="./" aria-label="木軌彈珠工坊 首頁">
-        <img src="img/logo.svg" alt="" width="42" height="42">
-        <span class="brand-text"><strong>木軌彈珠工坊</strong><small>MARBLE RUN</small></span>
+        <img src="img/mark.svg" alt="" width="48" height="45">
+        <strong>Marble Run</strong>
       </a>
-      <nav aria-label="主選單">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#story">工坊委託</a></li>
-          <li><a href="#guide">玩法</a></li>
-          <li><a href="#challenges">星章挑戰</a></li>
-          <li><a href="#codex">零件圖鑑</a></li>
-          <li><a href="#physics">物理學堂</a></li>
-          <li><a href="#badges">徽章</a></li>
-          <li><a href="#faq">問答</a></li>
-        </ul>
-      </nav>
+      <button class="dark-key return home-play" id="leave" hidden><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-arrow-left"/></svg>返回</button>
       <div class="nav-actions">
-        <button type="button" class="icon-btn music-btn" data-music aria-pressed="false" aria-label="背景音樂" title="背景音樂">
-          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <a class="quick" href="play/?mode=challenge"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-star"/></svg>星章挑戰</a>
+        <a class="quick" href="learn/"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-book"/></svg>物理學堂</a>
+        <button class="dark-key" id="open-box" aria-label="開啟彈珠盒" aria-describedby="box-count" aria-haspopup="dialog">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3M3 11v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8h-7m-4 0H3M7 4v7m10-7v7"/><rect x="10" y="9" width="4" height="5" rx="1"/></svg>
+          <span>彈珠盒</span><b id="box-count">3/9</b>
         </button>
-        <a class="btn btn--sm" href="play/">開始搭建</a>
-        <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="開啟選單">
+        <button class="dark-key round" id="fx" aria-pressed="false" aria-label="機台音效" title="機台音效">
+          <svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-mute"/></svg>
+        </button>
+        <button class="dark-key round nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="開啟選單">
           <svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-menu"/></svg>
         </button>
       </div>
+      <nav aria-label="主選單">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="play/?mode=build">自由搭建</a></li>
+          <li><a href="play/?mode=challenge">星章挑戰</a></li>
+          <li><a href="play/?mode=idle">自動運轉</a></li>
+          <li><a href="#guide">玩法介紹</a></li>
+          <li><a href="#codex">零件圖鑑</a></li>
+          <li><a href="learn/">物理學堂</a></li>
+          <li><a href="#badges">工坊徽章</a></li>
+          <li><a href="#faq">常見問題</a></li>
+          <li><button class="music-btn" data-music aria-pressed="false">背景音樂<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- ============================ HERO ============================ -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-sky" aria-hidden="true"></div>
-      <div class="hero-astrolabe" aria-hidden="true">
-        <svg viewBox="0 0 800 800" fill="none">
-          <g class="ring ring-a">
-            <circle cx="400" cy="400" r="392" stroke="currentColor" stroke-opacity=".35"/>
-            <circle cx="400" cy="400" r="376" stroke="currentColor" stroke-width="10" stroke-opacity=".45" stroke-dasharray="1.4 11.7"/>
-            <circle cx="400" cy="400" r="360" stroke="currentColor" stroke-opacity=".25"/>
-            <path d="M400 0l9 18-9 18-9-18zM400 764l9 18-9 18-9-18zM0 400l18-9 18 9-18 9zM764 400l18-9 18 9-18 9z" fill="currentColor" fill-opacity=".7"/>
-          </g>
-          <g class="ring ring-b">
-            <circle cx="400" cy="400" r="300" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="70 10 6 10"/>
-            <circle cx="400" cy="400" r="286" stroke="currentColor" stroke-opacity=".18"/>
-            <circle cx="400" cy="114" r="7" fill="currentColor" fill-opacity=".65"/>
-            <circle cx="686" cy="400" r="5" fill="currentColor" fill-opacity=".5"/>
-            <circle cx="400" cy="686" r="7" fill="currentColor" fill-opacity=".65"/>
-            <circle cx="114" cy="400" r="5" fill="currentColor" fill-opacity=".5"/>
-          </g>
-          <g class="ring ring-c">
-            <circle cx="400" cy="400" r="210" stroke="currentColor" stroke-opacity=".3" stroke-width="6" stroke-dasharray="1 21"/>
-            <circle cx="400" cy="400" r="196" stroke="currentColor" stroke-opacity=".22"/>
-            <path d="M400 214l14 172 172 14-172 14-14 172-14-172-172-14 172-14z" stroke="currentColor" stroke-opacity=".28"/>
-          </g>
-        </svg>
+    <section class="hero" id="top" aria-label="木軌彈珠工坊" data-place="night">
+      <div class="window-view" aria-hidden="true">
+        <img src="img/views/night.webp" alt="" width="1672" height="941" fetchpriority="high" id="landscape">
+        <div class="weather" id="weather"></div>
       </div>
       <div class="hero-stage">
-        <div class="hero-pedestal" aria-hidden="true"></div>
-        <img class="hero-poster" src="img/hero-machine.webp" width="1296" height="1230" fetchpriority="high"
-          alt="木製 3D 彈珠機台：齒輪帶動螺旋升降機，把彈珠送上高台後沿翻轉與螺旋軌道滾下">
-        <div class="hero-canvas" id="hero-canvas" aria-hidden="true"></div>
+        <img class="hero-poster" src="img/hero-machine.webp?v=6" width="1116" height="945" fetchpriority="high"
+          alt="木製彈珠機的齒輪帶動螺旋升降機，彈珠從高處沿翻轉與螺旋軌滾下">
+        <div class="hero-canvas" id="hero-canvas"></div>
       </div>
+      <div class="hero-copy">
+        <h1 class="hero-title" id="hero-title" aria-label="木軌彈珠工坊">
+          <span>木軌<svg class="flourish" viewBox="0 0 200 96" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-linecap="round">
+              <path d="M6 69C80 108 128 84 123 45C118 11 71 30 90 60C111 94 155 70 188 37" stroke-width="3"/>
+              <path d="M5 75C81 115 135 84 128 43C121 4 64 24 85 62C106 99 155 78 192 40" stroke-width="1.4"/>
+            </g>
+            <path fill="currentColor" d="m48 12 3.2 12.5L63 28l-11.8 3.5L48 44l-3.2-12.5L33 28l11.8-3.5zM22 42l2 6 6 2-6 2-2 6-2-6-6-2 6-2zm158-38 1.7 6.3L188 12l-6.3 1.7L180 20l-1.7-6.3L172 12l6.3-1.7z"/>
+            <circle cx="68" cy="51" r="2.5" fill="currentColor"/>
+          </svg><i class="orb crest" aria-hidden="true"></i></span><span>彈珠工坊</span>
+        </h1>
+        <p class="hero-lead">翻過圓環，繞下螺旋，再搭升降機回到起點。<br>一顆彈珠，就能讓整座工坊動起來。</p>
+        <div class="hero-cta">
+          <button class="launch" id="launch" disabled><i class="orb" data-ball aria-hidden="true"></i><span>放一顆彈珠</span></button>
+          <a class="build-link" href="play/?mode=build">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 19 9-9 2 2-9 9H3zM9 6l3-3 5 1 4 4-4 4-3-3-2 1-3-3zM3 3l4 1 2 3-2 2-3-2zM15 14l6 5-2 2-6-5"/></svg>自由搭建
+          </a>
+        </div>
+        <noscript>啟用 JavaScript 後即可放球。</noscript>
+        <p id="load-error" role="status" hidden>無法啟動 3D 機台，請開啟硬體加速後重新整理。</p>
+      </div>
+      <div class="locations" role="group" aria-label="切換工坊風景">
+        <button data-location="night" aria-pressed="true"><img src="img/views/night-mini.webp" alt=""><span>雪夜山屋</span></button>
+        <button data-location="grove" aria-pressed="false"><img src="img/views/grove-mini.webp" alt=""><span>晨光森林</span></button>
+        <button data-location="sea" aria-pressed="false"><img src="img/views/sea-mini.webp" alt=""><span>日落海岸</span></button>
+      </div>
+      <a class="scroll-cue" href="#guide">怎麼玩<svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-chevron"/></svg></a>
+      <div class="view-tools">
+        <span class="drag-note"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8C-2 10 1 16 12 16s14-6 5-8M9 13l3 3-3 3"/><circle cx="12" cy="9" r="2"/></svg>拖曳旋轉</span>
+        <button class="dark-key round" id="pause" title="暫停運轉" aria-label="暫停運轉"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-pause"/></svg></button>
+      </div>
+      <div class="run-info home-play" hidden>
+        <p id="run-name"></p>
+        <p><strong id="lap-count">0</strong> 圈</p>
+        <span id="next-goal"></span>
+      </div>
+      <div class="run-tools home-play" hidden>
+        <button class="dark-key" id="speed" aria-label="切換速度">1×</button>
+        <button class="launch" id="more"><i class="orb" data-ball aria-hidden="true"></i>再放一顆</button>
+        <button class="dark-key" id="follow" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-camera"/></svg>跟拍</button>
+      </div>
+      <div class="notice" role="status" hidden id="notice"></div>
+    </section>
 
-      <div class="container--wide hero-inner">
-        <div class="hero-copy">
-          <p class="hero-tag" data-reveal><span>常駐活動</span>免費線上遊玩・免下載・支援手機</p>
-          <h1 class="hero-title" id="hero-title" data-reveal style="--delay:.08s">
-            <span class="hero-title-latin">MARBLE RUN</span>
-            <span class="hero-title-main">木軌彈珠工坊</span>
-            <span class="hero-title-sub">WOODEN MARBLE WORKSHOP</span>
-          </h1>
-          <p class="hero-lead" data-reveal style="--delay:.16s">
-            在明亮的木工坊裡拼接 3D 彈珠軌道，讓彈珠俯衝、翻轉、盤旋，再搭上螺旋升降機回到起點。每一次放球，都是一堂看得見的能量課。
-          </p>
-          <div class="hero-cta" data-reveal style="--delay:.24s">
-            <a class="btn btn--lg" href="play/">
-              <svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-play"/></svg>開始搭建
-            </a>
-            <a class="btn btn--lg btn--ghost" href="play/?mode=challenge">星章挑戰</a>
-          </div>
-          <ul class="hero-stats" role="list" data-reveal style="--delay:.32s">
-            <li><strong>7</strong><span>軌道零件</span></li>
-            <li><strong>6</strong><span>星章挑戰</span></li>
-            <li><strong>12</strong><span>工坊徽章</span></li>
-            <li><strong>4</strong><span>互動物理課</span></li>
-          </ul>
+    <dialog id="box" class="dialog" aria-labelledby="box-title">
+      <div class="dialog-panel frame">
+        <header class="dialog-head">
+          <h2 id="box-title">我的彈珠盒</h2>
+          <form method="dialog"><button class="icon-btn" aria-label="關閉"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-close"/></svg></button></form>
+        </header>
+        <p>每個場景都有三顆彈珠。親手放球，累計跑完 1 圈、5 圈各能收集一顆。</p>
+        <div id="collection"></div>
+        <p id="box-status" role="status"></p>
+        <button class="btn" id="give"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-share"/></svg>送朋友一顆</button>
+        <div id="gift-form" hidden>
+          <label>留一句話給朋友<input id="dedication" type="text" maxlength="60" placeholder="這顆彈珠讓我想起你。"></label>
+          <p>文字會放在連結裡，拿到連結的人都能看見。</p>
+          <button class="btn" id="copy-gift">複製禮物連結</button>
+          <input id="gift-url" aria-label="禮物連結" readonly hidden>
         </div>
       </div>
-
-      <a class="scroll-cue" href="#story">
-        <span>向下探索</span>
-        <i aria-hidden="true"></i>
-      </a>
-    </section>
+    </dialog>
+    <dialog id="gift" class="dialog" aria-labelledby="gift-title">
+      <div class="dialog-panel frame">
+        <p>來自木軌彈珠工坊</p>
+        <i class="orb" aria-hidden="true"></i>
+        <h2 id="gift-title"></h2>
+        <blockquote id="message" dir="auto"></blockquote>
+        <button class="btn" id="accept">收下並放球</button>
+        <form method="dialog"><button class="btn btn--ghost">先看看工坊</button></form>
+      </div>
+    </dialog>
 
     <!-- ============================ STORY ============================ -->
     <section class="section story" id="story" aria-labelledby="story-title">
@@ -597,6 +634,10 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
             <p>一款免費的瀏覽器 3D 彈珠軌道遊戲。你可以在木製機台上拼接下坡、直軌、彎道、波浪軌、垂直翻轉與螺旋軌，接通螺旋升降機後，彈珠就會無限循環。遊戲同時是物理教具：能量帳本會即時顯示彈珠的位能、動能與摩擦損耗。</p>
           </details>
           <details>
+            <summary>怎麼收集和贈送彈珠？</summary>
+            <p>在首頁選風景、按「放一顆彈珠」。同一個場景累計跑完 1 圈和 5 圈各會解鎖一顆。點「彈珠盒」可以換球，選「送朋友一顆」就能把彈珠和留言做成連結。送出後你也能繼續使用這顆彈珠。</p>
+          </details>
+          <details>
             <summary>需要下載或註冊嗎？</summary>
             <p>不需要。用瀏覽器打開網頁就能玩。你的軌道、星章與徽章只存在自己的瀏覽器（localStorage）裡，不會上傳到任何伺服器。</p>
           </details>
@@ -638,7 +679,7 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
           <p class="section-lead">準備好讓第一顆彈珠回家了嗎？</p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn--lg" href="play/"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-play"/></svg>開始搭建</a>
+          <a class="btn btn--lg" href="play/?mode=build"><svg class="icon" aria-hidden="true"><use href="img/sprite.svg#i-play"/></svg>開始搭建</a>
           <a class="btn btn--lg btn--ghost" href="play/?mode=idle">觀看展示運轉</a>
         </div>
       </div>
@@ -658,7 +699,7 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
       <div class="footer-col">
         <h2>Play</h2>
         <ul>
-          <li><a href="play/">自由搭建</a></li>
+          <li><a href="play/?mode=build">自由搭建</a></li>
           <li><a href="play/?mode=challenge">星章挑戰</a></li>
           <li><a href="play/?mode=idle">展示運轉</a></li>
         </ul>
@@ -677,6 +718,8 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
       <div class="footer-col">
         <h2>Atelier</h2>
         <ul>
+          <li><a href="https://vending-machine.sectools.tw/">販賣機模擬器</a></li>
+          <li><a href="https://sectools.tw/tools/">更多 SecTools.tw 小網站</a></li>
           <li><a href="#codex">零件圖鑑</a></li>
           <li><a href="#badges">工坊徽章</a></li>
           <li><a href="#faq">常見問題</a></li>
@@ -689,15 +732,5 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
     </div>
   </footer>
 
-  <nav class="side-dots" aria-label="頁面章節">
-    <a href="#top" data-label="主視覺"></a>
-    <a href="#story" data-label="工坊委託"></a>
-    <a href="#guide" data-label="玩法"></a>
-    <a href="#challenges" data-label="星章挑戰"></a>
-    <a href="#codex" data-label="零件圖鑑"></a>
-    <a href="#physics" data-label="物理學堂"></a>
-    <a href="#badges" data-label="徽章"></a>
-    <a href="#faq" data-label="問答"></a>
-  </nav>
 </body>
 </html>

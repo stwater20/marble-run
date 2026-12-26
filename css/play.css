@@ -676,3 +676,9 @@ kbd {
   .round-btn { width: 34px; height: 34px; }
   .toolset button { height: 28px; padding: 0 9px; }
 }
+#preview {
+  color: #fff5da; text-decoration: none; font-weight: 600; border-radius: 10px;
+  background: linear-gradient(90deg, #1b263b, #1b263ba1), url("../img/views/night-mini.webp") center 40% / cover;
+  min-height: 44px;
+}
+#preview:hover { box-shadow: inset 0 0 0 2px #f4c76f; }

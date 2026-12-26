@@ -269,7 +269,8 @@
       });
       if (pocketOccupied) return false;
       const id = this.nextId++;
-      const color = Number.isFinite(palette) ? ((Math.trunc(palette) % 6) + 6) % 6 : id % 6;
+      const colors = globalThis.MarbleBox?.marbles.length ?? 6;
+      const color = Number.isFinite(palette) ? ((Math.trunc(palette) % colors) + colors) % colors : id % colors;
       const ball = {
         id, palette: color, phase, section: 0, offset: 0, distance: 0,
         speed: phase === "lift" ? LIFT.speed : START_SPEED,

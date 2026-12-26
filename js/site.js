@@ -21,6 +21,9 @@
       nav?.classList.toggle("is-solid", open || scrollY > 24);
     };
     toggle.addEventListener("click", () => setOpen(!document.body.classList.contains("nav-open")));
+    document.addEventListener("click", event => {
+      if (document.body.classList.contains("nav-open") && !event.target.closest("#nav-links,[data-nav-toggle]")) setOpen(false);
+    });
     document.querySelectorAll(".nav-links a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
     addEventListener("keydown", (event) => { if (event.key === "Escape") setOpen(false); });
   }

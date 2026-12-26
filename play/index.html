@@ -28,17 +28,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Serif+TC:wght@500;700&display=swap">
   <link rel="stylesheet" href="../css/theme.css?v=4">
-  <link rel="stylesheet" href="../css/play.css?v=4">
+  <link rel="stylesheet" href="../css/play.css?v=6">
   <script>document.documentElement.classList.add("js");</script>
   <script src="../vendor/three.js" defer></script>
-  <script src="../js/circuit.js?v=4" defer></script>
-  <script src="../js/assembly.js?v=4" defer></script>
-  <script src="../js/machine.js?v=4" defer></script>
-  <script src="../js/stage.js?v=4" defer></script>
-  <script src="../js/sound.js?v=4" defer></script>
+  <script src="../js/marbles.js?v=6" defer></script>
+  <script src="../js/circuit.js?v=6" defer></script>
+  <script src="../js/assembly.js?v=6" defer></script>
+  <script src="../js/machine.js?v=6" defer></script>
+  <script src="../js/stage.js?v=6" defer></script>
+  <script src="../js/sound.js?v=6" defer></script>
   <script src="../js/progress.js?v=4" defer></script>
   <script src="../js/site.js?v=4" defer></script>
-  <script src="../js/workshop.js?v=4" defer></script>
+  <script src="../js/workshop.js?v=6" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -244,6 +245,9 @@
         </span>
         <div><strong id="connection-title">接合狀態</strong><span id="connection-detail">等待載入軌道</span></div>
       </div>
+      <a id="preview" class="ghost-btn" hidden>
+        <svg class="icon" aria-hidden="true"><use href="../img/sprite.svg#i-eye"/></svg>在窗邊運轉
+      </a>
       <div class="budget" id="budget" data-state="open">
         <div class="budget-head"><span>高度預算</span><b id="budget-value">0.00 / 5.05</b></div>
         <span class="budget-bar" aria-hidden="true"><i id="budget-fill"></i></span>
